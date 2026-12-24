@@ -120,5 +120,6 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 1.  **Firebase Configuration:** `firebase-config.js` (gitignored).
 2.  **GitHub Secrets:** `FIREBASE_SERVICE_ACCOUNT...` for CI/CD.
 3.  **Local Emulators:** `firebase emulators:start` for offline testing.
+4.  **Map Check:** `npm install && npx playwright install chromium && npm test` checks map loading and the layers menu in a browser. It uses stand-in map data, so it needs no keys.
 
 This document serves as the master specification for the Aether Guild platform.

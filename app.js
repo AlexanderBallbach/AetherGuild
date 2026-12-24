@@ -103,11 +103,8 @@ class AetherAtlas {
             }, 100);
         });
 
-        this.map.on('styledata', () => {
-            if (this.isStyleLoaded) {
-                this.reapplyAllOverlays();
-            }
-        });
+        // One listener for all Overpass layers, so toggling a layer never stacks up requests
+        this.map.on('moveend', () => this.refreshOverpassLayers());
 
         this.attachMapEventListeners();
 
@@ -234,6 +231,25 @@ class AetherAtlas {
                 });
             }
         });
+
+        // Apply anything the user toggled while the map was still loading
+        if (!this.activeOverlays.has('toggle-labels')) this.toggleLabels(false);
+        this.activeOverpassLayers().forEach(layer => this.toggleOverpassLayer(layer, true));
+    }
+
+    activeOverpassLayers() {
+        return Object.values(this.layerConfig.overlays).flat()
+            .filter(layer => layer.type === 'overpass' && this.activeOverlays.has(layer.id));
+    }
+
+    refreshOverpassLayers() {
+        if (!this.isStyleLoaded) return;
+        this.activeOverpassLayers().forEach(layer => this.fetchOverpassData(layer));
+    }
+
+    // True for layers this app adds on top of the basemap (reports and Overpass data)
+    isAppLayer(layer) {
+        return layer.source === 'reports' || String(layer.source).startsWith('overpass-');
     }
 
     addReportsLayer() {
@@ -252,12 +268,18 @@ class AetherAtlas {
         const layerConf = Object.values(this.layerConfig.overlays).flat().find(l => l.id === layerId);
         if (!layerConf) return;
 
+        if (isChecked) this.activeOverlays.add(layerId);
+        else this.activeOverlays.delete(layerId);
+
+        // Before the first load there is no style to change; reapplyAllOverlays() picks the choice up
+        if (!this.isStyleLoaded) {
+            this.updateLegend();
+            return;
+        }
+
         if (layerConf.action === 'toggle_labels') this.toggleLabels(isChecked);
         else if (layerConf.type === 'overpass') this.toggleOverpassLayer(layerConf, isChecked);
         else if (layerConf.id) this.map.setLayoutProperty(layerId, 'visibility', isChecked ? 'visible' : 'none');
-
-        if (isChecked) this.activeOverlays.add(layerId);
-        else this.activeOverlays.delete(layerId);
 
         this.updateLegend();
     }
@@ -296,7 +318,6 @@ class AetherAtlas {
             if (layerConf.id === 'pois') this.map.setLayoutProperty(`${layerId}-label`, 'visibility', 'visible');
 
             this.fetchOverpassData(layerConf);
-            this.map.on('moveend', () => { if (this.activeOverlays.has(layerConf.id)) this.fetchOverpassData(layerConf); });
 
         } else {
             if (this.map.getLayer(layerId)) {
@@ -355,16 +376,27 @@ class AetherAtlas {
     toggleLabels(isVisible) {
         const layers = this.map.getStyle().layers;
         layers.forEach(layer => {
-            if (layer.type === 'symbol') {
+            if (layer.type === 'symbol' && !this.isAppLayer(layer)) {
                 this.map.setLayoutProperty(layer.id, 'visibility', isVisible ? 'visible' : 'none');
             }
         });
     }
 
     changeBasemap(styleUrl) {
-        this.isStyleLoaded = false;
-        this.map.setStyle(styleUrl);
-        setTimeout(() => this.isStyleLoaded = true, 500);
+        // Carry the reports, active layers and label choice over to the new basemap
+        this.map.setStyle(styleUrl, {
+            transformStyle: (previous, next) => {
+                if (!previous) return next;
+                const appLayers = previous.layers.filter(layer => this.isAppLayer(layer));
+                const sources = { ...next.sources };
+                appLayers.forEach(layer => { sources[layer.source] = previous.sources[layer.source]; });
+                const showLabels = this.activeOverlays.has('toggle-labels');
+                const baseLayers = next.layers.map(layer => (layer.type === 'symbol' && !showLabels)
+                    ? { ...layer, layout: { ...layer.layout, visibility: 'none' } }
+                    : layer);
+                return { ...next, sources, layers: [...baseLayers, ...appLayers] };
+            }
+        });
     }
 
     initLayerControlUI() {

@@ -535,3 +535,78 @@ a:hover {
     background: rgba(0, 217, 255, 0.1);
     color: var(--theme-accent-primary);
 }
+
+/* Keep the compass clear of the top bar, which otherwise covers it */
+.maplibregl-ctrl-top-right {
+    top: 64px;
+}
+
+/* --- PHONES: keep every control on screen --- */
+@media (max-width: 768px) {
+    .top-nav-bar {
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 8px;
+        height: 104px;
+        padding: 0 12px;
+    }
+
+    .nav-left {
+        display: contents;
+    }
+
+    .nav-left>* {
+        pointer-events: auto;
+    }
+
+    .branding {
+        margin-right: 0;
+    }
+
+    .branding span {
+        display: none;
+    }
+
+    .nav-right {
+        gap: 8px;
+        margin-left: auto;
+    }
+
+    /* Line break, then a second row with both searches side by side */
+    .top-nav-bar::after {
+        content: '';
+        order: 1;
+        flex-basis: 100%;
+    }
+
+    .nav-left .search-wrapper,
+    .nav-center {
+        order: 2;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .search-wrapper input,
+    .location-search input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .maplibregl-ctrl-top-right {
+        top: 104px;
+    }
+
+    .glass-overlay {
+        top: 104px;
+        height: calc(100% - 104px);
+    }
+
+    #layer-tree-container {
+        left: 0;
+        width: 100%;
+        z-index: 1; /* Above the legend, which shares this space */
+        max-height: calc(100dvh - 220px);
+        padding: 16px;
+        gap: 16px;
+    }
+}
