@@ -6,5 +6,5 @@
   "display": "standalone",
   "background_color": "#0F0F0E",
   "theme_color": "#0F0F0E",
-  "icons": [{ "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [{ "src": "/mark.svg?v=2", "sizes": "any", "type": "image/svg+xml" }]
 }
