@@ -60,7 +60,7 @@ main:focus { outline: 0 }
 .side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; padding: 10px; min-height: 0 }
 .side-head { display: flex; align-items: center; justify-content: space-between }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; font: 400 1.125rem/1 var(--serif); text-decoration: none }
-.brand img { width: 21px; height: 24px }
+.brand img { width: 28px; height: 28px }
 .find { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--tap); padding: 0 10px; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface); color: var(--dim); font-size: var(--control) }
 .find:hover { border-color: var(--dim) }
 .find kbd { margin-left: auto; font: 400 var(--small) var(--mono) }
