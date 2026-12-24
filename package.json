@@ -4,7 +4,7 @@
   "description": "**Version:** 2.2 (MapLibre Migration) **Status:** In Development **Founder:** Alexander Ballbach **Organization:** The Aether Guild",
   "main": "L.Terminator.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/map.test.js",
     "build": "echo 'No build step required'"
   },
   "keywords": [],
@@ -12,5 +12,8 @@
   "license": "ISC",
   "dependencies": {
     "firebase-tools": "^15.1.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

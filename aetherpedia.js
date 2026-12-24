@@ -1,154 +1,137 @@
-/**
- * @class Aetherpedia
- * @description Manages the wiki functionality, including fetching articles,
- * searching, and handling the Wikipedia import process.
- */
-class Aetherpedia {
-    constructor() {
-        this.db = null; // Injected by the main AetherAtlas app
-        this.wikiContentContainer = document.getElementById('wiki-content');
-        this.attachGlobalListeners();
+// Aetherpedia: the archive's articles, finding them, and bringing one in from Wikipedia.
+(function () {
+  'use strict';
+  const { h, icon } = AG;
+  const WIKI = 'https://en.wikipedia.org/';
+  const wikiUrl = (title) => WIKI + 'wiki/' + encodeURIComponent(title.replace(/ /g, '_'));
+  const idOf = (title) => title.trim().replace(/[ /]/g, '_');
+  const link = (title) => '#aetherpedia?article=' + encodeURIComponent(title);
+
+  // ---- cleaning ----
+  // Any signed-in account can write an article, so its HTML is not trusted. It is rebuilt from this list of elements and
+  // attributes, both when it is brought in and every time it is shown.
+  const KEEP = new Set('A ABBR B BLOCKQUOTE BR CAPTION CITE CODE DD DFN DIV DL DT EM FIGCAPTION FIGURE H2 H3 H4 H5 H6 HR I IMG LI OL P PRE Q S SMALL SPAN STRONG SUB SUP TABLE TBODY TD TFOOT TH THEAD TR U UL'.split(' '));
+  const DROP = new Set('SCRIPT STYLE LINK META TEMPLATE NOSCRIPT IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH AUDIO VIDEO TITLE BASE'.split(' '));
+  const JUNK = '.mw-editsection,.noprint,.navbox,.navbox-styles,.vertical-navbox,.sidebar,.metadata,.ambox,.mw-empty-elt,.shortdescription,.hatnote,.Template-Fact,.mw-kartographer-container,.toc,.geo-nondefault,.geo-multi-punct';
+  AG.cleanHtml = function (html) {
+    const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    doc.querySelectorAll(JUNK).forEach((n) => n.remove());
+    function copy(from, to) {
+      for (const n of from.childNodes) {
+        if (n.nodeType === 3) { to.append(n.data); continue; }
+        const tag = n.nodeType === 1 ? n.tagName.toUpperCase() : '';
+        if (!tag || DROP.has(tag)) continue;
+        if (!KEEP.has(tag)) { copy(n, to); continue; }
+        const c = document.createElement(tag);
+        if (tag === 'A') {
+          const u = address(n.getAttribute('href'));
+          if (u) { c.href = u; c.target = '_blank'; c.rel = 'noopener noreferrer'; }
+        } else if (tag === 'IMG') {
+          const u = address(n.getAttribute('src'));
+          if (!u || !/^(upload|thumb)\.wikimedia\.org$/.test(new URL(u).hostname)) continue;
+          c.src = u; c.alt = n.getAttribute('alt') || ''; c.loading = 'lazy';
+          size(n, c, 'width'); size(n, c, 'height');
+        } else if (tag === 'TD' || tag === 'TH') { size(n, c, 'colspan'); size(n, c, 'rowspan'); }
+        if (n.classList.contains('infobox')) c.className = 'infobox';
+        copy(n, c);
+        to.append(c);
+      }
     }
+    const size = (n, c, k) => { const v = parseInt(n.getAttribute(k), 10); if (v > 0 && v < 3000) c.setAttribute(k, v); };
+    const address = (v) => { try { const u = new URL(v, WIKI); return v && v[0] !== '#' && /^https?:$/.test(u.protocol) ? u.href : null; } catch (e) { return null; } };
+    const out = document.createElement('div');
+    copy(doc.body, out);
+    return out;
+  };
 
-    attachGlobalListeners() {
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('import-button-page')) {
-                const title = e.target.getAttribute('data-title');
-                this.importArticle(title, e.target);
-            }
-        });
+  // ---- the archive ----
+  // Reads every article once per visit, bodies included: the web SDK cannot ask for titles alone.
+  // Good to a few hundred articles; after that, keep the titles in one index document.
+  let index = null;
+  function titles(again) {
+    if (!index || again) {
+      index = AG.db.collection('articles').get({ source: 'server' }).then((q) => q.docs.map((d) => String(d.data().title || d.id.replace(/_/g, ' '))).sort((a, b) => a.localeCompare(b)));
+      index.catch(() => { index = null; });
     }
+    return index;
+  }
+  const archive = async (q) => (await titles()).filter((t) => t.toLowerCase().includes(q.toLowerCase()));
+  AG.findArticles = archive;
+  const wikipedia = async (q) => (await AG.json(WIKI + 'w/api.php?action=opensearch&limit=8&namespace=0&format=json&origin=*&search=' + encodeURIComponent(q)))[1];
 
-    // --- Core Article Loading ---
+  async function bringIn(title) {
+    const got = await AG.json(WIKI + 'w/api.php?action=parse&prop=text&redirects=1&formatversion=2&format=json&origin=*&page=' + encodeURIComponent(title));
+    if (got.error) throw Object.assign(new Error(got.error.info), { say: got.error.code === 'missingtitle' ? 'Wikipedia has no article with this name.' : null });
+    const a = { title: got.parse.title, html: AG.cleanHtml(got.parse.text).innerHTML, importedAt: firebase.firestore.FieldValue.serverTimestamp(), source: 'wikipedia', sourceTitle: got.parse.title };
+    if (new Blob([a.html]).size > 1000000) throw Object.assign(new Error('too long'), { say: 'This article is too long for the archive. Read it on Wikipedia instead.' });
+    await AG.db.collection('articles').doc(idOf(a.title)).set(a);
+    index = null;
+    return a.title;
+  }
 
-    async loadArticle(articleId = 'Aetherpedia_Home') {
-        if (!this.db || !this.wikiContentContainer) return;
-        
-        const docRef = this.db.collection('articles').doc(articleId);
+  // ---- pages ----
+  AG.views.aetherpedia = (root, query) => (query.get('article') ? article(root, query.get('article')) : home(root, query.get('q') || ''));
+
+  function home(root, first) {
+    let seq = 0, timer;
+    const out = h('div.stack'), input = h('input.field', { id: 'wiki-search-input', type: 'search', placeholder: 'Search articles', 'aria-label': 'Search articles', autocomplete: 'off', oninput: () => { clearTimeout(timer); timer = setTimeout(draw, 250); } });
+    input.value = first;
+    AG.fill(root, h('div.page', h('div.page-head', h('div', h('h1.title', 'Aetherpedia'), h('p.sub', 'Background reading, kept by the Guild and drawn from Wikipedia.'))), input, out));
+    const rows = (list, sub) => h('div.rows', list.map((t) => h('a.row', { href: link(t) }, icon('book'), h('span.row-text', h('b', t), sub ? h('span.dim', sub) : null), icon('right'))));
+    const card = (title, body) => h('section.card', h('div.card-head', h('h2', title)), body);
+    async function draw() {
+      const mine = ++seq, q = input.value.trim();
+      const a = h('div', h('p.dim', 'Loading the archive.')), w = h('div', h('p.dim', 'Searching Wikipedia.'));
+      AG.fill(out, card('In the archive', a), q.length > 1 ? card('On Wikipedia', w) : null);
+      archive(q).then((list) => mine === seq && AG.fill(a, list.length ? rows(list) : h('p.dim', q ? 'Nothing in the archive by that name.' : 'No articles yet. Search for a subject to bring one in from Wikipedia.')),
+        () => mine === seq && AG.fill(a, h('p.dim', "Couldn't load the archive. Check your connection."), h('button.btn.plain', { onclick: draw }, 'Try again')));
+      if (q.length > 1) wikipedia(q).then((list) => mine === seq && AG.fill(w, list.length ? rows(list) : h('p.dim', 'Nothing on Wikipedia by that name.')), () => mine === seq && AG.fill(w, h('p.dim', "Couldn't search Wikipedia. Check your connection.")));
+    }
+    draw();
+    return () => { seq++; clearTimeout(timer); };
+  }
+
+  function article(root, title) {
+    let open = true;
+    const out = h('div'), back = h('a.btn.plain', { href: '#aetherpedia' }, icon('back'), 'Aetherpedia');
+    const frame = (name, sub, ...body) => AG.fill(out, h('div.page-head', h('div', h('h1.title', name), sub ? h('p.sub', sub) : null), back), body);
+    AG.fill(root, h('div.page', out));
+    async function draw() {
+      frame(title, 'Loading.');
+      let doc;
+      try { doc = await AG.db.collection('articles').doc(idOf(title)).get({ source: 'server' }); } catch (e) {
+        console.error('Article:', e);
+        if (open) frame(title, null, h('div.card.empty', h('b', "Couldn't load this article"), h('p', 'Check your connection, then try again.'), h('button.btn', { onclick: draw }, 'Try again')));
+        return;
+      }
+      if (!open) return;
+      if (!doc.exists) { missing(); return; }
+      const d = doc.data(), when = d.importedAt && d.importedAt.toMillis ? AG.date(d.importedAt.toMillis()) : null;
+      const from = d.source === 'wikipedia' ? wikiUrl(String(d.sourceTitle || d.title)) : null;
+      frame(String(d.title || title), from ? 'From Wikipedia' + (when ? ', brought in ' + when : '') : 'Written for the Aetherpedia',
+        h('article.card.article', AG.cleanHtml(d.html)),
+        from ? h('p.dim.credit', h('a', { href: from, target: '_blank', rel: 'noopener' }, 'Read the original on Wikipedia'), '. Text by Wikipedia contributors, under the ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'Creative Commons Attribution-ShareAlike license'), '. Some sections and page tools were removed.') : null);
+    }
+    function missing() {
+      const err = h('p.error', { role: 'alert' }), go = h('button.btn', { onclick: async () => {
+        if (!AG.user) { AG.signIn('Sign in to add an article to the archive.'); return; }
+        go.disabled = true;
+        err.textContent = '';
+        go.lastChild.data = 'Bringing it in';
         try {
-            const doc = await docRef.get();
-            if (doc.exists) {
-                this.renderArticle(doc.data());
-            } else {
-                this.renderNotFound(articleId);
-            }
-        } catch (error) {
-            console.error("Error fetching article:", error);
-            this.renderError("database");
+          const t = await bringIn(title);
+          if (!open) return;
+          if (t === title) draw(); else location.replace(link(t));     // Wikipedia sent us on to another name
+        } catch (e) {
+          console.error('Import:', e);
+          err.textContent = e.say || "Couldn't bring the article in. Try again in a minute.";
+          go.disabled = false;
+          go.lastChild.data = 'Bring in from Wikipedia';
         }
+      } }, icon('download'), 'Bring in from Wikipedia');
+      frame(title, null, h('div.card.empty', h('b', 'Not in the archive yet'), h('p', 'Bring the article in from Wikipedia, and everyone can read it here.'), h('div.actions', go, h('a.btn.plain', { href: wikiUrl(title), target: '_blank', rel: 'noopener' }, icon('open'), 'Read on Wikipedia')), err));
     }
-
-    renderArticle(data) {
-        let attribution = `An article from the Aetherpedia archives.`;
-        if (data.source === 'wikipedia') {
-            const date = data.importedAt ? new Date(data.importedAt.seconds * 1000).toLocaleDateString() : 'an unknown date';
-            attribution = `Imported from Wikipedia on ${date}. <a href="https://en.wikipedia.org/wiki/${data.sourceTitle.replace(/ /g, '_')}" target="_blank">View original</a>.`;
-        }
-
-        this.wikiContentContainer.innerHTML = `
-            <h1 class="firstHeading">${data.title}</h1>
-            <div id="siteSub">${attribution}</div>
-            <div class="wiki-main-content">${data.html}</div>
-            <footer class="wiki-footer">Text is available under the Creative Commons Attribution-ShareAlike License.</footer>
-        `;
-    }
-
-    renderNotFound(articleId) {
-        const title = articleId.replace(/_/g, ' ');
-        this.wikiContentContainer.innerHTML = `
-            <h1 class="firstHeading">Article Not Found</h1>
-            <p>The article "${title}" does not exist in the Aetherpedia archives.</p>
-            <button class="btn btn-primary import-button-page" data-title="${title}">
-                <i data-feather="download-cloud" style="vertical-align: middle; margin-right: 4px;"></i>
-                Import from Wikipedia
-            </button>
-        `;
-        feather.replace();
-    }
-
-    renderError(type = "general") {
-        const message = type === "database" ? "Could not connect to the database." : "Could not fetch the requested article.";
-        this.wikiContentContainer.innerHTML = `<h1 class='firstHeading'>Error</h1><p>${message}</p>`;
-    }
-
-    // --- Search Logic (Called by app.js) ---
-
-    async searchAetherpedia(query) {
-        const lowerQuery = query.toLowerCase();
-        try {
-            const articlesSnapshot = await this.db.collection('articles').get();
-            const results = [];
-            articlesSnapshot.forEach(doc => {
-                const title = doc.id.replace(/_/g, ' ');
-                if (title.toLowerCase().includes(lowerQuery)) {
-                    results.push({ id: doc.id, title: title });
-                }
-            });
-            return results;
-        } catch (error) {
-            console.error("Error searching Aetherpedia:", error);
-            return [];
-        }
-    }
-
-    async searchWikipedia(query) {
-        try {
-            const url = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query)}&limit=5&namespace=0&format=json&origin=*`;
-            const response = await fetch(url);
-            if (!response.ok) throw new Error('Wikipedia API error');
-            const data = await response.json();
-            return data[1].map(title => ({ title: title }));
-        } catch (error) {
-            console.error("Error searching Wikipedia:", error);
-            return [];
-        }
-    }
-    
-    // --- Wikipedia Import Logic ---
-
-    async importArticle(title, buttonElement) {
-        if (!firebase.auth().currentUser) {
-            alert("You must be logged in to import articles.");
-            return;
-        }
-
-        if (buttonElement) {
-            buttonElement.disabled = true;
-            buttonElement.innerHTML = 'Importing...';
-        }
-
-        const articleId = title.replace(/ /g, '_');
-        try {
-            const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=text&formatversion=2&format=json&origin=*`;
-            const response = await fetch(url);
-            if (!response.ok) throw new Error('Network error fetching from Wikipedia.');
-
-            const data = await response.json();
-            if (data.error) throw new Error(`Wikipedia API error: ${data.error.info}`);
-            
-            const articleData = {
-                title: data.parse.title,
-                html: this.sanitizeHtml(data.parse.text),
-                importedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                source: 'wikipedia',
-                sourceTitle: title
-            };
-
-            await this.db.collection('articles').doc(articleId).set(articleData);
-            
-            window.app.switchView('wiki');
-            this.renderArticle(articleData);
-
-        } catch (error) {
-            console.error("Import failed:", error);
-            if (buttonElement) buttonElement.innerHTML = 'Failed!';
-        }
-    }
-    
-    sanitizeHtml(htmlString) {
-        const cleanedHtml = htmlString
-            .replace(/<sup class="noprint Inline-Template Template-Fact"[^>]*>\[<i>citation needed<\/i>\]<\/sup>/gi, '')
-            .replace(/<span class="mw-editsection"><span class="mw-editsection-bracket">\[<\/span>.*?<span class="mw-editsection-bracket">\]<\/span><\/span>/gi, '');
-        return cleanedHtml;
-    }
-}
+    draw();
+    return () => { open = false; };
+  }
+})();

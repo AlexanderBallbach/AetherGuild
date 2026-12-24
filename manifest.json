@@ -1,0 +1,10 @@
+{
+  "name": "Aether Guild",
+  "short_name": "Aether Guild",
+  "description": "A map and research archive for unexplained events.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F0F0E",
+  "theme_color": "#0F0F0E",
+  "icons": [{ "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
