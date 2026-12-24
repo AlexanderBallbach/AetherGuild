@@ -10,6 +10,17 @@ jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     steps:
+      # Fail here with a clear message; a live deploy must never be skipped silently.
+      - name: Require the Firebase secret
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AETHERGUILD_8499E }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT" ]; then
+            message="The live site was not deployed: the Actions secret FIREBASE_SERVICE_ACCOUNT_AETHERGUILD_8499E is missing or empty. Add it under Settings > Secrets and variables > Actions, then re-run this job."
+            echo "::error title=Firebase live deploy failed::$message"
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
