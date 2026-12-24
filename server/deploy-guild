@@ -1,0 +1,32 @@
+#!/bin/bash
+# Installs the web app from GitHub main on CT100. Runs on CT109 every five minutes (deploy-guild.timer).
+# Does nothing when main has not moved. Never touches nginx or the database.
+# Undo: point /var/www/guild.aetherguild.org on CT100 at an older folder in /var/www/guild-releases.
+set -euo pipefail
+REPO=https://github.com/AlexanderBallbach/AetherGuild.git
+DIR=/var/lib/deploy-guild NODE=192.168.1.93 CT=100 SITE=/var/www/guild.aetherguild.org REL=/var/www/guild-releases KEEP=3
+FILES=(index.html style.css icons.svg mark.svg manifest.json core.js auth.js reports.js atlas.js aetherpedia.js app.js fonts vendor)
+
+exec 9>/run/deploy-guild.lock; flock -n 9 || exit 0
+mkdir -p "$DIR"
+[ -d "$DIR/repo.git" ] || git init -q --bare "$DIR/repo.git"
+export GIT_TERMINAL_PROMPT=0
+git -C "$DIR/repo.git" fetch -q --depth 1 "$REPO" +main:main
+sha=$(git -C "$DIR/repo.git" rev-parse --short=12 main)
+[ "$(cat "$DIR/live" 2>/dev/null || true)" = "$sha" ] && exit 0
+
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+git -C "$DIR/repo.git" archive main -- "${FILES[@]}" | tar -x -C "$work"
+# Every file the page asks for must be there, or the old version stays.
+grep -oE '(src|href)="[^"#:]+' "$work/index.html" | sed -E 's/^[a-z]+="//; s/\?.*//' | sort -u | while read -r f; do
+  [ -f "$work/$f" ] || { echo "index.html asks for $f, which is not in the list of files" >&2; exit 1; }
+done
+chmod -R u=rwX,go=rX "$work"
+tar -C "$work" --owner=0 --group=0 -czf "$DIR/site.tgz" .
+scp -q "$DIR/site.tgz" "$NODE:/tmp/guild-site.tgz"
+ssh -o BatchMode=yes "$NODE" "set -e; pct push $CT /tmp/guild-site.tgz /tmp/guild-site.tgz; rm -f /tmp/guild-site.tgz
+pct exec $CT -- sh -ec 'rm -rf $REL/$sha; mkdir -p $REL/$sha; tar -xzf /tmp/guild-site.tgz -C $REL/$sha; rm -f /tmp/guild-site.tgz
+test -s $REL/$sha/index.html; touch $REL/$sha; ln -sfn $REL/$sha $SITE.new; mv -T $SITE.new $SITE
+cd $REL; ls -1t | tail -n +$((KEEP+1)) | xargs -r rm -rf'"
+echo "$sha" > "$DIR/live"
+logger -t deploy-guild "installed $sha"; echo "installed $sha"

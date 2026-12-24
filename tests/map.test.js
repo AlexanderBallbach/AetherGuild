@@ -5,7 +5,7 @@
  * input[name=overlay] inside the layers panel, so the page can be restyled freely.
  *
  * Nothing leaves the machine: libraries come from vendor/, map tiles are empty and
- * Overpass data is a small stand-in. Live tile, Overpass and Firebase services are not tested.
+ * Overpass data is a small stand-in. Live tiles, Overpass and the Guild's database are not tested.
  *
  * Run: npm install && npx playwright install chromium && npm test
  */
@@ -27,6 +27,7 @@ let server, browser, base;
 before(async () => {
     server = http.createServer((req, res) => {
         const name = new URL(req.url, 'http://localhost').pathname;
+        if (name.startsWith('/supabase-api/')) return api(req, res, name.slice(13));
         const file = path.join(ROOT, name === '/' ? 'index.html' : path.normalize(name));
         fs.readFile(file, (err, body) => {
             res.writeHead(err ? 404 : 200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
@@ -42,6 +43,32 @@ after(async () => {
     await browser?.close();
     server?.close();
 });
+
+// A small stand-in for the Guild's server. server/guild.sql is what really decides.
+const db = { reports: [], accounts: {}, expired: false, renewed: 0 };
+function api(req, res, name) {
+    let body = '';
+    req.on('data', part => { body += part; }).on('end', () => {
+        const say = (status, data, headers) => { res.writeHead(status, { 'Content-Type': 'application/json', ...headers }); res.end(data ? JSON.stringify(data) : ''); };
+        const row = body ? JSON.parse(body) : {}, token = (req.headers.authorization || '').slice(7);
+        const session = email => ({ access_token: `in-${++db.renewed}`, refresh_token: email, expires_in: 3600, user: { id: email, email } });
+        if (name === '/auth/v1/signup') {
+            if (db.accounts[row.email]) return say(422, { error_code: 'user_already_exists' });
+            db.accounts[row.email] = row.password;
+            return say(200, session(row.email));
+        }
+        if (name === '/auth/v1/token') {
+            if (row.refresh_token) { db.expired = false; return say(200, session(row.refresh_token)); }
+            return db.accounts[row.email] === row.password ? say(200, session(row.email)) : say(400, { error_code: 'invalid_credentials' });
+        }
+        if (name === '/auth/v1/logout') return say(204);
+        if (name !== '/rest/v1/guild_reports') return say(200, [], { 'Content-Range': '*/0' });
+        if (req.method === 'GET') return say(200, db.reports, { 'Content-Range': `0-0/${db.reports.length}` });
+        if (db.expired || !token.startsWith('in-')) return say(401, { code: 'PGRST303' });
+        db.reports.unshift({ user_id: 'ana@example.org', status: 'pending_review', created_at: '2024-04-08T18:00:00Z', ...row });
+        say(201);
+    });
+}
 
 const FAKE_OSM = {
     elements: [
@@ -194,4 +221,42 @@ test('one pan asks for each layer once, however often it was toggled', async t =
     await page.evaluate(() => window.app.map.panBy([900, 0], { duration: 0 }));
     await page.waitForTimeout(1500);
     assert.equal(state.overpass - before, 1);
+});
+
+test('an account can be made, a report sent with an old sign-in, and signed out', async t => {
+    const { page, state } = await open(t);
+    await page.goto(`${base}#send?lat=39.74&lng=-104.99`);
+    await page.fill('#report-title', 'Lights over the ridge');
+    await page.click('#report-form button[type=submit]');
+    const dialog = page.locator('dialog[open]');
+    const enter = async (email, password) => {
+        await page.fill('#auth-email', email);
+        await page.fill('#auth-password', password);
+        await dialog.locator('button[type=submit]').click();
+    };
+    await enter('ana@example.org', 'not-made-yet');
+    await dialog.getByText('Wrong email or password.').waitFor();
+    await dialog.getByText('Create an account').click();
+    await enter('ana@example.org', 'secret-words');
+    await dialog.waitFor({ state: 'hidden' });
+
+    db.expired = true;      // the server no longer takes the token, so the page has to renew it
+    await page.click('#report-form button[type=submit]');
+    await page.waitForFunction(() => location.hash === '#reports');
+    await page.getByText('Lights over the ridge').click();
+    await dialog.getByText('New moon').waitFor();
+    assert.equal(db.reports.length, 1);
+    assert.equal(db.reports[0].emf, null, 'an empty reading is not zero');
+
+    await page.reload();
+    assert.equal(await page.evaluate(() => AG.user.email), 'ana@example.org', 'still signed in after a reload');
+    await page.evaluate(() => AG.signOut());
+    assert.deepEqual(await page.evaluate(() => [AG.user, localStorage.getItem('aether.session')]), [null, null]);
+    assert.deepEqual(state.errors, []);
+});
+
+test('the moon phase is right on known dates', async t => {
+    const { page } = await open(t);
+    const phases = await page.evaluate(() => ['2024-04-08T18:21Z', '2024-04-15T19:13Z', '2025-03-14T06:55Z', '2025-03-22T11:29Z'].map(d => AG.moonPhase(Date.parse(d))));
+    assert.deepEqual(phases, ['New moon', 'First quarter', 'Full moon', 'Last quarter']);
 });
