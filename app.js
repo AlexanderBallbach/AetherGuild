@@ -137,7 +137,7 @@
       row('Theme', 'Night is red on black, for eyes used to the dark', AG.seg('Theme', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark'], ['night', 'Night']], S.theme, (v) => AG.save({ theme: v }))),
       row('Map scale', null, AG.seg('Map scale', [['imperial', 'Miles'], ['metric', 'Kilometers']], S.scale, (v) => AG.save({ scale: v })))],
     about: () => h('div.prose', h('p', 'The Aether Guild keeps a public map of unexplained events, and the background reading to weigh them.'),
-      h('h3', 'What is public'), h('p', 'A report you send is public: its title, notes, readings, spot and date. It also carries your account number. The same account works on the other Guild sites. Settings and saved places stay in this browser.'),
+      h('h3', 'What is public'), h('p', 'A report you send is public: its title, notes, readings, spot and date. It also carries your account number. You can change or delete your own reports. The same account works on the other Guild sites. Settings and saved places stay in this browser.'),
       h('h3', 'Where the data comes from'), h('p', 'Map: OpenFreeMap, OpenMapTiles and OpenStreetMap. Satellite: Esri. Town search: Open-Meteo and GeoNames. Landmarks, power lines and masts: OpenStreetMap. Articles: Wikipedia. Your browser asks these services directly, so they see those requests.')),
   };
 

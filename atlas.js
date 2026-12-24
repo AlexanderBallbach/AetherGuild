@@ -171,7 +171,7 @@
   }
   function openReport(r) {
     setSpot(null);
-    openDrawer(r.title, AG.reportBody(r));
+    openDrawer(r.title, AG.reportBody(r, null, closeDrawer));
   }
   function openSpot(p) {
     setSpot(p);

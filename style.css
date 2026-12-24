@@ -112,7 +112,7 @@ textarea.field { padding: 9px 12px; line-height: 1.5; resize: vertical; display:
 .pair label, .label { font-size: var(--control); font-weight: 500 }
 .links { display: flex; justify-content: space-between; gap: 12px } .links button { min-height: 32px }
 .join { display: flex; gap: 8px }
-.actions { display: flex; flex-wrap: wrap; gap: 8px }
+.actions { display: flex; flex-wrap: wrap; gap: 8px } .actions + .own { margin-top: 8px }
 
 /* Cards, rows, threat levels */
 .card { background: var(--surface); border-radius: var(--r-card); padding: 17px 20px; min-width: 0 }
@@ -167,7 +167,7 @@ input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; backgroun
 input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ink) }
 .drawer { position: absolute; right: 16px; top: 16px; z-index: 5; width: min(340px, calc(100% - 32px)); max-height: calc(100% - 32px); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet) }
 .drawer h3 { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 6px; font-size: var(--small); font-weight: 500; color: var(--dim) }
-.drawer .form, .drawer .actions { margin-top: 14px }
+.drawer .form, .drawer .actions { margin-top: 14px } .drawer .own { margin-top: 8px }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
 .choice { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-btn); background: var(--raised); font-size: var(--small); font-weight: 500; cursor: pointer }
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
