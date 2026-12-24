@@ -12,8 +12,24 @@ jobs:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
+      # Secrets can't be read in a step's `if`, so turn "is it set?" into an output.
+      - name: Check for the Firebase secret
+        id: firebase
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AETHERGUILD_8499E }}
+        run: |
+          if [ -n "$SERVICE_ACCOUNT" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            message="No preview was deployed: the Actions secret FIREBASE_SERVICE_ACCOUNT_AETHERGUILD_8499E is missing or empty. Add it under Settings > Secrets and variables > Actions, then re-run this job."
+            echo "::warning title=Firebase preview skipped::$message"
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/checkout@v4
+        if: ${{ steps.firebase.outputs.configured == 'true' }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: ${{ steps.firebase.outputs.configured == 'true' }}
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AETHERGUILD_8499E }}
