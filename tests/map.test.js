@@ -4,8 +4,8 @@
  * It relies only on window.app.map, a few element ids, and input[name=basemap] /
  * input[name=overlay] inside the layers panel, so the page can be restyled freely.
  *
- * Nothing leaves the machine: libraries come from node_modules, and basemaps and
- * Overpass data are small stand-ins. Live tile, Overpass and Firebase services are not tested.
+ * Nothing leaves the machine: libraries come from vendor/, map tiles are empty and
+ * Overpass data is a small stand-in. Live tile, Overpass and Firebase services are not tested.
  *
  * Run: npm install && npx playwright install chromium && npm test
  */
@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const DENVER = { longitude: -104.99, latitude: 39.74 };
 const SIZES = { desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const CORS = { 'access-control-allow-origin': '*' };
 
 let server, browser, base;
@@ -43,50 +43,30 @@ after(async () => {
     server?.close();
 });
 
-// A basemap with one background and one label layer. Each has its own glyphs, as the real ones do.
-function fakeStyle(url) {
-    const name = new URL(url).pathname.replace(/\W+/g, '-');
-    return {
-        version: 8,
-        name,
-        glyphs: `https://glyphs.invalid/${name}/{fontstack}/{range}.pbf`,
-        sources: { places: { type: 'geojson', data: { type: 'Point', coordinates: [DENVER.longitude, DENVER.latitude] } } },
-        layers: [
-            { id: 'background', type: 'background', paint: { 'background-color': '#222' } },
-            { id: 'place', type: 'symbol', source: 'places', layout: { 'text-field': 'Denver', 'text-font': ['Open Sans Bold'] } }
-        ]
-    };
-}
-
 const FAKE_OSM = {
     elements: [
-        { type: 'node', id: 1, lat: 39.739, lon: -104.991, tags: { name: 'A' } },
-        { type: 'node', id: 2, lat: 39.741, lon: -104.989 },
-        { type: 'way', id: 3, nodes: [1, 2], tags: { power: 'line' } }
+        { type: 'node', id: 1, lat: 39.739, lon: -104.991 },
+        { type: 'way', id: 3, geometry: [{ lat: 39.739, lon: -104.991 }, { lat: 39.741, lon: -104.989 }] }
     ]
 };
+const FAKE_TILES = { tilejson: '3.0.0', tiles: ['https://tiles.invalid/{z}/{x}/{y}.pbf'], minzoom: 0, maxzoom: 14 };
 
-async function open(t, { size = 'desktop', styleDelay = 0 } = {}) {
+async function open(t, { size = 'desktop', tileDelay = 0 } = {}) {
     const context = await browser.newContext({ viewport: SIZES[size], geolocation: DENVER, permissions: ['geolocation'] });
     t.after(() => context.close());
     const state = { errors: [], overpass: 0 };
 
     await context.route(url => url.hostname !== '127.0.0.1', async route => {
         const url = route.request().url();
-        const lib = (file, contentType) => route.fulfill({ path: path.join(ROOT, 'node_modules', file), contentType, headers: CORS });
         const json = data => route.fulfill({ json: data, headers: CORS });
-        const firebase = url.match(/firebase-(\w+)-compat\.js/);
 
-        if (/maplibre-gl[^/]*\.js/.test(url)) return lib('maplibre-gl/dist/maplibre-gl.js', 'text/javascript');
-        if (/maplibre-gl[^/]*\.css/.test(url)) return lib('maplibre-gl/dist/maplibre-gl.css', 'text/css');
-        if (/feather/.test(url)) return lib('feather-icons/dist/feather.min.js', 'text/javascript');
-        if (firebase) return lib(`firebase/firebase-${firebase[1]}-compat.js`, 'text/javascript');
         if (/overpass/.test(url)) { state.overpass++; return json(FAKE_OSM); }
-        if (/glyphs\.invalid/.test(url)) return route.fulfill({ body: Buffer.alloc(0), headers: CORS });
-        if (/style\.json/.test(url)) {
-            await new Promise(resolve => setTimeout(resolve, styleDelay));
-            return json(fakeStyle(url));
+        if (/openfreemap\.org\/planet$/.test(url)) {
+            await new Promise(resolve => setTimeout(resolve, tileDelay));
+            return json(FAKE_TILES);
         }
+        if (/\.pbf$/.test(url)) return route.fulfill({ body: Buffer.alloc(0), headers: CORS });
+        if (/World_Imagery/.test(url)) return route.fulfill({ path: path.join(ROOT, 'tests/tile.png'), contentType: 'image/png', headers: CORS });
         return route.abort();
     });
 
@@ -170,7 +150,7 @@ test('each layer turns on and off', async t => {
 });
 
 test('a layer chosen while the map is loading appears once it has loaded', async t => {
-    const { page, state } = await open(t, { styleDelay: 1500 });
+    const { page, state } = await open(t, { tileDelay: 1500 });
     await page.click('#toggle-layers-btn');
     const { id } = (await overlays(page)).find(o => !o.on);
     await overlay(page, id).click();
@@ -188,14 +168,16 @@ test('switching basemap keeps the chosen layers and the label setting', async t 
     await page.click('#toggle-layers-btn');
     for (const { id } of await overlays(page)) await overlay(page, id).click(); // flip every layer
     await page.waitForTimeout(300);
-    const chosen = await visibleLayers(page);
+    const own = layers => layers.filter(id => /^ov-|^report|^cluster|^cities$/.test(id));
+    const chosen = own(await visibleLayers(page));
+    assert.ok(chosen.includes('ov-power') && !chosen.includes('cities'));
 
     const basemaps = page.locator('#layer-tree-container input[name=basemap]');
     for (const i of [1, 0]) {
         const before = await page.evaluate(() => window.app.map.getStyle().name);
         await basemaps.nth(i).click();
         await page.waitForFunction(name => window.app.map.getStyle()?.name !== name, before);
-        await layersWhere(page, 'layers changed with the basemap', same(chosen));
+        await layersWhere(page, 'layers changed with the basemap', layers => same(chosen)(own(layers)));
     }
     assert.deepEqual(state.errors, []);
 });
@@ -205,11 +187,11 @@ test('one pan asks for each layer once, however often it was toggled', async t =
     await mapReady(page);
     await goTo(page, 15.5);
     await page.click('#toggle-layers-btn');
-    const { id } = (await overlays(page)).find(o => !o.on);
+    const id = 'power'; // comes live from Overpass
     for (let i = 0; i < 5; i++) await overlay(page, id).click();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(1200);
     const before = state.overpass;
-    await page.evaluate(() => window.app.map.panBy([50, 0], { duration: 0 }));
-    await page.waitForTimeout(1000);
+    await page.evaluate(() => window.app.map.panBy([900, 0], { duration: 0 }));
+    await page.waitForTimeout(1500);
     assert.equal(state.overpass - before, 1);
 });

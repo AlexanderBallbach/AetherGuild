@@ -14,9 +14,6 @@
     "firebase-tools": "^15.1.0"
   },
   "devDependencies": {
-    "feather-icons": "4.29.2",
-    "firebase": "9.22.1",
-    "maplibre-gl": "3.6.2",
     "playwright": "1.63.0"
   }
 }

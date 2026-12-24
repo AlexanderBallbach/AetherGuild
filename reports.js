@@ -1,0 +1,151 @@
+// Field reports: reading them, the Reports page, one report, and sending one.
+(function () {
+  'use strict';
+  const { h, icon } = AG;
+  const MAX = 1000;
+
+  // ---- the reports, and how fresh they are ----
+  // A failed read keeps the last good list and says so. It never turns into "no reports".
+  const R = AG.reports = { list: null, at: 0, failed: false, busy: null };
+  const watchers = new Set();
+  R.on = (f) => { watchers.add(f); return () => watchers.delete(f); };
+  const tell = () => watchers.forEach((f) => f());
+  const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+  function read(doc) {
+    const d = doc.data(), env = d.env || {}, meta = d.metadata || {};
+    if (num(d.lat) == null || num(d.lng) == null || Math.abs(d.lat) > 90 || Math.abs(d.lng) > 180) return null;
+    return {
+      id: doc.id, title: String(d.title || 'Untitled report'), details: String(d.details || ''), level: AG.level(d.color), lat: d.lat, lng: d.lng,
+      time: d.timestamp && d.timestamp.toMillis ? d.timestamp.toMillis() : null, user: d.userId, status: d.status,
+      emf: num(env.emf), temp: num(env.temp), sound: num(env.sound), moon: meta.astronomy && meta.astronomy.moonPhase,
+    };
+  }
+  R.load = function (force) {
+    if (R.busy) return R.busy;
+    if (!force && R.list && Date.now() - R.at < 300000) return Promise.resolve();
+    // From the server only: offline, Firestore answers from an empty cache as if there were no reports.
+    R.busy = AG.db.collection('reports').orderBy('timestamp', 'desc').limit(MAX).get({ source: 'server' })
+      .then((q) => { R.list = q.docs.map(read).filter(Boolean); R.at = Date.now(); R.failed = false; }, (e) => { console.error('Reports:', e); R.failed = true; })
+      .finally(() => { R.busy = null; tell(); });
+    tell();
+    return R.busy;
+  };
+  R.state = function () {
+    if (R.failed) return R.list ? "Couldn't refresh. This list is from " + AG.ago(R.at) + '.' : "Couldn't load reports.";
+    if (!R.list) return 'Loading reports.';
+    return (R.list.length === MAX ? 'Latest ' : '') + AG.count(R.list.length, 'report') + ', checked ' + AG.ago(R.at);
+  };
+
+  // ---- one report ----
+  /** The body of a report, for the drawer on the Atlas and the window on the Reports page. */
+  AG.reportBody = function (r, actions) {
+    const fact = (k, v) => (v == null || v === '' ? null : h('div', h('dt', k), h(/\d/.test(v) ? 'dd.num' : 'dd', v)));
+    return [
+      h('div.level-line', AG.plate(r.level), h('b', r.level.name + ' threat')),
+      r.details ? h('p.details', r.details) : h('p.dim', 'No notes were written.'),
+      h('dl.facts', fact('Sent', r.time ? AG.date(r.time) : 'Date unknown'), fact('Location', AG.coords(r.lat, r.lng)),
+        fact('EMF', r.emf == null ? null : r.emf + ' mG'), fact('Temperature', r.temp == null ? null : r.temp + ' °C'), fact('Sound', r.sound == null ? null : r.sound + ' dB'),
+        fact('Moon', r.moon), fact('Review', r.status === 'pending_review' ? 'Waiting for review' : r.status)),
+      h('div.actions', actions, h('a.btn.plain', { href: '#aetherpedia?q=' + encodeURIComponent(r.title) }, icon('book'), 'Look up')),
+    ];
+  };
+
+  // ---- the Reports page ----
+  AG.views.reports = function (root, query) {
+    let level = 0, mine = false;
+    const sub = h('p.sub', { role: 'status' }), bar = h('div.filters'), out = h('div');
+    AG.fill(root, h('div.page', h('div.page-head', h('div', h('h1.title', 'Reports'), sub),
+      h('button.btn.plain', { onclick: () => R.load(true) }, icon('refresh'), 'Refresh'), h('a.btn', { id: 'add-report-btn', href: '#send' }, icon('add'), 'Send a report')), bar, out));
+    function open(r) {
+      const d = AG.dialog(r.title, AG.reportBody(r, h('a.btn', { href: '#atlas?report=' + encodeURIComponent(r.id) }, icon('map'), 'Show on the map')));
+      d.addEventListener('click', (e) => { if (e.target.closest('a')) d.close(); });
+    }
+    function draw() {
+      sub.textContent = R.state();
+      if (!AG.user) mine = false;
+      bar.hidden = !(R.list && R.list.length);
+      AG.fill(bar, AG.seg('Threat level', [[0, 'All levels']].concat(AG.LEVELS.map((l) => [l.n, l.name])), level, (v) => { level = v; draw(); }),
+        AG.user ? AG.seg('Whose reports', [[false, 'Everyone'], [true, 'Mine']], mine, (v) => { mine = v; draw(); }) : null);
+      const list = (R.list || []).filter((r) => (!level || r.level.n === level) && (!mine || r.user === AG.user.uid));
+      if (!R.list) AG.fill(out, h('div.card.empty', R.failed ? [h('b', "Couldn't load reports"), h('p', 'Check your connection, then try again.'), h('button.btn', { onclick: () => R.load(true) }, 'Try again')] : h('p', 'Loading reports.')));
+      else if (!R.list.length) AG.fill(out, h('div.card.empty', h('b', 'No reports yet'), h('p', 'Reports people send show here and on the Atlas, newest first.'), h('a.btn', { href: '#send' }, 'Send the first report')));
+      else if (!list.length) AG.fill(out, h('div.card.empty', h('b', 'No reports match'), h('p', 'Choose another level' + (mine ? ', or Everyone.' : '.'))));
+      else AG.fill(out, h('ul.card.rows', list.map((r) => h('li', h('button.row', { onclick: () => open(r) }, AG.plate(r.level),
+        h('span.row-text', h('b', r.title), h('span.dim', r.details || 'No notes')),
+        h('span.row-end', h('span', r.level.name), h('span.dim', r.time ? AG.date(r.time) : 'Date unknown')))))));
+    }
+    R.load();
+    draw();
+    const off = [R.on(draw), AG.onUser(draw)];
+    return () => off.forEach((f) => f());
+  };
+
+  // ---- sending one ----
+  // Kept while this tab is open, so leaving the page or signing in does not lose what was typed.
+  const blank = () => ({ title: '', level: 1, details: '', emf: '', temp: '', sound: '', at: null });
+  let draft = blank();
+  AG.views.send = function (root, query) {
+    const lat = parseFloat(query.get('lat')), lng = parseFloat(query.get('lng'));
+    if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) draft.at = { lat, lng };
+    const spot = h('div.spot-map'), where = h('span.num', { 'aria-live': 'polite' }), levels = h('div'), err = h('p.error', { role: 'alert' }), go = h('button.btn', { type: 'submit' });
+    const input = (key, attrs, tag) => { const n = h((tag || 'input') + '.field', Object.assign({ id: 'report-' + key, oninput: () => { draft[key] = n.value; } }, attrs)); n.value = draft[key]; return n; };
+    const pair = (key, label, n) => h('div.pair', h('label', { for: 'report-' + key }, label), n);
+    const form = h('form', { id: 'report-form', onsubmit: submit },
+      h('section.card', h('div.card-head', h('h2', 'Where')), h('div.spot', spot, h('span.pin')),
+        h('div.spot-end', where, h('button.btn.plain', { onclick: () => AG.locate().then((p) => { if (map) map.jumpTo({ center: [p.lng, p.lat], zoom: 14 }); else { draft.at = p; place(); } }, (e) => AG.toast(e.message)) }, icon('locate'), 'Use my location')),
+        h('p.dim', 'Move the map until the pin is on the spot. Reports are public, so do not mark a home.')),
+      h('section.card.form', h('div.card-head', h('h2', 'What')), pair('title', 'Title', input('title', { required: true, maxlength: 120, placeholder: 'Lights over the ridge', autocomplete: 'off' })),
+        h('div.pair', h('span.label', 'Threat level'), levels), pair('details', 'Notes', input('details', { rows: 5, maxlength: 5000, placeholder: 'What happened, when, and who saw it' }, 'textarea'))),
+      h('section.card', h('div.card-head', h('h2', 'Readings'), AG.info('Readings', 'Readings help rule out ordinary causes, such as a power line or a loud road nearby. Leave a field empty if you did not measure it.'), h('span.dim.end', 'Optional')),
+        h('div.thirds', pair('emf', 'EMF, mG', input('emf', { type: 'number', step: 'any', min: 0 })), pair('temp', 'Temperature, °C', input('temp', { type: 'number', step: 'any' })), pair('sound', 'Sound, dB', input('sound', { type: 'number', step: 'any' })))),
+      err, go);
+    AG.fill(root, h('div.page.narrow', h('div.page-head', h('div', h('h1.title', 'Send a report'), h('p.sub', 'Shown to everyone on the Atlas and in Reports.')), h('a.btn.plain', { href: '#reports' }, icon('back'), 'Reports')), form));
+    const drawLevels = () => AG.fill(levels, h('div.seg', { role: 'group', 'aria-label': 'Threat level' }, AG.LEVELS.map((l) => h('button', { 'aria-pressed': String(l.n === draft.level), onclick: () => { draft.level = l.n; drawLevels(); } }, icon('lv' + l.n, 'c' + l.n), l.name))));
+    drawLevels();
+    const label = () => { go.textContent = AG.user ? 'Send report' : 'Sign in to send'; };
+    label();
+    let map = null;
+    const place = () => { where.textContent = draft.at ? AG.coords(draft.at.lat, draft.at.lng) : 'No spot chosen yet'; };
+    place();
+    try {
+      const c = draft.at || AG.mapCenter();
+      map = new maplibregl.Map({ container: spot, style: AG.mapStyle(true), center: [c.lng, c.lat], zoom: draft.at ? 13 : Math.max(3, c.zoom || 3), attributionControl: false, dragRotate: false, pitchWithRotate: false });
+      map.addControl(new maplibregl.AttributionControl({ compact: true }));
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+      map.touchZoomRotate.disableRotation();
+      map.on('move', () => { const p = map.getCenter().wrap(); draft.at = { lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) }; place(); });
+    } catch (e) { console.error('Map:', e); AG.fill(spot, h('p.empty', "This browser couldn't draw the map. Use my location instead.")); }
+    async function submit(e) {
+      e.preventDefault();
+      err.textContent = '';
+      if (!draft.at) { err.textContent = 'Move the map to choose where it happened.'; return; }
+      if (!draft.title.trim()) { err.textContent = 'Give the report a title.'; return; }
+      if (!AG.user) { AG.signIn('Sign in to send this report. What you wrote stays here.'); return; }
+      const n = (v) => (v === '' || !isFinite(v) ? null : Number(v));     // an empty field is not a reading of zero
+      go.disabled = true;
+      go.textContent = 'Sending';
+      try {
+        const ref = AG.db.collection('reports').doc();
+        const sent = ref.set({
+          title: draft.title.trim(), color: AG.LEVELS[draft.level - 1].key, lat: draft.at.lat, lng: draft.at.lng, details: draft.details.trim(),
+          env: { emf: n(draft.emf), temp: n(draft.temp), sound: n(draft.sound) }, userId: AG.user.uid, timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+        });
+        // Offline, Firestore waits without an answer and sends once the connection is back.
+        const slow = Symbol('slow'), r = await Promise.race([sent, new Promise((ok) => setTimeout(ok, 15000, slow))]);
+        const kept = draft;
+        draft = blank();
+        if (r === slow) AG.toast('No answer yet. Keep this tab open and the report goes when you are back online.');
+        else AG.toast('Report sent.');
+        sent.then(() => R.load(true), () => { draft = kept; AG.toast("The report didn't send. Open Send a report to try again."); });
+        location.hash = '#reports';
+      } catch (x) {
+        console.error('Send:', x);
+        err.textContent = x.code === 'permission-denied' ? 'This account cannot send reports. Sign out, sign in again and retry.' : "Couldn't send the report. What you wrote is still here, so try again.";
+        go.disabled = false;
+        label();
+      }
+    }
+    const off = AG.onUser(label);
+    return () => { off(); if (map) map.remove(); };
+  };
+})();

@@ -1,6 +1,6 @@
 # Aether Guild | Project Bible & Vision Document
 
-**Version:** 2.2 (MapLibre Migration)
+**Version:** 3.0 (LiftCharge design)
 **Status:** In Development
 **Founder:** Alexander Ballbach
 **Organization:** The Aether Guild
@@ -15,14 +15,17 @@ Its primary purpose is to be a secure, professional, and scientifically-minded p
 
 ---
 
-## 2. Design Philosophy: The "Aetheric Interface"
+## 2. Design Philosophy
 
-The UI/UX is built on a crucial duality: it must be a **"sleek, vibrant, and sexy web app"** while simultaneously feeling **"mature, clinical, and sophisticated."** The aesthetic is that of a high-tech laboratory instrument—precise, data-driven, yet beautiful and engaging to use.
+The interface follows the same principles as LiftCharge: a tool people trust, with quiet chrome and rich data. The two products share the principles only, no code or backend.
 
-*   **Aesthetic:** Clean, fast, and data-forward. The interface uses the `Exo` font family for a technical yet readable feel. Animations are purposeful and subtle, reinforcing the sense of a responsive, high-tech tool.
-*   **Theming:** A custom CSS variable system (`style.css`) enables a seamless user experience.
-    *   **Modes:** Supports both **Light and Dark modes**.
-    *   **Customization:** Users can change the primary accent color and choose from pre-designed themes.
+*   **Color is data.** Threat levels and map layers have color. Buttons, tabs and headings do not. Every level also has a shape and a word.
+*   **No decoration.** No gradients, glow, glass, shadows, emoji or accent color, and no text under 13px.
+*   **Never hide the state.** Show how old data is. A failed read says it failed; it never looks like "nothing here", and never shows sample data.
+*   **Explanations sit behind (i).** On the page: labels, values, instructions and errors.
+*   **Type:** IBM Plex Sans for words, Plex Serif for titles, Plex Mono for numbers.
+*   **Themes:** System, Light, Dark, and Night (red on black, for fieldwork in the dark). Tokens are at the top of `style.css`; map colors are in `atlas.js`.
+*   **Layout:** a side bar on wide screens, a bottom bar on phones. Three pages: Atlas, Reports, Aetherpedia.
 *   **Gamification:** The system for ranks and reputation is subtle and professional, signifying career progression rather than "playing a game." The goal is to reward quality contributions with greater responsibility.
 
 ---
@@ -65,7 +68,7 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 #### 3. Clinical Field Tools (Interaction)
 *   **Zoom Acceleration Slider:** A vertical slider with "+" and "-" buttons that offers smooth, interpolated zooming physics (momentum-based), mimicking Google Earth Pro.
 *   **Smooth Keyboard Navigation:** WASD/Arrow keys allow for fluid, diagonal panning with momentum/smoothing, eliminating "jerky" step-movements.
-*   **The Chronos Slider (Coming Soon):** A planned timeline tool to "scrub" through history and visualize phenomena density changes over decades.
+*   **Date slider:** Drag it to see only the reports sent up to a date.
 *   **Spatial Filters:** Filter visible pins by manifestation type or environmental conditions (e.g., "Show only pins submitted during a New Moon").
 *   **User Geolocation:** A "Center on My Location" button using browser GPS.
 
@@ -107,9 +110,11 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 
 ## 4. Technical Stack & Architecture
 
-*   **Frontend:** Vanilla JavaScript SPA.
-    *   **Styling:** Custom "Aetheric Interface" CSS system (Glassmorphism, Dark/Light modes).
-    *   **Mapping Engine:** **MapLibre GL JS** (Vector tiles, WebGL).
+*   **Frontend:** Vanilla JavaScript, no build step. Classic scripts share one global, `AG`.
+    *   `core.js` settings, theme, DOM helpers. `auth.js` Firebase and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `app.js` navigation, search, settings.
+    *   **Mapping Engine:** **MapLibre GL JS** with OpenFreeMap vector tiles.
+    *   **Libraries:** kept in `vendor/` (MapLibre 3.6.2, Firebase 9.22.1), fonts in `fonts/` (OFL), icons in `icons.svg` (Material Symbols, Apache 2.0).
+    *   **After changing a script or `style.css`,** raise its `?v=` in `index.html`, so browsers do not mix old and new files.
 *   **Backend:** Google Firebase (Firestore, Auth, Functions).
 *   **CI/CD:** GitHub Actions for automated Firebase Hosting deployment.
 
@@ -119,7 +124,7 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 
 1.  **Firebase Configuration:** `firebase-config.js` (gitignored).
 2.  **GitHub Secrets:** `FIREBASE_SERVICE_ACCOUNT...` for CI/CD.
-3.  **Local Emulators:** `firebase emulators:start` for offline testing.
-4.  **Map Check:** `npm install && npx playwright install chromium && npm test` checks map loading and the layers menu in a browser. It uses stand-in map data, so it needs no keys.
+3.  **Tests:** `npm install`, `npx playwright install chromium`, then `npm test`.
+4.  **Local Emulators:** `firebase emulators:start` for offline testing.
 
 This document serves as the master specification for the Aether Guild platform.
