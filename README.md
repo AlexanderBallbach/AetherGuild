@@ -90,7 +90,7 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 
 ### C. The Aetherpedia (The Archive & Wiki)
 
-*   **Functionality:** A dynamic, multi-page knowledge base backed by Firestore.
+*   **Functionality:** A dynamic, multi-page knowledge base kept in the Guild's own database.
 *   **Wikipedia Integration:**
     *   **Unified Search:** Queries both Aetherpedia and Wikipedia APIs.
     *   **On-Demand Import:** Users can import Wikipedia articles, which are sanitized and stored in the Guild's database with proper attribution.
@@ -111,20 +111,33 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 ## 4. Technical Stack & Architecture
 
 *   **Frontend:** Vanilla JavaScript, no build step. Classic scripts share one global, `AG`.
-    *   `core.js` settings, theme, DOM helpers. `auth.js` Firebase and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `app.js` navigation, search, settings.
+    *   `core.js` settings, theme, DOM helpers. `auth.js` the server and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `app.js` navigation, search, settings.
     *   **Mapping Engine:** **MapLibre GL JS** with OpenFreeMap vector tiles.
-    *   **Libraries:** kept in `vendor/` (MapLibre 3.6.2, Firebase 9.22.1), fonts in `fonts/` (OFL), icons in `icons.svg` (Material Symbols, Apache 2.0).
+    *   **Libraries:** kept in `vendor/` (MapLibre 3.6.2), fonts in `fonts/` (OFL), icons in `icons.svg` (Material Symbols, Apache 2.0).
     *   **After changing a script or `style.css`,** raise its `?v=` in `index.html`, so browsers do not mix old and new files.
-*   **Backend:** Google Firebase (Firestore, Auth, Functions).
-*   **CI/CD:** GitHub Actions for automated Firebase Hosting deployment.
+*   **Backend:** self-hosted Supabase (Postgres, PostgREST, GoTrue) on the Guild's homelab. The page talks to it at `/supabase-api/` on its own address, with plain `fetch` calls in `auth.js`.
+*   **Hosting:** nginx on the homelab, behind a Cloudflare Tunnel, at https://guild.aetherguild.org.
+
+### Tables
+
+`server/guild.sql` makes them and says who may do what. It is safe to run again.
+
+*   `guild_reports`: anyone reads, a signed-in account adds reports under its own name. 30 an hour per account.
+*   `guild_articles`: anyone reads, a signed-in account adds an article that is not there yet. 20 an hour per account.
+*   Nobody can change or delete either through the site. Moderate in Supabase Studio.
+*   The moon phase is worked out in the browser from the time a report was sent, so it is not stored.
+
+### Accounts
+
+Accounts are shared with the Guild's other sites. The server cannot send mail yet, so there is no password reset by email. To set a new password for somebody by hand, use the admin API with the service key, on the homelab only: `PUT /auth/v1/admin/users/<id>` with `{"password": "..."}`.
 
 ---
 
 ## 5. Setup & Development
 
-1.  **Firebase Configuration:** `firebase-config.js` (gitignored).
-2.  **GitHub Secrets:** `FIREBASE_SERVICE_ACCOUNT...` for CI/CD.
-3.  **Tests:** `npm install`, `npx playwright install chromium`, then `npm test`.
-4.  **Local Emulators:** `firebase emulators:start` for offline testing.
+1.  **Run it:** `npm test` serves the folder and checks the map in a real browser. First `npm install` and `npx playwright install chromium`.
+2.  **Deploy:** merge to `main`. The homelab looks for a new `main` every five minutes and installs it (`server/deploy-guild`). New files at the top level must be added to the list in that script.
+3.  **By hand:** changes to `server/guild.sql` and `server/guild.aetherguild.org.conf` are not installed by a merge.
+4.  **Backups:** the database is dumped every night and each dump is checked (`server/backup-supabase`).
 
 This document serves as the master specification for the Aether Guild platform.

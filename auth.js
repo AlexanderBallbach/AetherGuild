@@ -1,29 +1,106 @@
-// Firebase, signing in, and the investigator's rank.
+// The Guild's server, signing in, and the investigator's rank.
 (function () {
   'use strict';
   const { h } = AG;
-  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
-  const auth = firebase.auth();
-  AG.db = firebase.firestore();
-  AG.user = null;
+  // The Guild's Supabase, on the same address as the page. The key is public: it only says "a visitor".
+  // What a visitor or an account may do is decided in server/guild.sql.
+  const API = '/supabase-api';
+  const KEY = 'eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJyb2xlIjogImFub24iLCAiaXNzIjogInN1cGFiYXNlIiwgImlhdCI6IDE3ODI1MDI0NTksICJleHAiOiAyMDk3ODYyNDU5fQ.I8ufpOapQ_rUvlgW3c4vdG2TvMt4i_61HJATljd-DFg';
+  const STORE = 'aether.session';
+
+  // ---- the session ----
+  let session = readStore();
+  AG.user = session && session.user;
   const watchers = new Set();
   AG.onUser = (f) => { watchers.add(f); return () => watchers.delete(f); };
-  auth.onAuthStateChanged((u) => { AG.user = u; watchers.forEach((f) => f(u)); });
-  AG.signOut = () => auth.signOut().then(() => AG.toast('Signed out.'), () => AG.toast("Couldn't sign out. Try again."));
+  function readStore() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE));
+      return s && s.access && s.refresh && s.user && s.user.uid ? s : null;
+    } catch (e) { return null; }
+  }
+  function use(s) {
+    const was = AG.user && AG.user.uid;
+    session = s;
+    AG.user = s && s.user;
+    if ((AG.user && AG.user.uid) !== was) watchers.forEach((f) => f(AG.user));
+  }
+  function keep(s) {
+    // Without storage, the sign-in lasts until this page closes.
+    try { if (s) localStorage.setItem(STORE, JSON.stringify(s)); else localStorage.removeItem(STORE); } catch (e) { /* storage is off */ }
+    use(s);
+  }
+  const made = (r) => ({ access: r.access_token, refresh: r.refresh_token, until: Date.now() + r.expires_in * 1000, user: { uid: r.user.id, email: r.user.email } });
+  // Signing in or out in another tab counts here too.
+  window.addEventListener('storage', (e) => { if (e.key === STORE || e.key === null) use(readStore()); });
+
+  // ---- requests ----
+  async function call(path, { method, body, token, prefer } = {}) {
+    const headers = { apikey: KEY, Authorization: 'Bearer ' + (token || KEY) };
+    if (body) headers['Content-Type'] = 'application/json';
+    if (prefer) headers.Prefer = prefer;
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
+    try {
+      let r;
+      try { r = await fetch(API + path, { method: method || 'GET', headers, body: body && JSON.stringify(body), signal: stop.signal, cache: 'no-store' }); } catch (e) { throw Object.assign(new Error('No answer'), { code: 'offline' }); }
+      const text = await r.text().catch(() => { throw Object.assign(new Error('No answer'), { code: 'offline' }); });
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { if (r.ok) throw Object.assign(new Error('Not JSON'), { code: 'bad-answer' }); }
+      if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status + ' ' + ((data && (data.msg || data.message)) || '')), { status: r.status, code: data && (data.error_code || data.code) });
+      const total = /\/(\d+)$/.exec(r.headers.get('content-range') || '');
+      return { data, total: total ? Number(total[1]) : null };
+    } finally { clearTimeout(timer); }
+  }
+  // A refresh token works once, so only one tab may use it at a time.
+  const alone = (f) => (navigator.locks ? navigator.locks.request(STORE, f) : f());
+  let renewing = null;
+  function renew(old) {
+    renewing = renewing || alone(async () => {
+      const s = readStore() || session;
+      if (!s) return;
+      if (s.access !== old) { use(s); return; }                       // another tab has done it
+      try { keep(made((await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } })).data)); } catch (e) {
+        if (e.status === 400 || e.status === 401 || e.status === 403) keep(null);       // the server ended the session
+        else throw e;                                                 // no answer: still signed in
+      }
+    }).finally(() => { renewing = null; });
+    return renewing;
+  }
+  const ended = () => Object.assign(new Error('Signed out'), { code: 'signed-out' });
+  /** Reads what everyone may read. Gives { data, total }. */
+  AG.read = (path, options) => call('/rest/v1/' + path, options);
+  /** Adds a row as the signed-in account. */
+  AG.add = async function (table, row) {
+    if (session && session.until - Date.now() < 60000) await renew(session.access);
+    if (!session) throw ended();
+    const send = () => call('/rest/v1/' + table, { method: 'POST', body: row, token: session.access, prefer: 'return=minimal' });
+    try { return await send(); } catch (e) {
+      if (e.status !== 401) throw e;
+      if (session) await renew(session.access);                                    // a wrong clock hides an old token
+      if (!session) throw ended();
+      return send();
+    }
+  };
+  AG.signOut = function () {
+    const s = session;
+    keep(null);
+    AG.toast('Signed out.');
+    // Ends it on the server as well. If that fails, this browser has forgotten it anyway.
+    if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(() => {});
+  };
 
   const SAY = {
-    'auth/invalid-email': 'That email address is not complete. Check it and try again.',
-    'auth/user-not-found': 'Wrong email or password.',
-    'auth/wrong-password': 'Wrong email or password.',
-    'auth/invalid-credential': 'Wrong email or password.',
-    'auth/invalid-login-credentials': 'Wrong email or password.',
-    'auth/email-already-in-use': 'That email already has an account. Sign in instead.',
-    'auth/weak-password': 'Use a password of at least 6 characters.',
-    'auth/too-many-requests': 'Too many tries. Wait a few minutes, then try again.',
-    'auth/user-disabled': 'This account is turned off.',
-    'auth/network-request-failed': "Couldn't connect. Check your connection and try again.",
+    validation_failed: 'That email address is not complete. Check it and try again.',
+    email_address_invalid: 'That email address is not complete. Check it and try again.',
+    invalid_credentials: 'Wrong email or password.',
+    user_already_exists: 'That email already has a Guild account. Sign in instead.',
+    email_exists: 'That email already has a Guild account. Sign in instead.',
+    weak_password: 'Use a password of at least 6 characters.',
+    over_request_rate_limit: 'Too many tries. Wait a few minutes, then try again.',
+    user_banned: 'This account is turned off.',
+    offline: "Couldn't connect. Check your connection and try again.",
   };
-  const say = (e) => SAY[e.code] || "Couldn't do that just now. Try again in a minute.";
+  const say = (e) => SAY[e.code] || (e.status === 429 ? SAY.over_request_rate_limit : "Couldn't do that just now. Try again in a minute.");
 
   AG.signIn = function (why) {
     let making = false;
@@ -46,18 +123,14 @@
       go.disabled = true;
       err.textContent = '';
       try {
-        await (making ? auth.createUserWithEmailAndPassword(email.value, pass.value) : auth.signInWithEmailAndPassword(email.value, pass.value));
+        keep(made((await call(making ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email.value.trim(), password: pass.value } })).data));
         d.close();
         AG.toast('Signed in.');
       } catch (x) { err.textContent = say(x); }
       go.disabled = false;
     }
-    async function forgot() {
-      if (!email.reportValidity()) return;
-      // The same answer whether or not the address has an account.
-      const sent = 'If that address has an account, a reset link is on its way.';
-      try { await auth.sendPasswordResetEmail(email.value); err.textContent = sent; } catch (x) { err.textContent = x.code === 'auth/user-not-found' ? sent : say(x); }
-    }
+    // The server has no way to send mail yet. README.md, "Accounts", has the steps to reset one by hand.
+    function forgot() { err.textContent = 'Password resets are not available yet. Create an account with another email instead.'; }
     draw();
     email.focus();
   };
@@ -72,10 +145,11 @@
     const u = AG.user;
     if (!u) return [h('p.dim', 'An account lets you send reports and add articles. Reading needs none.'), h('button.btn', { onclick: () => AG.signIn() }, 'Sign in')];
     const box = h('div', h('p.dim', 'Counting your reports.'));
-    AG.db.collection('reports').where('userId', '==', u.uid).get({ source: 'server' }).then((q) => {
-      const r = AG.rank(q.size);
-      AG.fill(box, h('p.big', r.name), h('p.dim', AG.count(q.size, 'report') + ' sent.' + (r.next ? ' ' + r.next.more + ' more to ' + r.next.name + '.' : '')));
-    }, () => AG.fill(box, h('p.dim', "Couldn't count your reports, so your rank is not shown.")));
+    AG.read('guild_reports?select=id&limit=1&user_id=eq.' + encodeURIComponent(u.uid), { prefer: 'count=exact' }).then(({ total }) => {
+      if (total == null) throw new Error('No count');
+      const r = AG.rank(total);
+      AG.fill(box, h('p.big', r.name), h('p.dim', AG.count(total, 'report') + ' sent.' + (r.next ? ' ' + r.next.more + ' more to ' + r.next.name + '.' : '')));
+    }).catch(() => AG.fill(box, h('p.dim', "Couldn't count your reports, so your rank is not shown.")));
     return [box, h('div.set', h('div.set-text', h('b', 'Signed in as'), h('span.dim', u.email)), h('button.btn.plain', { onclick: AG.signOut }, 'Sign out'))];
   };
 })();

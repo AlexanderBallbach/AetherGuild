@@ -11,21 +11,27 @@
   R.on = (f) => { watchers.add(f); return () => watchers.delete(f); };
   const tell = () => watchers.forEach((f) => f());
   const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
-  function read(doc) {
-    const d = doc.data(), env = d.env || {}, meta = d.metadata || {};
+  // Where the moon was in its cycle, from the time alone. Good to about a degree (Meeus, Astronomical Algorithms, 48.4).
+  const MOONS = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
+  AG.moonPhase = function (ms) {
+    const t = (ms / 86400000 - 10957.5) / 36525, sin = (deg) => Math.sin(deg * Math.PI / 180);
+    const d = 297.85019 + 445267.1114 * t, sun = 357.52911 + 35999.05029 * t, moon = 134.9634 + 477198.86751 * t;
+    const ahead = d + 6.289 * sin(moon) - 2.1 * sin(sun) + 1.274 * sin(2 * d - moon) + 0.658 * sin(2 * d) + 0.214 * sin(2 * moon) + 0.11 * sin(d);
+    return MOONS[Math.round((((ahead % 360) + 360) % 360) / 45) % 8];
+  };
+  function read(d) {
     if (num(d.lat) == null || num(d.lng) == null || Math.abs(d.lat) > 90 || Math.abs(d.lng) > 180) return null;
+    const time = Date.parse(d.created_at) || null;
     return {
-      id: doc.id, title: String(d.title || 'Untitled report'), details: String(d.details || ''), level: AG.level(d.color), lat: d.lat, lng: d.lng,
-      time: d.timestamp && d.timestamp.toMillis ? d.timestamp.toMillis() : null, user: d.userId, status: d.status,
-      emf: num(env.emf), temp: num(env.temp), sound: num(env.sound), moon: meta.astronomy && meta.astronomy.moonPhase,
+      id: d.id, title: String(d.title || 'Untitled report'), details: String(d.details || ''), level: AG.level(d.color), lat: d.lat, lng: d.lng,
+      time, user: d.user_id, status: d.status, emf: num(d.emf), temp: num(d.temp), sound: num(d.sound), moon: time && AG.moonPhase(time),
     };
   }
   R.load = function (force) {
     if (R.busy) return R.busy;
     if (!force && R.list && Date.now() - R.at < 300000) return Promise.resolve();
-    // From the server only: offline, Firestore answers from an empty cache as if there were no reports.
-    R.busy = AG.db.collection('reports').orderBy('timestamp', 'desc').limit(MAX).get({ source: 'server' })
-      .then((q) => { R.list = q.docs.map(read).filter(Boolean); R.at = Date.now(); R.failed = false; }, (e) => { console.error('Reports:', e); R.failed = true; })
+    R.busy = AG.read('guild_reports?select=id,user_id,title,color,lat,lng,details,emf,temp,sound,status,created_at&order=created_at.desc&limit=' + MAX)
+      .then(({ data }) => { R.list = data.map(read).filter(Boolean); R.at = Date.now(); R.failed = false; }, (e) => { console.error('Reports:', e); R.failed = true; })
       .finally(() => { R.busy = null; tell(); });
     tell();
     return R.busy;
@@ -45,7 +51,7 @@
       r.details ? h('p.details', r.details) : h('p.dim', 'No notes were written.'),
       h('dl.facts', fact('Sent', r.time ? AG.date(r.time) : 'Date unknown'), fact('Location', AG.coords(r.lat, r.lng)),
         fact('EMF', r.emf == null ? null : r.emf + ' mG'), fact('Temperature', r.temp == null ? null : r.temp + ' °C'), fact('Sound', r.sound == null ? null : r.sound + ' dB'),
-        fact('Moon', r.moon), fact('Review', r.status === 'pending_review' ? 'Waiting for review' : r.status)),
+        fact('Moon when sent', r.moon), fact('Review', r.status === 'pending_review' ? 'Waiting for review' : r.status)),
       h('div.actions', actions, h('a.btn.plain', { href: '#aetherpedia?q=' + encodeURIComponent(r.title) }, icon('book'), 'Look up')),
     ];
   };
@@ -82,7 +88,8 @@
 
   // ---- sending one ----
   // Kept while this tab is open, so leaving the page or signing in does not lose what was typed.
-  const blank = () => ({ title: '', level: 1, details: '', emf: '', temp: '', sound: '', at: null });
+  // The id is made here, so trying again after a lost answer cannot send the same report twice.
+  const blank = () => ({ id: null, title: '', level: 1, details: '', emf: '', temp: '', sound: '', at: null });
   let draft = blank();
   AG.views.send = function (root, query) {
     const lat = parseFloat(query.get('lat')), lng = parseFloat(query.get('lng'));
@@ -104,7 +111,7 @@
     drawLevels();
     const label = () => { go.textContent = AG.user ? 'Send report' : 'Sign in to send'; };
     label();
-    let map = null;
+    let map = null, open = true;
     const place = () => { where.textContent = draft.at ? AG.coords(draft.at.lat, draft.at.lng) : 'No spot chosen yet'; };
     place();
     try {
@@ -125,27 +132,32 @@
       go.disabled = true;
       go.textContent = 'Sending';
       try {
-        const ref = AG.db.collection('reports').doc();
-        const sent = ref.set({
-          title: draft.title.trim(), color: AG.LEVELS[draft.level - 1].key, lat: draft.at.lat, lng: draft.at.lng, details: draft.details.trim(),
-          env: { emf: n(draft.emf), temp: n(draft.temp), sound: n(draft.sound) }, userId: AG.user.uid, timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-        });
-        // Offline, Firestore waits without an answer and sends once the connection is back.
-        const slow = Symbol('slow'), r = await Promise.race([sent, new Promise((ok) => setTimeout(ok, 15000, slow))]);
-        const kept = draft;
+        draft.id = draft.id || crypto.randomUUID();
+        let word = 'Report sent.';
+        try {
+          await AG.add('guild_reports', {
+            id: draft.id, title: draft.title.trim(), color: AG.LEVELS[draft.level - 1].key, lat: draft.at.lat, lng: draft.at.lng, details: draft.details.trim(),
+            emf: n(draft.emf), temp: n(draft.temp), sound: n(draft.sound),
+          });
+        } catch (x) {
+          if (x.code !== '23505') throw x;
+          word = 'This report had already arrived on an earlier try.';
+        }
         draft = blank();
-        if (r === slow) AG.toast('No answer yet. Keep this tab open and the report goes when you are back online.');
-        else AG.toast('Report sent.');
-        sent.then(() => R.load(true), () => { draft = kept; AG.toast("The report didn't send. Open Send a report to try again."); });
-        location.hash = '#reports';
+        AG.toast(word);
+        R.load(true);
+        if (open) location.hash = '#reports';
       } catch (x) {
         console.error('Send:', x);
-        err.textContent = x.code === 'permission-denied' ? 'This account cannot send reports. Sign out, sign in again and retry.' : "Couldn't send the report. What you wrote is still here, so try again.";
+        err.textContent = x.code === 'signed-out' ? 'You were signed out. Sign in again, then send. What you wrote is still here.'
+          : x.status === 429 ? 'You have sent a lot of reports this hour. Wait a while, then send this one.'
+            : x.code === '23514' ? 'A reading is out of range. Check the readings, then try again.'
+              : "Couldn't send the report. What you wrote is still here, so try again.";
         go.disabled = false;
         label();
       }
     }
     const off = AG.onUser(label);
-    return () => { off(); if (map) map.remove(); };
+    return () => { open = false; off(); if (map) map.remove(); };
   };
 })();

@@ -8,7 +8,7 @@
   const link = (title) => '#aetherpedia?article=' + encodeURIComponent(title);
 
   // ---- cleaning ----
-  // Any signed-in account can write an article, so its HTML is not trusted. It is rebuilt from this list of elements and
+  // Any signed-in account can add an article, so its HTML is not trusted. It is rebuilt from this list of elements and
   // attributes, both when it is brought in and every time it is shown.
   const KEEP = new Set('A ABBR B BLOCKQUOTE BR CAPTION CITE CODE DD DFN DIV DL DT EM FIGCAPTION FIGURE H2 H3 H4 H5 H6 HR I IMG LI OL P PRE Q S SMALL SPAN STRONG SUB SUP TABLE TBODY TD TFOOT TH THEAD TR U UL'.split(' '));
   const DROP = new Set('SCRIPT STYLE LINK META TEMPLATE NOSCRIPT IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH AUDIO VIDEO TITLE BASE'.split(' '));
@@ -45,12 +45,11 @@
   };
 
   // ---- the archive ----
-  // Reads every article once per visit, bodies included: the web SDK cannot ask for titles alone.
-  // Good to a few hundred articles; after that, keep the titles in one index document.
+  // Reads the titles once per visit; an article's text only when it is opened.
   let index = null;
   function titles(again) {
     if (!index || again) {
-      index = AG.db.collection('articles').get({ source: 'server' }).then((q) => q.docs.map((d) => String(d.data().title || d.id.replace(/_/g, ' '))).sort((a, b) => a.localeCompare(b)));
+      index = AG.read('guild_articles?select=title').then(({ data }) => data.map((d) => String(d.title)).sort((a, b) => a.localeCompare(b)));
       index.catch(() => { index = null; });
     }
     return index;
@@ -62,9 +61,12 @@
   async function bringIn(title) {
     const got = await AG.json(WIKI + 'w/api.php?action=parse&prop=text&redirects=1&formatversion=2&format=json&origin=*&page=' + encodeURIComponent(title));
     if (got.error) throw Object.assign(new Error(got.error.info), { say: got.error.code === 'missingtitle' ? 'Wikipedia has no article with this name.' : null });
-    const a = { title: got.parse.title, html: AG.cleanHtml(got.parse.text).innerHTML, importedAt: firebase.firestore.FieldValue.serverTimestamp(), source: 'wikipedia', sourceTitle: got.parse.title };
+    const a = { title: got.parse.title, html: AG.cleanHtml(got.parse.text).innerHTML, source_title: got.parse.title };
     if (new Blob([a.html]).size > 1000000) throw Object.assign(new Error('too long'), { say: 'This article is too long for the archive. Read it on Wikipedia instead.' });
-    await AG.db.collection('articles').doc(idOf(a.title)).set(a);
+    // Already there means somebody was quicker, which is just as good.
+    try { await AG.add('guild_articles', a); } catch (e) {
+      if (e.code !== '23505') throw Object.assign(e, { say: e.code === 'signed-out' ? 'You were signed out. Sign in again, then bring it in.' : e.status === 429 ? 'You have brought in a lot of articles this hour. Wait a while, then try again.' : null });
+    }
     index = null;
     return a.title;
   }
@@ -98,16 +100,16 @@
     AG.fill(root, h('div.page', out));
     async function draw() {
       frame(title, 'Loading.');
-      let doc;
-      try { doc = await AG.db.collection('articles').doc(idOf(title)).get({ source: 'server' }); } catch (e) {
+      let d;
+      try { d = (await AG.read('guild_articles?select=title,html,source,source_title,imported_at&id=eq.' + encodeURIComponent(idOf(title)))).data[0]; } catch (e) {
         console.error('Article:', e);
         if (open) frame(title, null, h('div.card.empty', h('b', "Couldn't load this article"), h('p', 'Check your connection, then try again.'), h('button.btn', { onclick: draw }, 'Try again')));
         return;
       }
       if (!open) return;
-      if (!doc.exists) { missing(); return; }
-      const d = doc.data(), when = d.importedAt && d.importedAt.toMillis ? AG.date(d.importedAt.toMillis()) : null;
-      const from = d.source === 'wikipedia' ? wikiUrl(String(d.sourceTitle || d.title)) : null;
+      if (!d) { missing(); return; }
+      const when = d.imported_at ? AG.date(Date.parse(d.imported_at)) : null;
+      const from = d.source === 'wikipedia' ? wikiUrl(String(d.source_title || d.title)) : null;
       frame(String(d.title || title), from ? 'From Wikipedia' + (when ? ', brought in ' + when : '') : 'Written for the Aetherpedia',
         h('article.card.article', AG.cleanHtml(d.html)),
         from ? h('p.dim.credit', h('a', { href: from, target: '_blank', rel: 'noopener' }, 'Read the original on Wikipedia'), '. Text by Wikipedia contributors, under the ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'Creative Commons Attribution-ShareAlike license'), '. Some sections and page tools were removed.') : null);

@@ -64,12 +64,12 @@ main:focus { outline: 0 }
 .find { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--tap); padding: 0 10px; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface); color: var(--dim); font-size: var(--control) }
 .find:hover { border-color: var(--dim) }
 .find kbd { margin-left: auto; font: 400 var(--small) var(--mono) }
-.nav { display: grid; gap: 2px }
+.nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px }
 .nav a, .nav button, .places button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--tap); padding: 0 10px; border-radius: var(--r-btn); font-size: var(--control); font-weight: 500; text-decoration: none; transition: background .15s ease-out }
 .nav a:hover, .nav button:hover, .places button:hover { background: var(--raised) }
 .nav a[aria-current] { background: var(--ink); color: var(--on-ink) }
 .side h2 { padding: 14px 10px 4px; font-size: var(--small); font-weight: 500; color: var(--dim) }
-.places { flex: 1; min-height: 60px; overflow: auto; display: grid; gap: 2px; align-content: start }
+.places { flex: 1; min-height: 60px; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start }
 .places button { font-weight: 400 }
 .places p { padding: 0 10px }
 .side-foot { border-top: 1px solid var(--line); padding-top: 8px }

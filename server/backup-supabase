@@ -1,0 +1,21 @@
+#!/bin/bash
+# Nightly dump of the Supabase database (accounts, reports, articles, everything) from CT103 to Main-Storage.
+# Runs on CT109 (backup-supabase.timer). Restore: pg_restore -U supabase_admin into a new database, roles file first.
+set -euo pipefail
+NODE=192.168.1.93 CT=103 DIR=/mnt/pve/Main-Storage/backups/supabase KEEP=14
+STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+on() { ssh -o BatchMode=yes "$NODE" "$1"; }
+fail() { logger -t backup-supabase -p user.err "FAILED: $1"; echo "FAILED: $1" >&2; exit 1; }
+dump=$DIR/nightly-$STAMP.dump roles=$DIR/nightly-$STAMP.roles.sql
+
+on "umask 077; mkdir -p $DIR; pct exec $CT -- docker exec supabase-db pg_dump -U supabase_admin -Fc -d postgres > $dump.part" || fail "pg_dump"
+on "umask 077; pct exec $CT -- docker exec supabase-db pg_dumpall -U supabase_admin --roles-only > $roles" || fail "roles"
+# A dump counts only once it reads back whole and holds the tables that cannot be made again.
+on "pct exec $CT -- docker exec -i supabase-db pg_restore -f /dev/null < $dump.part" || fail "the dump does not read back"
+list=$(on "pct exec $CT -- docker exec -i supabase-db pg_restore -l < $dump.part") || fail "no list"
+for t in "auth users" "public users" "public guild_reports" "public guild_articles"; do
+  grep -q "TABLE DATA $t " <<<"$list" || fail "$t is missing from the dump"
+done
+on "test -s $roles && mv $dump.part $dump" || fail "saving"
+on "cd $DIR; ls -1t nightly-*.dump | tail -n +$((KEEP+1)) | xargs -r rm -f; ls -1t nightly-*.roles.sql | tail -n +$((KEEP+1)) | xargs -r rm -f; find . -maxdepth 1 -name 'nightly-*.part' -mtime +1 -delete"
+logger -t backup-supabase "OK $(on "stat -c %s $dump") bytes"; echo "OK $dump"
