@@ -122,9 +122,9 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 
 `server/guild.sql` makes them and says who may do what. It is safe to run again.
 
-*   `guild_reports`: anyone reads, a signed-in account adds reports under its own name. 30 an hour per account.
+*   `guild_reports`: anyone reads, a signed-in account adds reports under its own name (30 an hour), and changes or deletes its own. A changed report carries the date in `edited_at` and goes back to `pending_review`.
 *   `guild_articles`: anyone reads, a signed-in account adds an article that is not there yet. 20 an hour per account.
-*   Nobody can change or delete either through the site. Moderate in Supabase Studio.
+*   Nobody can change or delete an article, or somebody else's report, through the site. Moderate in Supabase Studio.
 *   The moon phase is worked out in the browser from the time a report was sent, so it is not stored.
 
 ### Accounts

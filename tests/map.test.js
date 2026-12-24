@@ -65,6 +65,9 @@ function api(req, res, name) {
         if (name !== '/rest/v1/guild_reports') return say(200, [], { 'Content-Range': '*/0' });
         if (req.method === 'GET') return say(200, db.reports, { 'Content-Range': `0-0/${db.reports.length}` });
         if (db.expired || !token.startsWith('in-')) return say(401, { code: 'PGRST303' });
+        const id = new URL(req.url, base).searchParams.get('id')?.slice(3), mine = db.reports.filter(r => r.id === id);
+        if (req.method === 'PATCH') { mine.forEach(r => Object.assign(r, row, { edited_at: '2024-04-09T18:00:00Z' })); return say(200, mine); }
+        if (req.method === 'DELETE') { db.reports = db.reports.filter(r => r.id !== id); return say(200, mine); }
         db.reports.unshift({ user_id: 'ana@example.org', status: 'pending_review', created_at: '2024-04-08T18:00:00Z', ...row });
         say(201);
     });
@@ -223,7 +226,7 @@ test('one pan asks for each layer once, however often it was toggled', async t =
     assert.equal(state.overpass - before, 1);
 });
 
-test('an account can be made, a report sent with an old sign-in, and signed out', async t => {
+test('an account can be made, a report sent with an old sign-in, edited and deleted, and signed out', async t => {
     const { page, state } = await open(t);
     await page.goto(`${base}#send?lat=39.74&lng=-104.99`);
     await page.fill('#report-title', 'Lights over the ridge');
@@ -250,6 +253,24 @@ test('an account can be made, a report sent with an old sign-in, and signed out'
 
     await page.reload();
     assert.equal(await page.evaluate(() => AG.user.email), 'ana@example.org', 'still signed in after a reload');
+
+    await page.getByText('Lights over the ridge').click();
+    await dialog.getByRole('link', { name: 'Edit' }).click();
+    assert.equal(await page.inputValue('#report-title'), 'Lights over the ridge');
+    await page.fill('#report-title', 'Headlights over the ridge');
+    await page.click('#report-form button[type=submit]');
+    await page.waitForFunction(() => location.hash === '#reports');
+    await page.getByText('Headlights over the ridge').click();
+    await dialog.getByText('Changed').waitFor();
+    assert.deepEqual([db.reports.length, db.reports[0].lat, db.reports[0].lng], [1, 39.74, -104.99], 'the spot stays when the map is not moved');
+    await dialog.getByRole('button', { name: 'Delete' }).click();
+    await page.getByRole('button', { name: 'Keep it' }).click();
+    assert.equal(db.reports.length, 1);
+    await dialog.getByRole('button', { name: 'Delete' }).click();
+    await page.getByRole('button', { name: 'Delete report' }).click();
+    await page.getByText('No reports yet').waitFor();
+    assert.equal(db.reports.length, 0);
+
     await page.evaluate(() => AG.signOut());
     assert.deepEqual(await page.evaluate(() => [AG.user, localStorage.getItem('aether.session')]), [null, null]);
     assert.deepEqual(state.errors, []);

@@ -69,18 +69,27 @@
   const ended = () => Object.assign(new Error('Signed out'), { code: 'signed-out' });
   /** Reads what everyone may read. Gives { data, total }. */
   AG.read = (path, options) => call('/rest/v1/' + path, options);
-  /** Adds a row as the signed-in account. */
-  AG.add = async function (table, row) {
+  /** One request as the signed-in account. */
+  async function signed(path, options) {
     if (session && session.until - Date.now() < 60000) await renew(session.access);
     if (!session) throw ended();
-    const send = () => call('/rest/v1/' + table, { method: 'POST', body: row, token: session.access, prefer: 'return=minimal' });
+    const send = () => call('/rest/v1/' + path, Object.assign({ token: session.access }, options));
     try { return await send(); } catch (e) {
       if (e.status !== 401) throw e;
       if (session) await renew(session.access);                                    // a wrong clock hides an old token
       if (!session) throw ended();
       return send();
     }
-  };
+  }
+  /** Adds a row. */
+  AG.add = (table, row) => signed(table, { method: 'POST', body: row, prefer: 'return=minimal' });
+  // The server skips a row that is gone or belongs to another account without calling it an error, so count what it did.
+  async function one(table, id, options) {
+    const { data } = await signed(table + '?select=id&id=eq.' + encodeURIComponent(id), Object.assign({ prefer: 'return=representation' }, options));
+    if (!data || !data.length) throw Object.assign(new Error('No row'), { code: 'not-yours' });
+  }
+  AG.change = (table, id, row) => one(table, id, { method: 'PATCH', body: row });
+  AG.remove = (table, id) => one(table, id, { method: 'DELETE' });
   AG.signOut = function () {
     const s = session;
     keep(null);

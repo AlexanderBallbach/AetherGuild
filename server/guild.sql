@@ -3,8 +3,8 @@
 --
 -- Who may do what:
 --   anyone            read reports and articles
---   signed-in account add a report under its own name, add an article that is not there yet
---   nobody            change or delete either one through the API. Moderate from Supabase Studio or psql.
+--   signed-in account add a report under its own name, change or delete its own reports, add an article that is not there yet
+--   nobody            change or delete another account's report, or any article, through the API. Moderate from Supabase Studio or psql.
 begin;
 
 create table if not exists public.guild_reports (
@@ -21,6 +21,7 @@ create table if not exists public.guild_reports (
   status     text not null default 'pending_review' check (char_length(status) between 1 and 40),
   created_at timestamptz not null default now()
 );
+alter table public.guild_reports add column if not exists edited_at timestamptz;     -- when its owner last changed it
 create index if not exists guild_reports_new  on public.guild_reports (created_at desc);
 create index if not exists guild_reports_user on public.guild_reports (user_id, created_at);
 
@@ -46,7 +47,7 @@ begin
   if me is null then return new; end if;
   perform pg_advisory_xact_lock(hashtextextended('guild:' || me::text, 0));
   if tg_table_name = 'guild_reports' then
-    new.user_id := me; new.created_at := now(); new.status := 'pending_review';
+    new.user_id := me; new.created_at := now(); new.edited_at := null; new.status := 'pending_review';
     select count(*) into n from public.guild_reports where user_id = me and created_at > now() - interval '1 hour';
     if n >= 30 then raise exception 'Hourly report limit reached' using errcode = 'PT429'; end if;
   else
@@ -67,10 +68,22 @@ create trigger guild_before_insert before insert on public.guild_reports for eac
 drop trigger if exists guild_before_insert on public.guild_articles;
 create trigger guild_before_insert before insert on public.guild_articles for each row execute function public.guild_before_insert();
 
+-- A report its owner has changed says so, and has to be reviewed again. Moderating it (no account) passes through.
+create or replace function public.guild_before_update() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is not null then new.edited_at := now(); new.status := 'pending_review'; end if;
+  return new;
+end $$;
+revoke all on function public.guild_before_update() from public, anon, authenticated;
+drop trigger if exists guild_before_update on public.guild_reports;
+create trigger guild_before_update before update on public.guild_reports for each row execute function public.guild_before_update();
+
 -- Supabase grants everything on a new table to the API roles, so take it all back first.
 revoke all on public.guild_reports, public.guild_articles from public, anon, authenticated;
 grant select on public.guild_reports to anon, authenticated;
 grant insert (id, title, color, lat, lng, details, emf, temp, sound) on public.guild_reports to authenticated;
+grant update (title, color, lat, lng, details, emf, temp, sound), delete on public.guild_reports to authenticated;
 grant select (id, title, html, source, source_title, imported_at) on public.guild_articles to anon, authenticated;
 grant insert (title, html, source_title) on public.guild_articles to authenticated;
 
@@ -80,6 +93,10 @@ drop policy if exists guild_reports_read on public.guild_reports;
 create policy guild_reports_read on public.guild_reports for select to anon, authenticated using (true);
 drop policy if exists guild_reports_add on public.guild_reports;
 create policy guild_reports_add on public.guild_reports for insert to authenticated with check (user_id = (select auth.uid()));
+drop policy if exists guild_reports_change on public.guild_reports;
+create policy guild_reports_change on public.guild_reports for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+drop policy if exists guild_reports_delete on public.guild_reports;
+create policy guild_reports_delete on public.guild_reports for delete to authenticated using (user_id = (select auth.uid()));
 drop policy if exists guild_articles_read on public.guild_articles;
 create policy guild_articles_read on public.guild_articles for select to anon, authenticated using (true);
 drop policy if exists guild_articles_add on public.guild_articles;
