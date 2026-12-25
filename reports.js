@@ -137,6 +137,17 @@
     start();
     return () => { open = false; off(); if (leave) leave(); };
   };
+  /** A small map to put a pin on, by moving the map under it. Null if this browser cannot draw one. */
+  AG.pinMap = function (box, at, zoom, moved) {
+    try {
+      const map = new maplibregl.Map({ container: box, style: AG.mapStyle(true), center: [at.lng, at.lat], zoom: Math.max(3, zoom || 3), attributionControl: false, dragRotate: false, pitchWithRotate: false });
+      map.addControl(new maplibregl.AttributionControl({ compact: true }));
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+      map.touchZoomRotate.disableRotation();
+      map.on('move', () => { const p = map.getCenter().wrap(); moved({ lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) }); });
+      return map;
+    } catch (e) { console.error('Map:', e); return null; }
+  };
   function form(root, query, editing) {
     const draft = editing ? change : unsent;
     const lat = parseFloat(query.get('lat')), lng = parseFloat(query.get('lng'));
@@ -161,14 +172,9 @@
     let map = null, open = true;
     const place = () => { where.textContent = draft.at ? AG.coords(draft.at.lat, draft.at.lng) : 'No spot chosen yet'; };
     place();
-    try {
-      const c = draft.at || AG.mapCenter();
-      map = new maplibregl.Map({ container: spot, style: AG.mapStyle(true), center: [c.lng, c.lat], zoom: draft.at ? 13 : Math.max(3, c.zoom || 3), attributionControl: false, dragRotate: false, pitchWithRotate: false });
-      map.addControl(new maplibregl.AttributionControl({ compact: true }));
-      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-      map.touchZoomRotate.disableRotation();
-      map.on('move', () => { const p = map.getCenter().wrap(); draft.at = { lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) }; place(); });
-    } catch (e) { console.error('Map:', e); AG.fill(spot, h('p.empty', "This browser couldn't draw the map. Use my location instead.")); }
+    const c = draft.at || AG.mapCenter();
+    map = AG.pinMap(spot, c, draft.at ? 13 : c.zoom, (p) => { draft.at = p; place(); });
+    if (!map) AG.fill(spot, h('p.empty', "This browser couldn't draw the map. Use my location instead."));
     async function submit(e) {
       e.preventDefault();
       err.textContent = '';

@@ -81,6 +81,10 @@
       return send();
     }
   }
+  /** Reads what this account may read. Gives { data, total }. */
+  AG.mine = (path, options) => signed(path, options);
+  /** Runs a function on the server as this account. Gives { data }. */
+  AG.call = (name, args) => signed('rpc/' + name, { method: 'POST', body: args || {} });
   /** Adds a row. */
   AG.add = (table, row) => signed(table, { method: 'POST', body: row, prefer: 'return=minimal' });
   // The server skips a row that is gone or belongs to another account without calling it an error, so count what it did.
@@ -90,8 +94,12 @@
   }
   AG.change = (table, id, row) => one(table, id, { method: 'PATCH', body: row });
   AG.remove = (table, id) => one(table, id, { method: 'DELETE' });
+  // Things to forget when somebody signs out on purpose. A session that ran out keeps them, so nothing typed is lost.
+  const forget = [];
+  AG.onSignOut = (f) => forget.push(f);
   AG.signOut = function () {
     const s = session;
+    forget.forEach((f) => f());
     keep(null);
     AG.toast('Signed out.');
     // Ends it on the server as well. If that fails, this browser has forgotten it anyway.
@@ -152,13 +160,17 @@
   };
   AG.accountPart = function () {
     const u = AG.user;
-    if (!u) return [h('p.dim', 'An account lets you send reports and add articles. Reading needs none.'), h('button.btn', { onclick: () => AG.signIn() }, 'Sign in')];
+    if (!u) return [h('p.dim', 'An account lets you keep experiences, send reports, comment, join circles and add articles. Reading needs none.'), h('button.btn', { onclick: () => AG.signIn() }, 'Sign in')];
     const box = h('div', h('p.dim', 'Counting your reports.'));
     AG.read('guild_reports?select=id&limit=1&user_id=eq.' + encodeURIComponent(u.uid), { prefer: 'count=exact' }).then(({ total }) => {
       if (total == null) throw new Error('No count');
       const r = AG.rank(total);
       AG.fill(box, h('p.big', r.name), h('p.dim', AG.count(total, 'report') + ' sent.' + (r.next ? ' ' + r.next.more + ' more to ' + r.next.name + '.' : '')));
     }).catch(() => AG.fill(box, h('p.dim', "Couldn't count your reports, so your rank is not shown.")));
-    return [box, h('div.set', h('div.set-text', h('b', 'Signed in as'), h('span.dim', u.email)), h('button.btn.plain', { onclick: AG.signOut }, 'Sign out'))];
+    const talk = h('div');
+    Promise.all([AG.guild.whoami(), AG.mine('guild_blocked_people?order=name')]).then(([w, { data }]) => AG.fill(talk,
+      h('div.set', h('div.set-text', h('b', w.name || 'No name yet'), h('span.dim', 'Shown on your comments and in circles')), h('button.btn.plain', { onclick: () => AG.guild.askName(() => AG.settings('account')) }, w.name ? 'Change' : 'Choose a name')),
+      data.map((b) => h('div.set', h('div.set-text', h('b', b.name), h('span.dim', 'Blocked')), h('button.btn.plain', { onclick: () => AG.call('guild_unblock', { name_: b.name }).then(() => AG.settings('account'), (x) => AG.toast(AG.guild.say(x))) }, 'Unblock'))))).catch(() => {});
+    return [box, talk, h('div.set', h('div.set-text', h('b', 'Signed in as'), h('span.dim', u.email)), h('button.btn.plain', { onclick: AG.signOut }, 'Sign out'))];
   };
 })();

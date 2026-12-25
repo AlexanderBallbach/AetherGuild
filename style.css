@@ -38,7 +38,7 @@ html, body { height: 100% }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 .9375rem/1.5 var(--sans); -webkit-text-size-adjust: 100% }
 h1, h2, h3, p, ul, dl, dd { margin: 0 }
 ul { padding: 0; list-style: none }
-button, input, textarea { font: inherit; color: inherit }
+button, input, textarea, select { font: inherit; color: inherit }
 button { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; text-align: left }
 a { color: inherit; text-underline-offset: 3px }
 b { font-weight: 600 }
@@ -102,7 +102,7 @@ main:focus { outline: 0 }
 .seg button[aria-pressed=true] .icon { color: inherit }
 .filters { display: flex; flex-wrap: wrap; gap: 8px }
 .field { width: 100%; min-width: 0; min-height: var(--tap); padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface); font-size: var(--control) }
-.card .field, dialog .field, .drawer .field { background: var(--bg) }
+.card .field, dialog .field, .drawer .field { background-color: var(--bg) }
 .field:focus { outline: 2px solid var(--text); outline-offset: 0 }
 textarea.field { padding: 9px 12px; line-height: 1.5; resize: vertical; display: block }
 ::placeholder { color: var(--dim); opacity: 1 }
@@ -190,6 +190,34 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bord
 .spot-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px }
 .thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
 
+/* Experiences and circles: reading comes first, so words are larger and lines shorter */
+.seg a { display: flex; align-items: center; min-height: calc(var(--tap) - 6px); padding: 0 12px; border-radius: 7px; font-size: var(--small); font-weight: 500; text-decoration: none; white-space: nowrap }
+.seg a[aria-current] { background: var(--ink); color: var(--on-ink) }
+nav.seg, .form > .seg { justify-self: start }
+.story-row { display: grid; gap: 4px; padding: 14px 0; text-decoration: none }
+.story-row b { font: 400 1.1875rem/1.3 var(--serif); overflow-wrap: anywhere } .story-row:hover b { text-decoration: underline; text-underline-offset: 3px }
+.taste { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 68ch; overflow-wrap: anywhere }
+.story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px }
+.story .facts { margin: 0 } .story .sub { margin-top: -10px } .story > section { display: grid; gap: 6px }
+.story h2 { font-size: .9375rem; font-weight: 600 } .story .card-head { margin: 0 }
+.words { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.0625rem; line-height: 1.65; max-width: 64ch }
+.links { flex-wrap: wrap; justify-content: flex-start; gap: 4px 18px } .links .link { display: inline-flex; align-items: center; min-height: 32px } .form > .links { justify-content: space-between }
+.note { font-weight: 500 } .part-title { padding: 8px 4px; font-size: .9375rem; font-weight: 600 }
+.reactions, .chips { display: flex; flex-wrap: wrap; gap: 8px }
+.react, .chip { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-btn); font-size: var(--control); font-weight: 500 }
+.react:hover, .chip:hover { background: var(--raised) } .react[aria-pressed=true] { background: var(--ink); color: var(--on-ink); border-color: var(--ink) } .react .num { font-weight: 400 }
+.chip .icon { width: 18px; height: 18px; color: var(--dim) }
+.asks { display: grid; gap: 16px }
+.telling #x-title { min-height: 48px; font: 400 1.25rem/1.3 var(--serif) } #write-form textarea { font-size: 1.0625rem; line-height: 1.6; resize: none }
+select.field { appearance: none; width: auto; max-width: 100%; justify-self: start; color: inherit; font-family: inherit; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-position: right 16px center, right 11px center; background-repeat: no-repeat }
+.parts .part { border-bottom: 1px solid var(--line); padding-bottom: 8px } .part .set { border: 0 } .part .clip { display: block }
+.preview { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--bg) } .preview h2 { font-size: .9375rem; font-weight: 600 } .preview .facts { margin: 0 } .preview .title { font-size: 1.375rem }
+.said { display: grid } .talk .form { margin-top: 14px }
+.say { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line) } .say:last-child { border: 0 }
+.say.waiting { padding-left: 14px; border-left: 3px solid var(--line) } .say .words { font-size: .9375rem }
+.who { display: flex; justify-content: space-between; gap: 12px }
+.options { display: grid; gap: 6px } .option { display: flex; align-items: center; gap: 10px; min-height: var(--tap); font-size: var(--control) } .option input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink) }
+
 /* Articles */
 .article { line-height: 1.65; overflow-wrap: anywhere; display: flow-root }
 .article p, .article ul, .article ol, .article dl, .article blockquote, .article figure, .article pre { margin: 0 0 .9em }
@@ -240,7 +268,7 @@ dialog.find-box { width: min(560px, calc(100vw - 24px)); margin-top: 12vh }
   .frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto }
   .side { display: none }
   .phone-head { display: flex; align-items: center; padding: 4px 6px; border-bottom: 1px solid var(--line) } .phone-head .brand { flex: 1 }
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line) }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line) }
   .tabs a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 50px; font-size: var(--small); font-weight: 500; text-decoration: none }
   .tab-icon { width: 56px; height: 28px; display: grid; place-items: center; border-radius: var(--r-btn) } .tabs a[aria-current] .tab-icon { background: var(--ink); color: var(--on-ink) }
   .page { padding: 16px 14px 36px } .page-head > div { flex-basis: 100% } .card { padding: 15px 16px } ul.rows { padding-block: 4px }

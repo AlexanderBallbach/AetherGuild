@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aether Guild</title>
-<meta name="description" content="A map and research archive for unexplained events.">
+<meta name="description" content="Write down and share what you cannot explain, and see it on a map.">
 <meta name="theme-color" content="#0F0F0E">
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <!-- In the head so the theme is set before the first paint. -->
-<script src="core.js?v=4"></script>
+<script src="core.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -19,35 +19,40 @@
   <aside class="side" id="side" aria-label="Aether Guild">
     <div class="side-head">
       <a class="brand" href="#atlas"><img src="mark.svg?v=2" alt="">Aether Guild</a>
-      <button class="icon-btn" type="button" data-bar aria-label="Hide the sidebar" title="Hide the sidebar (B)"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=3#sidebar"/></svg></button>
+      <button class="icon-btn" type="button" data-bar aria-label="Hide the sidebar" title="Hide the sidebar (B)"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=4#sidebar"/></svg></button>
     </div>
-    <button class="find" type="button" data-find><svg class="icon" aria-hidden="true"><use href="icons.svg?v=3#search"/></svg>Find a place or article<kbd>/</kbd></button>
+    <button class="find" type="button" data-find><svg class="icon" aria-hidden="true"><use href="icons.svg?v=4#search"/></svg>Find a place or article<kbd>/</kbd></button>
     <nav class="nav" aria-label="Pages" data-nav></nav>
     <h2>Places</h2>
     <div class="places" data-places></div>
     <div class="nav side-foot" data-foot></div>
   </aside>
-  <button class="icon-btn show-side" type="button" data-bar aria-label="Show the sidebar" title="Show the sidebar (B)"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=3#sidebar"/></svg></button>
+  <button class="icon-btn show-side" type="button" data-bar aria-label="Show the sidebar" title="Show the sidebar (B)"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=4#sidebar"/></svg></button>
   <header class="phone-head">
     <a class="brand" href="#atlas"><img src="mark.svg?v=2" alt="">Aether Guild</a>
-    <button class="icon-btn" type="button" data-find aria-label="Find a place or article"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=3#search"/></svg></button>
-    <button class="icon-btn" type="button" data-settings aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=3#settings"/></svg></button>
+    <button class="icon-btn" type="button" data-find aria-label="Find a place or article"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=4#search"/></svg></button>
+    <button class="icon-btn" type="button" data-settings aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=4#settings"/></svg></button>
   </header>
   <main class="main" id="main" tabindex="-1">
     <section class="view" id="v-atlas" hidden></section>
     <section class="view" id="v-reports" hidden></section>
     <section class="view" id="v-aetherpedia" hidden></section>
     <section class="view" id="v-send" hidden></section>
+    <section class="view" id="v-experiences" hidden></section>
+    <section class="view" id="v-write" hidden></section>
+    <section class="view" id="v-circles" hidden></section>
     <noscript><p class="empty">Aether Guild needs JavaScript. Turn it on in your browser, then load this page again.</p></noscript>
   </main>
   <nav class="tabs" aria-label="Pages" data-tabs></nav>
 </div>
 
 <script src="vendor/maplibre/maplibre-gl.js" defer></script>
-<script src="auth.js?v=5" defer></script>
-<script src="reports.js?v=5" defer></script>
+<script src="auth.js?v=6" defer></script>
+<script src="reports.js?v=6" defer></script>
 <script src="atlas.js?v=5" defer></script>
 <script src="aetherpedia.js?v=4" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="experiences.js?v=1" defer></script>
+<script src="circles.js?v=1" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
