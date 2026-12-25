@@ -34,6 +34,15 @@ The interface follows the same principles as LiftCharge: a tool people trust, wi
 
 The platform is a single-page application built on a unified `index.html` shell that dynamically renders two primary views: The Atlas and The Aetherpedia.
 
+### Many paths (`paths/`)
+
+A separate public page at `/paths/`: what religions and cultures believe, where they agree, which had contact, and what each puts at the top of the mountain. It uses the app's theme and fonts and needs no server.
+
+*   **Content** lives in `tools/paths/build.py`. Run `python3 tools/paths/build.py` to write `paths/data.json`. It checks every quote against its source page and writes nothing if one is missing.
+*   **A blank square** means not researched, never "no".
+*   **Closed practices:** give only the general belief a people has made public. No ceremony steps, songs, objects or sites. When unsure, leave it out.
+*   Visitors can't add to it yet. When they can, entries should go through the same private-first engine as reports.
+
 ### A. The Geospatial Atlas (Mapping Specification)
 
 The Atlas has been migrated to **MapLibre GL JS** to support vector tiles, 3D terrain, and high-performance rendering.
@@ -153,5 +162,14 @@ Accounts are shared with the Guild's other sites. The server cannot send mail ye
 2.  **Deploy:** merge to `main`. The homelab looks for a new `main` every five minutes and installs it (`server/deploy-guild`). New files at the top level must be added to the list in that script.
 3.  **By hand:** changes to `server/guild.sql`, `server/experiences.sql`, `server/deploy-guild` and `server/guild.aetherguild.org.conf` are not installed by a merge.
 4.  **Backups:** the database is dumped every night and each dump is checked (`server/backup-supabase`).
+
+### The front site
+
+`site/` is https://aetherguild.org: plain HTML, no build step, installed with the app. It leads people into the app and keeps nothing they wrote. The newest public stories are read from the server when the page opens.
+
+*   The star has one color for each question about a story. Keep the colors in `style.css` and the questions in `index.html` in step.
+*   The header and footer are repeated in each page by hand.
+*   After changing `site/style.css` or `site/site.js`, raise its `?v=` in every page.
+*   nginx: `server/aetherguild.org.conf`, installed by hand like the app's.
 
 This document serves as the master specification for the Aether Guild platform.

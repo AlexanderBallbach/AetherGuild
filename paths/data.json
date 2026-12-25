@@ -1,0 +1,2340 @@
+{
+ "updated": "2026-12-25",
+ "sources": {
+  "ccc279": {
+   "label": "Catechism of the Catholic Church, 279",
+   "url": "http://www.scborromeo.org/ccc/para/279.htm",
+   "kind": "own"
+  },
+  "ccc336": {
+   "label": "Catechism of the Catholic Church, 336",
+   "url": "http://www.scborromeo.org/ccc/para/336.htm",
+   "kind": "own"
+  },
+  "ccc1013": {
+   "label": "Catechism of the Catholic Church, 1013",
+   "url": "http://www.scborromeo.org/ccc/para/1013.htm",
+   "kind": "own"
+  },
+  "ccc1022": {
+   "label": "Catechism of the Catholic Church, 1022",
+   "url": "http://www.scborromeo.org/ccc/p123a12.htm",
+   "kind": "own"
+  },
+  "ccc1970": {
+   "label": "Catechism of the Catholic Church, 1970",
+   "url": "http://www.scborromeo.org/ccc/para/1970.htm",
+   "kind": "own"
+  },
+  "ccc2715": {
+   "label": "Catechism of the Catholic Church, 2715",
+   "url": "http://www.scborromeo.org/ccc/para/2715.htm",
+   "kind": "own"
+  },
+  "medit89": {
+   "label": "Vatican letter on Christian meditation, 1989",
+   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19891015_meditazione-cristiana_en.html",
+   "kind": "own"
+  },
+  "nostra": {
+   "label": "Nostra Aetate, Second Vatican Council, 1965",
+   "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html",
+   "kind": "own"
+  },
+  "wcf": {
+   "label": "Westminster Confession of Faith",
+   "url": "https://www.opc.org/wcf.html",
+   "kind": "own"
+  },
+  "q112": {
+   "label": "Qur'an 112:1",
+   "url": "https://quran.com/112/1",
+   "kind": "own"
+  },
+  "q72": {
+   "label": "Qur'an 72:1",
+   "url": "https://quran.com/72/1",
+   "kind": "own"
+  },
+  "q23": {
+   "label": "Qur'an 23:100",
+   "url": "https://quran.com/23/100",
+   "kind": "own"
+  },
+  "q91": {
+   "label": "Qur'an 91:9",
+   "url": "https://quran.com/91/9",
+   "kind": "own"
+  },
+  "q99": {
+   "label": "Qur'an 99:7",
+   "url": "https://quran.com/99/7",
+   "kind": "own"
+  },
+  "q4": {
+   "label": "Qur'an 4:36",
+   "url": "https://quran.com/4/36",
+   "kind": "own"
+  },
+  "q59": {
+   "label": "Qur'an 59:9",
+   "url": "https://quran.com/59/9",
+   "kind": "own"
+  },
+  "sepsufi": {
+   "label": "Stanford Encyclopedia: Mysticism in Arabic and Islamic Philosophy",
+   "url": "https://plato.stanford.edu/entries/arabic-islamic-mysticism/",
+   "kind": "scholar"
+  },
+  "deut6": {
+   "label": "Deuteronomy 6:4",
+   "url": "https://www.mechon-mamre.org/p/pt/pt0506.htm",
+   "kind": "own"
+  },
+  "lev19": {
+   "label": "Leviticus 19:34",
+   "url": "https://www.mechon-mamre.org/p/pt/pt0319.htm",
+   "kind": "own"
+  },
+  "jvl": {
+   "label": "Jewish Virtual Library: Afterlife in Judaism",
+   "url": "https://www.jewishvirtuallibrary.org/afterlife-in-judaism",
+   "kind": "tertiary"
+  },
+  "jetrans": {
+   "label": "Jewish Encyclopedia: Transmigration of Souls",
+   "url": "https://www.jewishencyclopedia.com/articles/14479-transmigration-of-souls",
+   "kind": "tertiary"
+  },
+  "dn1": {
+   "label": "Long Discourses 1, trans. Sujato",
+   "url": "https://suttacentral.net/dn1/en/sujato",
+   "kind": "own"
+  },
+  "dn11": {
+   "label": "Long Discourses 11, trans. Sujato",
+   "url": "https://suttacentral.net/dn11/en/sujato",
+   "kind": "own"
+  },
+  "mn135": {
+   "label": "Middle Discourses 135, trans. Sujato",
+   "url": "https://suttacentral.net/mn135/en/sujato",
+   "kind": "own"
+  },
+  "sn2259": {
+   "label": "Linked Discourses 22.59, trans. Sujato",
+   "url": "https://suttacentral.net/sn22.59/en/sujato",
+   "kind": "own"
+  },
+  "sn5611": {
+   "label": "Linked Discourses 56.11, trans. Sujato",
+   "url": "https://suttacentral.net/sn56.11/en/sujato",
+   "kind": "own"
+  },
+  "snp18": {
+   "label": "Anthology of Discourses 1.8, trans. Sujato",
+   "url": "https://suttacentral.net/snp1.8/en/sujato",
+   "kind": "own"
+  },
+  "ud64": {
+   "label": "Heartfelt Sayings 6.4 (the blind men and the elephant), trans. Sujato",
+   "url": "https://suttacentral.net/ud6.4/en/sujato",
+   "kind": "own"
+  },
+  "sepbuddha": {
+   "label": "Stanford Encyclopedia: Buddha",
+   "url": "https://plato.stanford.edu/entries/buddha/",
+   "kind": "scholar"
+  },
+  "sepzen": {
+   "label": "Stanford Encyclopedia: Japanese Zen Buddhist Philosophy",
+   "url": "https://plato.stanford.edu/entries/japanese-zen/",
+   "kind": "scholar"
+  },
+  "seppure": {
+   "label": "Stanford Encyclopedia: Japanese Pure Land Philosophy",
+   "url": "https://plato.stanford.edu/entries/japanese-pure-land/",
+   "kind": "scholar"
+  },
+  "sepshan": {
+   "label": "Stanford Encyclopedia: Śaṅkara",
+   "url": "https://plato.stanford.edu/entries/shankara/",
+   "kind": "scholar"
+  },
+  "iepmadhva": {
+   "label": "Internet Encyclopedia of Philosophy: Madhva",
+   "url": "https://iep.utm.edu/madhva/",
+   "kind": "scholar"
+  },
+  "sepjain": {
+   "label": "Stanford Encyclopedia: Jaina Philosophy",
+   "url": "https://plato.stanford.edu/entries/jaina-philosophy/",
+   "kind": "scholar"
+  },
+  "wpjain": {
+   "label": "Wikipedia: Jainism and non-creationism",
+   "url": "https://en.wikipedia.org/wiki/Jainism_and_non-creationism",
+   "kind": "tertiary"
+  },
+  "wpsikh": {
+   "label": "Wikipedia: Sikhism",
+   "url": "https://en.wikipedia.org/wiki/Sikhism",
+   "kind": "tertiary"
+  },
+  "ttk": {
+   "label": "Tao Te Ching, trans. James Legge",
+   "url": "https://www.gutenberg.org/ebooks/216",
+   "kind": "own"
+  },
+  "chuang": {
+   "label": "Zhuangzi, trans. Herbert Giles",
+   "url": "https://www.gutenberg.org/ebooks/59709",
+   "kind": "own"
+  },
+  "sepdaorel": {
+   "label": "Stanford Encyclopedia: Religious Daoism",
+   "url": "https://plato.stanford.edu/entries/daoism-religion/",
+   "kind": "scholar"
+  },
+  "sepzhuang": {
+   "label": "Stanford Encyclopedia: Zhuangzi",
+   "url": "https://plato.stanford.edu/entries/zhuangzi/",
+   "kind": "scholar"
+  },
+  "seplaozi": {
+   "label": "Stanford Encyclopedia: Laozi",
+   "url": "https://plato.stanford.edu/entries/laozi/",
+   "kind": "scholar"
+  },
+  "wpyor": {
+   "label": "Wikipedia: Yoruba religion",
+   "url": "https://en.wikipedia.org/wiki/Yoruba_religion",
+   "kind": "tertiary"
+  },
+  "ecyor": {
+   "label": "Countries and Their Cultures: Yoruba",
+   "url": "https://www.everyculture.com/Africa-Middle-East/Yoruba-Religion-and-Expressive-Culture.html",
+   "kind": "tertiary"
+  },
+  "enyor": {
+   "label": "Encyclopedia of Religion: Yoruba religion",
+   "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/yoruba-religion",
+   "kind": "tertiary"
+  },
+  "ennav": {
+   "label": "Encyclopedia of Religion: Navajo religious traditions",
+   "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/navajo-religious-traditions",
+   "kind": "tertiary"
+  },
+  "ecnav": {
+   "label": "Countries and Their Cultures: Navajo",
+   "url": "https://www.everyculture.com/North-America/Navajo-Religion-and-Expressive-Culture.html",
+   "kind": "tertiary"
+  },
+  "enlak": {
+   "label": "Encyclopedia of Religion: Lakota religious traditions",
+   "url": "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/lakota-religious-traditions",
+   "kind": "tertiary"
+  },
+  "wplak": {
+   "label": "Wikipedia: Lakota religion",
+   "url": "https://en.wikipedia.org/wiki/Lakota_religion",
+   "kind": "tertiary"
+  },
+  "ecteton": {
+   "label": "Countries and Their Cultures: Teton (Lakota)",
+   "url": "https://www.everyculture.com/North-America/Teton-Religion-and-Expressive-Culture.html",
+   "kind": "tertiary"
+  },
+  "enwarl": {
+   "label": "Encyclopedia of Religion: Warlpiri religion",
+   "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/warlpiri-religion",
+   "kind": "tertiary"
+  },
+  "ecwarl": {
+   "label": "Countries and Their Cultures: Warlpiri",
+   "url": "https://www.everyculture.com/Oceania/Warlpiri-Religion-and-Expressive-Culture.html",
+   "kind": "tertiary"
+  },
+  "rb": {
+   "label": "A. R. Radcliffe-Brown, The Andaman Islanders, 1922",
+   "url": "https://www.gutenberg.org/ebooks/78356",
+   "kind": "scholar"
+  },
+  "ecand": {
+   "label": "Countries and Their Cultures: Andamanese",
+   "url": "https://www.everyculture.com/South-Asia/Andamanese-Religion-and-Expressive-Culture.html",
+   "kind": "tertiary"
+  },
+  "wphadza": {
+   "label": "Wikipedia: Hadza people",
+   "url": "https://en.wikipedia.org/wiki/Hadza_people",
+   "kind": "tertiary"
+  },
+  "critt": {
+   "label": "Culture and Mind project: the Hadza (A. Crittenden)",
+   "url": "https://cultureandmind.sites.sheffield.ac.uk/fieldsites/hadza",
+   "kind": "scholar"
+  },
+  "peoples": {
+   "label": "Peoples, Duda & Marlowe 2016, Human Nature",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958132",
+   "kind": "scholar"
+  },
+  "peoplesesm": {
+   "label": "Peoples, Duda & Marlowe 2016, supplement, Table A1a",
+   "url": "https://link.springer.com/article/10.1007/s12110-016-9260-0",
+   "kind": "scholar"
+  },
+  "psju": {
+   "label": "Peaceful Societies: Ju/’hoansi beliefs about the dead (after L. Marshall)",
+   "url": "https://peacefulsocieties.uncg.edu/?p=14198",
+   "kind": "scholar"
+  },
+  "csju": {
+   "label": "Katz, Biesele & St. Denis, Healing Makes Our Hearts Happy",
+   "url": "https://www.culturalsurvival.org/publications/cultural-survival-quarterly/healing-makes-our-hearts-happy",
+   "kind": "scholar"
+  },
+  "ensan": {
+   "label": "Encyclopedia of Religion: Khoi and San religion",
+   "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/khoi-and-san-religion",
+   "kind": "tertiary"
+  },
+  "iepaztec": {
+   "label": "Internet Encyclopedia of Philosophy: Aztec Philosophy (J. Maffie)",
+   "url": "https://iep.utm.edu/aztec/",
+   "kind": "scholar"
+  },
+  "aeonaz": {
+   "label": "S. Purcell, Life on the slippery Earth, Aeon",
+   "url": "https://aeon.co/essays/aztec-moral-philosophy-didnt-expect-anyone-to-be-a-saint",
+   "kind": "scholar"
+  },
+  "wpaz": {
+   "label": "Wikipedia: Aztec religion",
+   "url": "https://en.wikipedia.org/wiki/Aztec_religion",
+   "kind": "tertiary"
+  },
+  "eninuit": {
+   "label": "Encyclopedia of Religion: Inuit religious traditions",
+   "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/inuit-religious-traditions",
+   "kind": "tertiary"
+  },
+  "wpinuit": {
+   "label": "Wikipedia: Inuit religion",
+   "url": "https://en.wikipedia.org/wiki/Inuit_religion",
+   "kind": "tertiary"
+  },
+  "eccopper": {
+   "label": "Countries and Their Cultures: Copper Inuit",
+   "url": "https://www.everyculture.com/North-America/Copper-Eskimo-Religion-and-Expressive-Culture.html",
+   "kind": "tertiary"
+  },
+  "ashoka": {
+   "label": "Ashoka, rock edict 13 (Livius translation)",
+   "url": "https://www.livius.org/sources/content/ashoka-s-rock-edicts/",
+   "kind": "own"
+  },
+  "wpbarlaam": {
+   "label": "Wikipedia: Barlaam and Josaphat",
+   "url": "https://en.wikipedia.org/wiki/Barlaam_and_Josaphat",
+   "kind": "tertiary"
+  },
+  "wpblackelk": {
+   "label": "Wikipedia: Black Elk",
+   "url": "https://en.wikipedia.org/wiki/Black_Elk",
+   "kind": "tertiary"
+  },
+  "curry": {
+   "label": "Curry, Mullins & Whitehouse 2019, Current Anthropology",
+   "url": "https://doi.org/10.1086/701478",
+   "kind": "scholar"
+  },
+  "hrafasc": {
+   "label": "Human Relations Area Files: Altered States of Consciousness",
+   "url": "https://hraf.yale.edu/ehc/summaries/altered-states-of-consciousness",
+   "kind": "scholar"
+  },
+  "watts": {
+   "label": "Watts et al. 2015, Proceedings of the Royal Society B",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4375858",
+   "kind": "scholar"
+  },
+  "retract": {
+   "label": "Retraction Watch on Whitehouse et al. 2019",
+   "url": "https://retractionwatch.com/2021/07/07/critique-topples-nature-paper-on-belief-in-gods/",
+   "kind": "scholar"
+  },
+  "chen": {
+   "label": "Zhuo Chen 2011, thesis on 139 Chinese Buddhist monks and nuns",
+   "url": "https://scholar.utc.edu/theses/55",
+   "kind": "scholar"
+  },
+  "sepmyst": {
+   "label": "Stanford Encyclopedia: Mysticism",
+   "url": "https://plato.stanford.edu/entries/mysticism/",
+   "kind": "scholar"
+  },
+  "seplural": {
+   "label": "Stanford Encyclopedia: Religious Pluralism",
+   "url": "https://plato.stanford.edu/entries/religious-pluralism/",
+   "kind": "scholar"
+  },
+  "iepgold": {
+   "label": "Internet Encyclopedia of Philosophy: The Golden Rule",
+   "url": "https://iep.utm.edu/goldrule",
+   "kind": "scholar"
+  },
+  "nichols": {
+   "label": "Nichols et al. 2018, Cognitive Science",
+   "url": "https://doi.org/10.1111/cogs.12590",
+   "kind": "scholar"
+  },
+  "gebauer": {
+   "label": "Gebauer et al. 2018, Psychological Science",
+   "url": "https://doi.org/10.1177/0956797618764621",
+   "kind": "scholar"
+  },
+  "goldberg": {
+   "label": "Goldberg et al. 2022, Psychotherapy Research",
+   "url": "https://doi.org/10.1080/10503307.2021.1933646",
+   "kind": "scholar"
+  },
+  "purz": {
+   "label": "Purzycki et al. 2016, Nature",
+   "url": "https://doi.org/10.1038/nature16980",
+   "kind": "scholar"
+  },
+  "lang": {
+   "label": "Lang et al. 2019, Proceedings of the Royal Society B",
+   "url": "https://doi.org/10.1098/rspb.2019.0202",
+   "kind": "scholar"
+  },
+  "harv": {
+   "label": "Harvard School of Public Health on Balboni et al. 2022, JAMA",
+   "url": "https://www.hsph.harvard.edu/news/press-releases/spirituality-better-health-outcomes-patient-care/",
+   "kind": "scholar"
+  },
+  "willard": {
+   "label": "Willard & Russell-Wilks 2025, Religion, Brain & Behavior",
+   "url": "https://doi.org/10.1080/2153599X.2025.2584792",
+   "kind": "scholar"
+  },
+  "ccc2015": {
+   "label": "Catechism of the Catholic Church, 2015",
+   "url": "http://www.scborromeo.org/ccc/para/2015.htm",
+   "kind": "own"
+  },
+  "oxherd": {
+   "label": "Encyclopedia of Buddhism: Oxherding pictures",
+   "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/oxherding-pictures",
+   "kind": "tertiary"
+  },
+  "awe": {
+   "label": "Anderson et al. 2020, Journal of Personality",
+   "url": "https://doi.org/10.1111/jopy.12524",
+   "kind": "scholar"
+  },
+  "protocols": {
+   "label": "Protocols for Native American Archival Materials",
+   "url": "https://www2.nau.edu/libnap-p/protocols.html",
+   "kind": "own"
+  },
+  "gallup": {
+   "label": "Gallup, May 2025",
+   "url": "https://news.gallup.com/poll/692738/paranormal-phenomena-met-skepticism.aspx",
+   "kind": "scholar"
+  }
+ },
+ "questions": [
+  {
+   "id": "creator",
+   "short": "One creator",
+   "q": "Is there one supreme maker or source of everything?"
+  },
+  {
+   "id": "unseen",
+   "short": "Unseen beings",
+   "q": "Do gods, spirits, angels or ancestors act in the world?"
+  },
+  {
+   "id": "survives",
+   "short": "Outlasts death",
+   "q": "Does something of a person outlast death?"
+  },
+  {
+   "id": "rebirth",
+   "short": "Born again",
+   "q": "Do people come back into this world in another life?"
+  },
+  {
+   "id": "self",
+   "short": "Lasting self",
+   "q": "Is there an enduring self or soul?"
+  },
+  {
+   "id": "reckoning",
+   "short": "Acts return",
+   "q": "Do your acts come back to you by more than human justice?"
+  },
+  {
+   "id": "care",
+   "short": "Care beyond kin",
+   "q": "Do you owe care to those outside your own family or people?"
+  },
+  {
+   "id": "ego",
+   "short": "Loosen the ego",
+   "q": "Should self-centredness be loosened or let go?"
+  },
+  {
+   "id": "direct",
+   "short": "Direct contact",
+   "q": "Can practice bring direct contact with the sacred or ultimate?"
+  },
+  {
+   "id": "mistaken",
+   "short": "Veiled sight",
+   "q": "Is our ordinary way of seeing the world mistaken or veiled?"
+  }
+ ],
+ "worlds": [
+  {
+   "id": "eurasia",
+   "name": "Eurasian web"
+  },
+  {
+   "id": "westafrica",
+   "name": "West Africa"
+  },
+  {
+   "id": "eastafrica",
+   "name": "East Africa"
+  },
+  {
+   "id": "southafrica",
+   "name": "Southern Africa"
+  },
+  {
+   "id": "andaman",
+   "name": "Andaman Islands"
+  },
+  {
+   "id": "australia",
+   "name": "Central Australia"
+  },
+  {
+   "id": "arctic",
+   "name": "Arctic"
+  },
+  {
+   "id": "namerica",
+   "name": "North America"
+  },
+  {
+   "id": "mesoamerica",
+   "name": "Mesoamerica"
+  }
+ ],
+ "traditions": [
+  {
+   "id": "catholic",
+   "name": "Catholic Christianity",
+   "family": "Christianity",
+   "world": "eurasia",
+   "kinds": [
+    "contact",
+    "live"
+   ],
+   "goal": "Communion with God, now and after death.",
+   "src": "ccc1022",
+   "quote": "At the evening of life, we shall be judged on our love."
+  },
+  {
+   "id": "reformed",
+   "name": "Reformed Protestantism",
+   "family": "Christianity",
+   "world": "eurasia",
+   "kinds": [
+    "contact",
+    "live"
+   ],
+   "goal": "To be made right with God by grace, not by effort.",
+   "src": "wcf",
+   "quote": "without which no man shall see the Lord"
+  },
+  {
+   "id": "judaism",
+   "name": "Judaism",
+   "family": "Judaism",
+   "world": "eurasia",
+   "kinds": [
+    "live",
+    "contact"
+   ],
+   "goal": "To love God and keep the covenant in daily life.",
+   "src": "deut6",
+   "quote": "And thou shalt love the LORD thy God with all thy heart"
+  },
+  {
+   "id": "sunni",
+   "name": "Sunni Islam",
+   "family": "Islam",
+   "world": "eurasia",
+   "kinds": [
+    "live",
+    "contact"
+   ],
+   "goal": "To worship God alone and purify the soul before judgment.",
+   "src": "q91",
+   "quote": "Successful indeed is the one who purifies their soul"
+  },
+  {
+   "id": "sufi",
+   "name": "Sufism",
+   "family": "Islam",
+   "world": "eurasia",
+   "kinds": [
+    "contact",
+    "change"
+   ],
+   "goal": "Union with God, by way of a purified heart.",
+   "src": "sepsufi",
+   "quote": "it is the spiritual realization of God within the soul that leads to union with God"
+  },
+  {
+   "id": "theravada",
+   "name": "Theravada Buddhism",
+   "family": "Buddhism",
+   "world": "eurasia",
+   "kinds": [
+    "change",
+    "truth"
+   ],
+   "goal": "The end of suffering, by seeing how things are.",
+   "src": "sn5611",
+   "quote": "leads to peace, direct knowledge, awakening, and extinguishment"
+  },
+  {
+   "id": "zen",
+   "name": "Zen Buddhism",
+   "family": "Buddhism",
+   "world": "eurasia",
+   "kinds": [
+    "truth",
+    "change"
+   ],
+   "goal": "Awakening that shows in ordinary life.",
+   "src": "sepzen",
+   "quote": "seeing into one’s nature"
+  },
+  {
+   "id": "pureland",
+   "name": "Pure Land Buddhism",
+   "family": "Buddhism",
+   "world": "eurasia",
+   "kinds": [
+    "change",
+    "contact"
+   ],
+   "goal": "Birth in Amida Buddha’s land, where awakening is assured.",
+   "src": "seppure",
+   "quote": "leads all beings to enlightenment by enabling them to be born into his buddha-field"
+  },
+  {
+   "id": "advaita",
+   "name": "Advaita Vedanta",
+   "family": "Hinduism",
+   "world": "eurasia",
+   "kinds": [
+    "truth",
+    "change"
+   ],
+   "goal": "To know that the self and ultimate reality are one.",
+   "src": "sepshan",
+   "quote": "a direct liberating recognition of nonduality"
+  },
+  {
+   "id": "dvaita",
+   "name": "Dvaita Vedanta",
+   "family": "Hinduism",
+   "world": "eurasia",
+   "kinds": [
+    "contact",
+    "truth"
+   ],
+   "goal": "To know God as the reality on which everything else depends.",
+   "src": "iepmadhva",
+   "quote": "Although dependent reality would not exist apart from brahman’s will"
+  },
+  {
+   "id": "jain",
+   "name": "Jainism",
+   "family": "Jainism",
+   "world": "eurasia",
+   "kinds": [
+    "change",
+    "truth"
+   ],
+   "goal": "To free the soul from karma through non-harm and discipline.",
+   "src": "sepjain",
+   "quote": "individuals aim at freeing themselves from the infinite cycle of painful rebirths"
+  },
+  {
+   "id": "sikh",
+   "name": "Sikhism",
+   "family": "Sikhism",
+   "world": "eurasia",
+   "kinds": [
+    "contact",
+    "live"
+   ],
+   "goal": "To remember God, serve others and overcome ego.",
+   "src": "wpsikh",
+   "quote": "faith and meditation in the name of the one creator"
+  },
+  {
+   "id": "daoist",
+   "name": "Daoism",
+   "family": "Daoism",
+   "world": "eurasia",
+   "kinds": [
+    "live",
+    "change"
+   ],
+   "goal": "To live in accord with the Way.",
+   "src": "sepdaorel",
+   "quote": "climb all the way up to the Way"
+  },
+  {
+   "id": "yoruba",
+   "name": "Yoruba religion",
+   "family": "Yoruba",
+   "world": "westafrica",
+   "kinds": [
+    "live",
+    "contact"
+   ],
+   "goal": "Good character, in balance with one’s destiny, the ancestors and the orisha.",
+   "src": "wpyor",
+   "quote": "the quest to improve one's \"Ìwà\" (character, behaviour)"
+  },
+  {
+   "id": "hadza",
+   "name": "Hadza",
+   "family": "Hadza",
+   "world": "eastafrica",
+   "kinds": [],
+   "goal": "No stated goal found in the sources checked.",
+   "src": "critt",
+   "quote": "The Hadza have been described as a population with little or no religion."
+  },
+  {
+   "id": "ju",
+   "name": "Ju/’hoansi (!Kung)",
+   "family": "San",
+   "world": "southafrica",
+   "kinds": [
+    "contact",
+    "live"
+   ],
+   "goal": "Healing for the whole community, drawn from the spirit world.",
+   "src": "csju",
+   "quote": "to provide healing on behalf of the community"
+  },
+  {
+   "id": "andamanese",
+   "name": "Andaman Islanders",
+   "family": "Andamanese",
+   "world": "andaman",
+   "kinds": [
+    "live"
+   ],
+   "goal": "No stated goal found. Right relations with spirits, weather and food are kept by ritual rules.",
+   "src": "ecand",
+   "quote": "Restriction of movement"
+  },
+  {
+   "id": "warlpiri",
+   "name": "Warlpiri",
+   "family": "Aboriginal Australian",
+   "world": "australia",
+   "kinds": [
+    "live",
+    "contact"
+   ],
+   "goal": "To keep the ancestral law and country alive by enacting it.",
+   "src": "enwarl",
+   "quote": "humans in specific kin formations have the responsibility to reproduce and maintain it"
+  },
+  {
+   "id": "inuit",
+   "name": "Inuit",
+   "family": "Inuit",
+   "world": "arctic",
+   "kinds": [
+    "live"
+   ],
+   "goal": "To live safely among powerful beings by keeping the rules.",
+   "src": "wpinuit",
+   "quote": "We don't believe. We fear."
+  },
+  {
+   "id": "dine",
+   "name": "Diné (Navajo)",
+   "family": "Diné",
+   "world": "namerica",
+   "kinds": [
+    "live"
+   ],
+   "goal": "Hózhó: to live to old age in beauty, harmony and balance.",
+   "src": "ennav",
+   "quote": "and to die of old age"
+  },
+  {
+   "id": "lakota",
+   "name": "Lakota",
+   "family": "Lakota",
+   "world": "namerica",
+   "kinds": [
+    "contact",
+    "live"
+   ],
+   "goal": "To live as a good relative of everything that is.",
+   "src": "wplak",
+   "quote": "having reciprocal obligations and responsibilities to one another"
+  },
+  {
+   "id": "nahua",
+   "name": "Nahua (Aztec)",
+   "family": "Nahua",
+   "world": "mesoamerica",
+   "kinds": [
+    "live"
+   ],
+   "goal": "To keep one’s balance, and the world’s, on a slippery earth.",
+   "src": "iepaztec",
+   "quote": "How can we maintain our balance while walking upon the slippery earth?"
+  }
+ ],
+ "cells": [
+  {
+   "t": "catholic",
+   "q": "creator",
+   "s": "y",
+   "note": "God is the maker of everything there is.",
+   "src": "ccc279",
+   "quote": "God the Father almighty is \"Creator of heaven and earth\""
+  },
+  {
+   "t": "catholic",
+   "q": "unseen",
+   "s": "y",
+   "note": "Angels and saints watch over people.",
+   "src": "ccc336",
+   "quote": "Beside each believer stands an angel as protector and shepherd leading him to life."
+  },
+  {
+   "t": "catholic",
+   "q": "survives",
+   "s": "y",
+   "note": "The soul is judged at death. Bodily resurrection comes later.",
+   "src": "ccc1022",
+   "quote": "Each man receives his eternal retribution in his immortal soul at the very moment of his death"
+  },
+  {
+   "t": "catholic",
+   "q": "rebirth",
+   "s": "n",
+   "note": "One life, then judgment.",
+   "src": "ccc1013",
+   "quote": "we shall not return to other earthly lives"
+  },
+  {
+   "t": "catholic",
+   "q": "self",
+   "s": "y",
+   "note": "Even union with God never dissolves the person.",
+   "src": "medit89",
+   "quote": "an absorbing of the human self into the divine self is never possible"
+  },
+  {
+   "t": "catholic",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Heaven, purification or damnation follows from faith and works.",
+   "src": "ccc1022",
+   "quote": "each will be rewarded immediately after death in accordance with his works and faith"
+  },
+  {
+   "t": "catholic",
+   "q": "care",
+   "s": "y",
+   "note": "The Golden Rule, and love as Jesus loved.",
+   "src": "ccc1970",
+   "quote": "Whatever you wish that men would do to you, do so to them"
+  },
+  {
+   "t": "catholic",
+   "q": "ego",
+   "s": "y",
+   "note": "Contemplation is described as giving up self.",
+   "src": "ccc2715",
+   "quote": "This focus on Jesus is a renunciation of self."
+  },
+  {
+   "t": "catholic",
+   "q": "direct",
+   "s": "y",
+   "note": "Contemplative prayer is a direct regard between a person and God.",
+   "src": "ccc2715",
+   "quote": "\"I look at him and he looks at me\""
+  },
+  {
+   "t": "catholic",
+   "q": "mistaken",
+   "s": "p",
+   "note": "Sight is dimmed and can be healed, but the created world is real.",
+   "src": "ccc2715",
+   "quote": "illumines the eyes of our heart and teaches us to see everything in the light of his truth"
+  },
+  {
+   "t": "reformed",
+   "q": "creator",
+   "s": "y",
+   "note": "One God, who made and governs all.",
+   "src": "wcf",
+   "quote": "There is but one only, living, and true God"
+  },
+  {
+   "t": "reformed",
+   "q": "unseen",
+   "s": "y",
+   "note": "Angels, faithful and fallen, are real.",
+   "src": "wcf",
+   "quote": "not only the apostate angels shall be judged"
+  },
+  {
+   "t": "reformed",
+   "q": "survives",
+   "s": "y",
+   "note": "Souls do not sleep after death.",
+   "src": "wcf",
+   "quote": "their souls, which neither die nor sleep, having an immortal subsistence"
+  },
+  {
+   "t": "reformed",
+   "q": "rebirth",
+   "s": "n",
+   "note": "Only two destinations follow death.",
+   "src": "wcf",
+   "quote": "Besides these two places, for souls separated from their bodies, the Scripture acknowledgeth none."
+  },
+  {
+   "t": "reformed",
+   "q": "self",
+   "s": "y",
+   "note": "The soul is immortal by nature.",
+   "src": "wcf",
+   "quote": "having an immortal subsistence"
+  },
+  {
+   "t": "reformed",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Everyone is judged, though good works cannot earn salvation.",
+   "src": "wcf",
+   "quote": "to give an account of their thoughts, words, and deeds"
+  },
+  {
+   "t": "reformed",
+   "q": "ego",
+   "s": "y",
+   "note": "Selfish desires are weakened over a lifetime, by God’s work rather than one’s own.",
+   "src": "wcf",
+   "quote": "the several lusts thereof are more and more weakened and mortified"
+  },
+  {
+   "t": "judaism",
+   "q": "creator",
+   "s": "y",
+   "note": "The central declaration of faith.",
+   "src": "deut6",
+   "quote": "the LORD our God, the LORD is one"
+  },
+  {
+   "t": "judaism",
+   "q": "survives",
+   "s": "y",
+   "note": "Always affirmed, but in many forms that were never settled.",
+   "src": "jvl",
+   "quote": "Judaism has always maintained a belief in an afterlife"
+  },
+  {
+   "t": "judaism",
+   "q": "rebirth",
+   "s": "d",
+   "note": "Rejected by Saadia, later embraced in Kabbalah.",
+   "src": "jetrans",
+   "quote": "This doctrine was foreign to Judaism until about the eighth century"
+  },
+  {
+   "t": "judaism",
+   "q": "self",
+   "s": "p",
+   "note": "Immortal soul and bodily resurrection stand side by side.",
+   "src": "jvl",
+   "quote": "no generally accepted theological system exists concerning their interrelationship"
+  },
+  {
+   "t": "judaism",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Resurrection to life or to disgrace, in Daniel.",
+   "src": "jvl",
+   "quote": "some to everlasting life, and some to reproaches and everlasting abhorrence"
+  },
+  {
+   "t": "judaism",
+   "q": "care",
+   "s": "y",
+   "note": "Love extends to the resident stranger.",
+   "src": "lev19",
+   "quote": "thou shalt love him as thyself; for ye were strangers in the land of Egypt"
+  },
+  {
+   "t": "sunni",
+   "q": "creator",
+   "s": "y",
+   "note": "God is absolutely one.",
+   "src": "q112",
+   "quote": "He is Allah—One"
+  },
+  {
+   "t": "sunni",
+   "q": "unseen",
+   "s": "y",
+   "note": "Jinn and angels are part of creation.",
+   "src": "q72",
+   "quote": "a group of jinn listened"
+  },
+  {
+   "t": "sunni",
+   "q": "survives",
+   "s": "y",
+   "note": "The dead wait behind a barrier until resurrection.",
+   "src": "q23",
+   "quote": "there is a barrier behind them until the Day they are resurrected"
+  },
+  {
+   "t": "sunni",
+   "q": "rebirth",
+   "s": "n",
+   "note": "The dead ask to go back and are refused.",
+   "src": "q23",
+   "quote": "It is only a ˹useless˺ appeal they make."
+  },
+  {
+   "t": "sunni",
+   "q": "self",
+   "s": "y",
+   "note": "Each soul is purified or corrupted.",
+   "src": "q91",
+   "quote": "Successful indeed is the one who purifies their soul"
+  },
+  {
+   "t": "sunni",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Nothing done is lost, however small.",
+   "src": "q99",
+   "quote": "whoever does an atom’s weight of good will see it"
+  },
+  {
+   "t": "sunni",
+   "q": "care",
+   "s": "y",
+   "note": "Kindness reaches near and distant neighbours, the poor and travellers.",
+   "src": "q4",
+   "quote": "near and distant neighbours"
+  },
+  {
+   "t": "sunni",
+   "q": "ego",
+   "s": "y",
+   "note": "Success is being saved from one’s own selfishness.",
+   "src": "q59",
+   "quote": "whoever is saved from the selfishness of their own souls"
+  },
+  {
+   "t": "sunni",
+   "q": "direct",
+   "s": "d",
+   "note": "Mystical claims have been both defended and attacked by jurists.",
+   "src": "sepsufi",
+   "quote": "bringing legitimacy to mystical doctrine despite the attacks of orthodox jurists"
+  },
+  {
+   "t": "sufi",
+   "q": "creator",
+   "s": "y",
+   "note": "God is in everything, but everything is not God.",
+   "src": "sepsufi",
+   "quote": "even though God dwells in things, but the world “is not” in God"
+  },
+  {
+   "t": "sufi",
+   "q": "direct",
+   "s": "y",
+   "note": "The point of the path.",
+   "src": "sepsufi",
+   "quote": "it is the spiritual realization of God within the soul that leads to union with God"
+  },
+  {
+   "t": "sufi",
+   "q": "ego",
+   "s": "p",
+   "note": "The path runs through inner purification and discipline.",
+   "src": "sepsufi",
+   "quote": "which includes inner purification and asceticism"
+  },
+  {
+   "t": "sufi",
+   "q": "mistaken",
+   "s": "y",
+   "note": "The visible world is made of signs that must be read inward.",
+   "src": "sepsufi",
+   "quote": "the entire cosmos represents signs"
+  },
+  {
+   "t": "theravada",
+   "q": "creator",
+   "s": "n",
+   "note": "A god who believes he made everyone is mistaken: he only arrived first.",
+   "src": "dn1",
+   "quote": "These beings were created by me!"
+  },
+  {
+   "t": "theravada",
+   "q": "unseen",
+   "s": "y",
+   "note": "Many gods exist. They are mortal, and not the way out.",
+   "src": "dn11",
+   "quote": "‘But respectable sirs, where is that divinity now?’"
+  },
+  {
+   "t": "theravada",
+   "q": "survives",
+   "s": "p",
+   "note": "The process continues, but no soul travels.",
+   "src": "sepbuddha",
+   "quote": "These ensure future rebirth"
+  },
+  {
+   "t": "theravada",
+   "q": "rebirth",
+   "s": "y",
+   "note": "Rebirth is part of what suffering means.",
+   "src": "sn5611",
+   "quote": "Rebirth is suffering"
+  },
+  {
+   "t": "theravada",
+   "q": "self",
+   "s": "n",
+   "note": "Nothing in experience is a self.",
+   "src": "sn2259",
+   "quote": "This is not mine, I am not this, this is not my self."
+  },
+  {
+   "t": "theravada",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Karma works without a judge.",
+   "src": "mn135",
+   "quote": "sentient beings are the owners of their deeds and heir to their deeds"
+  },
+  {
+   "t": "theravada",
+   "q": "care",
+   "s": "y",
+   "note": "Boundless love for every creature.",
+   "src": "snp18",
+   "quote": "so too for all creatures"
+  },
+  {
+   "t": "theravada",
+   "q": "ego",
+   "s": "y",
+   "note": "“I” and “mine” are the root of the trouble.",
+   "src": "sepbuddha",
+   "quote": "the conceit that there is an ‘I’ and a ‘mine’"
+  },
+  {
+   "t": "theravada",
+   "q": "direct",
+   "s": "y",
+   "note": "Practice leads to direct knowledge. It is knowledge of how things are, not of a god.",
+   "src": "sn5611",
+   "quote": "which gives vision and knowledge, and leads to peace, direct knowledge, awakening, and extinguishment"
+  },
+  {
+   "t": "theravada",
+   "q": "mistaken",
+   "s": "y",
+   "note": "Suffering starts with ignorance about what we are.",
+   "src": "sepbuddha",
+   "quote": "ignorance about our identity that is responsible for suffering"
+  },
+  {
+   "t": "zen",
+   "q": "care",
+   "s": "y",
+   "note": "Wisdom that lacks compassion is not awakening.",
+   "src": "sepzen",
+   "quote": "the embodiment of wisdom and compassion"
+  },
+  {
+   "t": "zen",
+   "q": "ego",
+   "s": "y",
+   "note": "The koan is built to break ego-consciousness.",
+   "src": "sepzen",
+   "quote": "breaking through the barrier of ego-consciousness"
+  },
+  {
+   "t": "zen",
+   "q": "direct",
+   "s": "y",
+   "note": "Seeing into one’s nature is an event, not a belief.",
+   "src": "sepzen",
+   "quote": "an initial satori experience"
+  },
+  {
+   "t": "zen",
+   "q": "mistaken",
+   "s": "y",
+   "note": "Dividing the world into this and that is itself the delusion.",
+   "src": "sepzen",
+   "quote": "discriminatory knowledge of any kind is delusory/illusory in nature"
+  },
+  {
+   "t": "pureland",
+   "q": "unseen",
+   "s": "y",
+   "note": "Amida Buddha acts to save every being.",
+   "src": "seppure",
+   "quote": "his own compassionate working actively reaches each being"
+  },
+  {
+   "t": "pureland",
+   "q": "survives",
+   "s": "y",
+   "note": "Those who call on Amida are born in his land after death.",
+   "src": "seppure",
+   "quote": "attaining birth in buddha-fields in other regions of the cosmos"
+  },
+  {
+   "t": "pureland",
+   "q": "rebirth",
+   "s": "y",
+   "note": "Beings circle through lives until freed.",
+   "src": "seppure",
+   "quote": "liberation from samsaric existence"
+  },
+  {
+   "t": "pureland",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Karma holds, and Amida’s merit can outweigh it.",
+   "src": "seppure",
+   "quote": "good acts hold the power to counteract the effects of evil deeds"
+  },
+  {
+   "t": "pureland",
+   "q": "care",
+   "s": "y",
+   "note": "The vow is for all living things, whatever their merit.",
+   "src": "seppure",
+   "quote": "his compassionate vow to liberate all living things"
+  },
+  {
+   "t": "pureland",
+   "q": "direct",
+   "s": "n",
+   "note": "In our condition, awakening by one’s own practice is out of reach.",
+   "src": "seppure",
+   "quote": "in our present condition are virtually impossible to accomplish"
+  },
+  {
+   "t": "advaita",
+   "q": "creator",
+   "s": "p",
+   "note": "God projects the universe, but at the deepest level God, world and self are one.",
+   "src": "sepshan",
+   "quote": "there is only numerical identity between the individual and īśvara"
+  },
+  {
+   "t": "advaita",
+   "q": "survives",
+   "s": "y",
+   "note": "The cycle continues until liberation.",
+   "src": "sepshan",
+   "quote": "frees one from the beginningless karmic cycle of death, rebirth, and suffering"
+  },
+  {
+   "t": "advaita",
+   "q": "rebirth",
+   "s": "y",
+   "note": "It ends with knowledge.",
+   "src": "sepshan",
+   "quote": "beginningless karmic cycle of death, rebirth, and suffering"
+  },
+  {
+   "t": "advaita",
+   "q": "self",
+   "s": "y",
+   "note": "The true self is not personal. It is ultimate reality.",
+   "src": "sepshan",
+   "quote": "is pure non-intentional consciousness"
+  },
+  {
+   "t": "advaita",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Karma binds until ignorance ends.",
+   "src": "sepshan",
+   "quote": "beginningless karmic cycle"
+  },
+  {
+   "t": "advaita",
+   "q": "care",
+   "s": "y",
+   "note": "Compassion is a requirement for the knowledge to take hold.",
+   "src": "sepshan",
+   "quote": "acceptance, truthfulness, compassion, and benevolence"
+  },
+  {
+   "t": "advaita",
+   "q": "ego",
+   "s": "y",
+   "note": "The sense of “I” is taken apart as unreal.",
+   "src": "sepshan",
+   "quote": "deconstructs the I-sense and knower-ship as unreal"
+  },
+  {
+   "t": "advaita",
+   "q": "direct",
+   "s": "y",
+   "note": "Liberation is a recognition, not a belief.",
+   "src": "sepshan",
+   "quote": "a direct liberating recognition of nonduality"
+  },
+  {
+   "t": "advaita",
+   "q": "mistaken",
+   "s": "y",
+   "note": "We lay a false self over the real one.",
+   "src": "sepshan",
+   "quote": "negates the error of superimposition"
+  },
+  {
+   "t": "dvaita",
+   "q": "creator",
+   "s": "y",
+   "note": "Everything depends on God’s will.",
+   "src": "iepmadhva",
+   "quote": "dependent reality would not exist apart from brahman’s will"
+  },
+  {
+   "t": "dvaita",
+   "q": "self",
+   "s": "y",
+   "note": "Souls are real, many and never identical with God.",
+   "src": "iepmadhva",
+   "quote": "a fundamental difference between the human soul or atman and the ultimate reality"
+  },
+  {
+   "t": "dvaita",
+   "q": "mistaken",
+   "s": "n",
+   "note": "Ordinary perception is right: we differ from each other and from God.",
+   "src": "iepmadhva",
+   "quote": "this would contradict ordinary perception, which tells us that we are different both from one another and from God"
+  },
+  {
+   "t": "jain",
+   "q": "creator",
+   "s": "n",
+   "note": "The universe was never made. It has always been.",
+   "src": "wpjain",
+   "quote": "Jainism does not support belief in a creator deity"
+  },
+  {
+   "t": "jain",
+   "q": "survives",
+   "s": "y",
+   "note": "The soul goes on to further lives.",
+   "src": "sepjain",
+   "quote": "the infinite cycle of painful rebirths"
+  },
+  {
+   "t": "jain",
+   "q": "rebirth",
+   "s": "y",
+   "note": "Until all karma is shed.",
+   "src": "sepjain",
+   "quote": "the infinite cycle of painful rebirths"
+  },
+  {
+   "t": "jain",
+   "q": "self",
+   "s": "y",
+   "note": "Every living being is a permanent self.",
+   "src": "sepjain",
+   "quote": "permanent divine-like self"
+  },
+  {
+   "t": "jain",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Karma is a kind of matter that sticks to the soul.",
+   "src": "sepjain",
+   "quote": "disentangle the self and karmic matter"
+  },
+  {
+   "t": "jain",
+   "q": "care",
+   "s": "y",
+   "note": "Non-harm extends to microscopic life.",
+   "src": "sepjain",
+   "quote": "not drinking non-filtered water containing microscopic forms of life"
+  },
+  {
+   "t": "jain",
+   "q": "ego",
+   "s": "y",
+   "note": "Freedom comes through self-mastery and non-attachment.",
+   "src": "sepjain",
+   "quote": "non-violence, non-absolutism and non-attachment"
+  },
+  {
+   "t": "jain",
+   "q": "direct",
+   "s": "y",
+   "note": "A purified self knows everything without obstruction.",
+   "src": "sepjain",
+   "quote": "until she becomes the unobstructed consciousness she essentially is"
+  },
+  {
+   "t": "jain",
+   "q": "mistaken",
+   "s": "y",
+   "note": "What we see is obstructed by karma.",
+   "src": "sepjain",
+   "quote": "clear her self from all the obstructions she currently experiences"
+  },
+  {
+   "t": "sikh",
+   "q": "creator",
+   "s": "y",
+   "note": "One God, maker of all and present in all.",
+   "src": "wpsikh",
+   "quote": "Sikhs believe that only one God exists"
+  },
+  {
+   "t": "sikh",
+   "q": "rebirth",
+   "s": "y",
+   "note": "The aim is to leave the cycle.",
+   "src": "wpsikh",
+   "quote": "liberation from the cycles of reincarnation"
+  },
+  {
+   "t": "sikh",
+   "q": "survives",
+   "s": "y",
+   "note": "The cycle continues past death.",
+   "src": "wpsikh",
+   "quote": "Sikhs accept reincarnation and karma concepts"
+  },
+  {
+   "t": "sikh",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Karma, held within God’s grace.",
+   "src": "wpsikh",
+   "quote": "Sikhs accept reincarnation and karma concepts"
+  },
+  {
+   "t": "sikh",
+   "q": "care",
+   "s": "y",
+   "note": "All humankind is one and equal. Service follows.",
+   "src": "wpsikh",
+   "quote": "the divine unity and equality of all humankind"
+  },
+  {
+   "t": "sikh",
+   "q": "ego",
+   "s": "y",
+   "note": "Egotism is the root problem.",
+   "src": "wpsikh",
+   "quote": "the devotee overcomes egotism"
+  },
+  {
+   "t": "sikh",
+   "q": "mistaken",
+   "s": "p",
+   "note": "Illusion is a frequent theme, without the full non-dual view.",
+   "src": "wpsikh",
+   "quote": "the Gurus did not teach a radical nondualism"
+  },
+  {
+   "t": "daoist",
+   "q": "creator",
+   "s": "p",
+   "note": "The Way is the source, but not a person who made things.",
+   "src": "ttk",
+   "quote": "it is the Originator of heaven and earth"
+  },
+  {
+   "t": "daoist",
+   "q": "unseen",
+   "s": "y",
+   "note": "Religious Daoism has a large pantheon. Laozi himself is one of its gods.",
+   "src": "seplaozi",
+   "quote": "In religious Daoism, Laozi is revered as a supreme deity."
+  },
+  {
+   "t": "daoist",
+   "q": "survives",
+   "s": "d",
+   "note": "Some seek immortality. Zhuangzi’s sage is indifferent to it.",
+   "src": "sepdaorel",
+   "quote": "knew nothing of loving life, knew nothing of hating death"
+  },
+  {
+   "t": "daoist",
+   "q": "care",
+   "s": "y",
+   "note": "Be good to those who are not good to you.",
+   "src": "ttk",
+   "quote": "to those who are not good (to me), I am also good"
+  },
+  {
+   "t": "daoist",
+   "q": "ego",
+   "s": "y",
+   "note": "The sage shines by not showing off.",
+   "src": "ttk",
+   "quote": "He is free from self-display, and therefore he shines"
+  },
+  {
+   "t": "daoist",
+   "q": "direct",
+   "s": "y",
+   "note": "“Sitting and forgetting” ends in oneness with the infinite.",
+   "src": "chuang",
+   "quote": "I have freed myself from my body"
+  },
+  {
+   "t": "daoist",
+   "q": "mistaken",
+   "s": "y",
+   "note": "We may be dreaming, and waking may be another dream.",
+   "src": "sepzhuang",
+   "quote": "When we dream, we don’t know it as a dream"
+  },
+  {
+   "t": "yoruba",
+   "q": "creator",
+   "s": "y",
+   "note": "Olódùmarè is the source of all, but distant.",
+   "src": "wpyor",
+   "quote": "the Supreme Being and the ultimate source of all creation"
+  },
+  {
+   "t": "yoruba",
+   "q": "unseen",
+   "s": "y",
+   "note": "Orisha, ancestors and other powers are active every day.",
+   "src": "enyor",
+   "quote": "there are 401"
+  },
+  {
+   "t": "yoruba",
+   "q": "survives",
+   "s": "y",
+   "note": "The dead become ancestors, who influence the living.",
+   "src": "ecyor",
+   "quote": "As ancestors, the dead influence the living"
+  },
+  {
+   "t": "yoruba",
+   "q": "rebirth",
+   "s": "y",
+   "note": "Usually within the family. Babatunde means “father returns”.",
+   "src": "ecyor",
+   "quote": "or is reincarnated"
+  },
+  {
+   "t": "yoruba",
+   "q": "self",
+   "s": "p",
+   "note": "A person has several souls, not one.",
+   "src": "ecyor",
+   "quote": "multiple soul"
+  },
+  {
+   "t": "yoruba",
+   "q": "reckoning",
+   "s": "p",
+   "note": "A good realm awaits those who do good.",
+   "src": "wpyor",
+   "quote": "the spiritual realm of those who do good and beneficial things"
+  },
+  {
+   "t": "yoruba",
+   "q": "direct",
+   "s": "y",
+   "note": "Gods may possess the living. Possession is also used in healing.",
+   "src": "ecyor",
+   "quote": "curing is as dependent on possession"
+  },
+  {
+   "t": "hadza",
+   "q": "creator",
+   "s": "n",
+   "note": "Coded as having no high god, though Haine and Ishoko (moon and sun) receive prayers.",
+   "src": "peoplesesm",
+   "quote": "9 Hadza 1, 10 1 0 0 0 0 0 0"
+  },
+  {
+   "t": "hadza",
+   "q": "unseen",
+   "s": "p",
+   "note": "Prayers go to the sun or moon during hunts.",
+   "src": "wphadza",
+   "quote": "They offer prayers to Ishoko (the Sun) or to Haine (the moon) during hunts"
+  },
+  {
+   "t": "hadza",
+   "q": "survives",
+   "s": "d",
+   "note": "The sources conflict. One report says they expect to go to Ishoko at death. Marlowe’s data says there is no afterlife belief.",
+   "src": "wphadza",
+   "quote": "it has been claimed that they do not believe in an afterlife"
+  },
+  {
+   "t": "hadza",
+   "q": "direct",
+   "s": "n",
+   "note": "No shamans, mediums or religious leaders.",
+   "src": "critt",
+   "quote": "There are no shamans or medicine men or women"
+  },
+  {
+   "t": "ju",
+   "q": "creator",
+   "s": "y",
+   "note": "A great god in the eastern sky, who sends both good and harm.",
+   "src": "psju",
+   "quote": "lived with the great god Gao!na in the eastern sky"
+  },
+  {
+   "t": "ju",
+   "q": "unseen",
+   "s": "y",
+   "note": "The dead come to earth and meddle.",
+   "src": "psju",
+   "quote": "causing accidents and sickness"
+  },
+  {
+   "t": "ju",
+   "q": "survives",
+   "s": "y",
+   "note": "All the dead go to live with the god.",
+   "src": "psju",
+   "quote": "they all became //Gauwasi"
+  },
+  {
+   "t": "ju",
+   "q": "reckoning",
+   "s": "p",
+   "note": "Goodness does not affect your afterlife. But illness is often traced to someone’s wrongdoing.",
+   "src": "psju",
+   "quote": "did not make distinctions between good and bad individuals when they died"
+  },
+  {
+   "t": "ju",
+   "q": "direct",
+   "s": "y",
+   "note": "In the healing dance, healers leave the body and visit God’s village.",
+   "src": "csju",
+   "quote": "the healers must travel to God’s village"
+  },
+  {
+   "t": "andamanese",
+   "q": "creator",
+   "s": "n",
+   "note": "An early writer called Puluga a supreme being who punished sin. Later fieldwork found nobody who believed it.",
+   "src": "rb",
+   "quote": "I was unable to meet with a single native who believed that such actions as the murder of one man by another, or adultery, aroused the anger of Puluga"
+  },
+  {
+   "t": "andamanese",
+   "q": "unseen",
+   "s": "y",
+   "note": "Spirits live in forest, sea and sky.",
+   "src": "rb",
+   "quote": "the latter live in the forest"
+  },
+  {
+   "t": "andamanese",
+   "q": "survives",
+   "s": "y",
+   "note": "The dead become spirits.",
+   "src": "rb",
+   "quote": "When an Andamanese man or woman dies he or she becomes a spirit"
+  },
+  {
+   "t": "andamanese",
+   "q": "rebirth",
+   "s": "y",
+   "note": "Reported for the Onge: ancestors become children.",
+   "src": "ecand",
+   "quote": "Thus the spirits of the ancestors become the children of the Ongees."
+  },
+  {
+   "t": "andamanese",
+   "q": "reckoning",
+   "s": "p",
+   "note": "Breaking a ritual rule brings storms or illness. Murder does not anger Puluga.",
+   "src": "rb",
+   "quote": "The only actions at which Puluga is angry are those purely ritual offences"
+  },
+  {
+   "t": "andamanese",
+   "q": "direct",
+   "s": "y",
+   "note": "Specialists travel to the spirit world and back.",
+   "src": "ecand",
+   "quote": "to navigate to and from the spirit world"
+  },
+  {
+   "t": "warlpiri",
+   "q": "creator",
+   "s": "p",
+   "note": "Many ancestral beings made the land and the law. There is no single maker.",
+   "src": "ecwarl",
+   "quote": "all by the ancestral heroes"
+  },
+  {
+   "t": "warlpiri",
+   "q": "unseen",
+   "s": "y",
+   "note": "Ancestral beings, human and more than human, are part of the living world.",
+   "src": "ecwarl",
+   "quote": "These beings, at once both human and nonhuman"
+  },
+  {
+   "t": "warlpiri",
+   "q": "survives",
+   "s": "p",
+   "note": "The person dissolves. The spirit goes back to the ancestors.",
+   "src": "ecwarl",
+   "quote": "The individual personality dissolves with death but the spirit returns to the ancestral spirit world."
+  },
+  {
+   "t": "warlpiri",
+   "q": "self",
+   "s": "p",
+   "note": "A spirit lasts, but the individual does not.",
+   "src": "ecwarl",
+   "quote": "The individual personality dissolves with death"
+  },
+  {
+   "t": "warlpiri",
+   "q": "direct",
+   "s": "y",
+   "note": "The ancestral world can be met in dreams. What is met there is not for this page.",
+   "src": "enwarl",
+   "quote": "When asleep, dreamers may have a dream in which they"
+  },
+  {
+   "t": "inuit",
+   "q": "creator",
+   "s": "n",
+   "note": "Powerful beings rule sea, air and moon. None of them made everything.",
+   "src": "peoplesesm",
+   "quote": "124 Copper Eskimo 1, 28, 42–46 1 1 1 1 0 1 0"
+  },
+  {
+   "t": "inuit",
+   "q": "unseen",
+   "s": "y",
+   "note": "Animals, places and even sleep have an inner person.",
+   "src": "eninuit",
+   "quote": "Lakes, currents, mountains, and stars all had their own inua"
+  },
+  {
+   "t": "inuit",
+   "q": "survives",
+   "s": "y",
+   "note": "Ideas of the afterworld were vague, but fear of ghosts was not.",
+   "src": "eccopper",
+   "quote": "there was a definite belief in and fear of ghosts of the recently deceased"
+  },
+  {
+   "t": "inuit",
+   "q": "rebirth",
+   "s": "p",
+   "note": "A dead person’s name lives on in a child.",
+   "src": "eninuit",
+   "quote": "the deceased lived on in the child"
+  },
+  {
+   "t": "inuit",
+   "q": "self",
+   "s": "p",
+   "note": "A person has two souls and a name.",
+   "src": "wpinuit",
+   "quote": "a human has two souls"
+  },
+  {
+   "t": "inuit",
+   "q": "reckoning",
+   "s": "y",
+   "note": "Breaking a taboo can bring hunger on everyone.",
+   "src": "eninuit",
+   "quote": "the whole community would suffer"
+  },
+  {
+   "t": "inuit",
+   "q": "direct",
+   "s": "y",
+   "note": "A visionary experience makes a shaman.",
+   "src": "eccopper",
+   "quote": "Some sort of visionary experience was needed to qualify as a shaman"
+  },
+  {
+   "t": "dine",
+   "q": "creator",
+   "s": "p",
+   "note": "Changing Woman made the Diné, but creation is the work of many Holy People.",
+   "src": "ennav",
+   "quote": "She also created the Din"
+  },
+  {
+   "t": "dine",
+   "q": "unseen",
+   "s": "y",
+   "note": "Holy People are the inner forms of natural things.",
+   "src": "ennav",
+   "quote": "the Holy People who are the inner forms and controlling agents of natural phenomena"
+  },
+  {
+   "t": "dine",
+   "q": "survives",
+   "s": "p",
+   "note": "The afterworld is vague and not a hope. This is a subject many prefer not to discuss.",
+   "src": "ecnav",
+   "quote": "varied from individual to individual"
+  },
+  {
+   "t": "dine",
+   "q": "self",
+   "s": "p",
+   "note": "A wind enters at birth and guides the person.",
+   "src": "ennav",
+   "quote": "that enters at birth and guides the individual"
+  },
+  {
+   "t": "dine",
+   "q": "reckoning",
+   "s": "p",
+   "note": "Wrongdoing brings illness in this life, not judgment in the next.",
+   "src": "ecnav",
+   "quote": "There was no concept of rewards and punishments for deeds done in this life"
+  },
+  {
+   "t": "dine",
+   "q": "care",
+   "s": "y",
+   "note": "Kinship reaches to animals, plants and the earth.",
+   "src": "ennav",
+   "quote": "a reciprocal relationship of kinship with the surrounding environment and the universe"
+  },
+  {
+   "t": "dine",
+   "q": "direct",
+   "s": "p",
+   "note": "Harmony with the Holy People is restored through ceremony. How is left out here on purpose.",
+   "src": "ecnav",
+   "quote": "being in harmony with the supernatural powers"
+  },
+  {
+   "t": "lakota",
+   "q": "creator",
+   "s": "d",
+   "note": "Wakan Tanka: some say a personal God, others the sum of everything sacred.",
+   "src": "wplak",
+   "quote": "the sum of all that was considered mysterious, powerful, or sacred"
+  },
+  {
+   "t": "lakota",
+   "q": "unseen",
+   "s": "y",
+   "note": "Spirits help those who seek them.",
+   "src": "enlak",
+   "quote": "communicate with the spirits"
+  },
+  {
+   "t": "lakota",
+   "q": "survives",
+   "s": "y",
+   "note": "A part of the person lives on after the body.",
+   "src": "wplak",
+   "quote": "is believed to live on after bodily death"
+  },
+  {
+   "t": "lakota",
+   "q": "rebirth",
+   "s": "y",
+   "note": "One of a person’s four souls may enter a newborn.",
+   "src": "ecteton",
+   "quote": "thus this constitutes a reincarnation system"
+  },
+  {
+   "t": "lakota",
+   "q": "self",
+   "s": "p",
+   "note": "A person has several souls, which do not die.",
+   "src": "wplak",
+   "quote": "and are therefore immortal"
+  },
+  {
+   "t": "lakota",
+   "q": "reckoning",
+   "s": "p",
+   "note": "In one account, an old woman lets only the worthy cross.",
+   "src": "wplak",
+   "quote": "only permits the worthy to pass"
+  },
+  {
+   "t": "lakota",
+   "q": "care",
+   "s": "y",
+   "note": "Everything alive is a relative.",
+   "src": "wplak",
+   "quote": "all life-forms as thought to be related"
+  },
+  {
+   "t": "lakota",
+   "q": "ego",
+   "s": "p",
+   "note": "Holy people intercede through self-denial.",
+   "src": "ecteton",
+   "quote": "through prayer and self-abnegation"
+  },
+  {
+   "t": "lakota",
+   "q": "direct",
+   "s": "y",
+   "note": "People may seek understanding from the spirits, with a holy person’s guidance. How is left out here on purpose.",
+   "src": "enlak",
+   "quote": "attempt to gain knowledge, strength, and understanding"
+  },
+  {
+   "t": "nahua",
+   "q": "creator",
+   "s": "p",
+   "note": "Teotl is a sacred energy that everything is, not someone who made it.",
+   "src": "iepaztec",
+   "quote": "teotl is identical with everything and everything is identical with teotl"
+  },
+  {
+   "t": "nahua",
+   "q": "unseen",
+   "s": "y",
+   "note": "A large pantheon, understood by some as faces of one power.",
+   "src": "wpaz",
+   "quote": "a large pantheon of lesser gods"
+  },
+  {
+   "t": "nahua",
+   "q": "survives",
+   "s": "y",
+   "note": "One of three souls goes on.",
+   "src": "iepaztec",
+   "quote": "goes beyond after death"
+  },
+  {
+   "t": "nahua",
+   "q": "self",
+   "s": "p",
+   "note": "A person is a meeting of three forces.",
+   "src": "iepaztec",
+   "quote": "Every human is the living center and confluence of"
+  },
+  {
+   "t": "nahua",
+   "q": "reckoning",
+   "s": "p",
+   "note": "How you died, more than how you lived, decided where you went. Imbalance did bring misfortune in life.",
+   "src": "wpaz",
+   "quote": "Souls of people who died from less glorious causes would go to Mictlan"
+  },
+  {
+   "t": "nahua",
+   "q": "care",
+   "s": "p",
+   "note": "Becoming fully human takes other people.",
+   "src": "iepaztec",
+   "quote": "need the company of others in order to become genuine human beings"
+  },
+  {
+   "t": "nahua",
+   "q": "mistaken",
+   "s": "y",
+   "note": "Life is dreamlike: not unreal, but misread.",
+   "src": "iepaztec",
+   "quote": "everything earthly is dreamlike"
+  }
+ ],
+ "contacts": [
+  {
+   "from": [
+    "Buddhism"
+   ],
+   "to": [
+    "Christianity",
+    "Judaism"
+   ],
+   "when": "About 256 BCE",
+   "what": "Ashoka’s edict claims his dhamma reached the Greek kingdoms, including Egypt.",
+   "why": "Indian ideas could have reached the Mediterranean long before Christianity. The edict is a claim by the sender; it doesn’t show anyone was persuaded.",
+   "src": "ashoka",
+   "quote": "where the four kings named Ptolemy, Antigonus, Magas and Alexander rule"
+  },
+  {
+   "from": [
+    "Buddhism"
+   ],
+   "to": [
+    "Christianity",
+    "Islam"
+   ],
+   "when": "700s to 1500s",
+   "what": "The Buddha’s life story travelled through Manichaean, Arabic and Georgian versions and became the tale of two Christian saints, Barlaam and Josaphat.",
+   "why": "For centuries Catholics honoured a retold Buddha without knowing it.",
+   "src": "wpbarlaam",
+   "quote": "Barlaam and Josaphat were included in earlier editions of the Roman Martyrology"
+  },
+  {
+   "from": [
+    "Buddhism"
+   ],
+   "to": [
+    "Daoism"
+   ],
+   "when": "From the first millennium",
+   "what": "Daoism and Chinese Buddhism grew into each other. Daoist monasteries were modelled on Buddhist ones.",
+   "why": "Zen and Daoism agreeing is not independent evidence.",
+   "src": "sepzhuang",
+   "quote": "borrowing models of monasteries, monks, and nuns from Buddhism"
+  },
+  {
+   "from": [
+    "Islam"
+   ],
+   "to": [
+    "Judaism"
+   ],
+   "when": "About the 700s",
+   "what": "Belief in rebirth is reported to have entered some Jewish groups under Muslim mystical influence.",
+   "why": "A belief can be borrowed from a neighbour whose mainstream rejects it. The source is from the early 1900s, so check it against newer work.",
+   "src": "jetrans",
+   "quote": "under the influence of the Mohammedan mystics"
+  },
+  {
+   "from": [
+    "Islam",
+    "Christianity"
+   ],
+   "to": [
+    "Yoruba"
+   ],
+   "when": "1600s to 1800s",
+   "what": "Islam arrived from the north, then Christianity from the south.",
+   "why": "Most written accounts of Yoruba belief came later, so its supreme God may be partly described in borrowed terms.",
+   "src": "ecyor",
+   "quote": "Islam came from the north in the seventeenth or eighteenth century"
+  },
+  {
+   "from": [
+    "Christianity"
+   ],
+   "to": [
+    "Nahua"
+   ],
+   "when": "1500s",
+   "what": "Nearly everything written about Nahua thought was recorded by, or for, Catholic priests after the conquest.",
+   "why": "Its likeness to Christian ideas may come from the people writing it down.",
+   "src": "aeonaz",
+   "quote": "our main sources of knowledge derive from records made by Catholic priests"
+  },
+  {
+   "from": [
+    "Christianity"
+   ],
+   "to": [
+    "Lakota"
+   ],
+   "when": "From the late 1800s",
+   "what": "Black Elk, the best-known Lakota holy man, became a Catholic.",
+   "why": "The most-read account of Lakota religion comes from someone who knew both.",
+   "src": "wpblackelk",
+   "quote": "Conversion to Catholicism"
+  },
+  {
+   "from": [
+    "Christianity"
+   ],
+   "to": [
+    "Inuit"
+   ],
+   "when": "1500s onward",
+   "what": "The famous line “We don’t believe. We fear” comes from a shaman who already knew missionaries.",
+   "why": "Even classic field quotes may not be free of contact.",
+   "src": "wpinuit",
+   "quote": "was under the influence of Christian missionaries"
+  },
+  {
+   "from": [
+    "Christianity"
+   ],
+   "to": [
+    "Andamanese"
+   ],
+   "when": "1800s to 1922",
+   "what": "E. H. Man reported a Supreme Being who punished sin. Radcliffe-Brown asked again and found nobody who believed it.",
+   "why": "The clearest case here of an observer finding their own religion in someone else’s.",
+   "src": "rb",
+   "quote": "I was unable to meet with a single native who believed that such actions as the murder of one man by another, or adultery, aroused the anger of Puluga"
+  },
+  {
+   "from": [
+    "Christianity"
+   ],
+   "to": [
+    "Buddhism"
+   ],
+   "when": "1965",
+   "what": "The Second Vatican Council speaks of Buddhism with respect.",
+   "why": "The Catholic Church’s own official view of what it shares with Buddhism.",
+   "src": "nostra",
+   "quote": "Buddhism, in its various forms, realizes the radical insufficiency of this changeable world"
+  }
+ ],
+ "pair": {
+  "a": "catholic",
+  "b": "theravada"
+ },
+ "universals": [
+  {
+   "id": "cooperate",
+   "verdict": "strong",
+   "title": "Helping, fairness, courage and respect are good",
+   "q": "care",
+   "big": "961 of 962",
+   "bigl": "moral judgments, from 60 societies, called cooperation good",
+   "body": "The best-supported shared moral ground found so far. Researchers looked for seven kinds of cooperation, such as helping kin, returning favours and respecting property. The one exception was on Chuuk, where stealing openly was admired as bravery.",
+   "limit": "It is about helping within a group. The step from “my people” to “everyone” is much less universal. The study’s authors also say their source material was not collected to test this.",
+   "src": "curry",
+   "quote": "In 961 out of 962 observations (99.9%), cooperative behavior had a positive moral valence."
+  },
+  {
+   "id": "alive",
+   "verdict": "strong",
+   "title": "The world is full of more persons than people",
+   "q": "unseen",
+   "big": "33 of 33",
+   "bigl": "hunter-gatherer societies saw life or intention in natural things",
+   "body": "The study reconstructs this as the oldest religious trait, older than belief in an afterlife or in high gods.",
+   "limit": "It shows that people in all 33 societies saw the world this way. It cannot show whether they are right.",
+   "src": "peoples",
+   "quote": "Results indicate that the oldest trait of religion, present in the most recent common ancestor of present-day hunter-gatherers, was animism"
+  },
+  {
+   "id": "altered",
+   "verdict": "strong",
+   "title": "Other states of mind matter, and can be entered on purpose",
+   "q": "direct",
+   "big": "90%",
+   "bigl": "of 488 societies had an accepted trance practice or belief",
+   "body": "Trance, visions, fasting, dance and stillness are used almost everywhere to reach what ordinary attention does not.",
+   "limit": "A shared nervous system would produce this too. What people meet in these states differs: God, spirits, animals, or nothing at all.",
+   "src": "hrafasc",
+   "quote": "In one cross-cultural survey of 488 societies, 90% had some kind of cultural trance behavior or belief"
+  },
+  {
+   "id": "death",
+   "verdict": "common",
+   "title": "Something of us outlasts death",
+   "q": "survives",
+   "big": "26 of 33",
+   "bigl": "hunter-gatherer societies believed it",
+   "body": "Very common, not universal. Seven societies in the sample were recorded without it: Hadza, Mbuti, Aka, Agta, Slave, Siriono and Botocudo.",
+   "limit": "What survives varies: a whole person, a shadow, a name, or a process with nobody in it. For the Hadza, the sources contradict each other.",
+   "src": "peoples",
+   "quote": "Belief in an afterlife and shamanism are present among 79% of sample societies"
+  },
+  {
+   "id": "mystic",
+   "verdict": "contested",
+   "title": "At the summit, all mystics meet the same thing",
+   "q": "direct",
+   "big": "139",
+   "bigl": "Chinese Buddhist monks and nuns fitted a scale of mystical experience meant for all cultures",
+   "body": "The claim closest to “many paths, one summit”. Supporters point to the same reported features across faiths: unity, a sense of certainty, and words failing.",
+   "limit": "Critics answer that culture shapes the experience itself, not just the telling. Brain studies also find different patterns for different practices. And a questionnaire about oneness tends to find oneness.",
+   "src": "sepmyst",
+   "quote": "neuroscientists have found different patterns of activity in the brain for different types of mystical experiences and meditative practices"
+  },
+  {
+   "id": "ego",
+   "verdict": "contested",
+   "title": "The grip of the ego should be loosened",
+   "q": "ego",
+   "big": "10 of 11",
+   "bigl": "traditions where it was found belong to one web of contact",
+   "body": "This is the heart of what Catholicism, Buddhism, Hinduism, Sufism and Daoism share. But those traditions grew up over centuries with contact between them. Outside that web, only a partial match has turned up so far, in Lakota self-denial.",
+   "limit": "Many cells here are blank, so this may be a gap in the reading and not in the world. It is the best question to research next.",
+   "src": "ccc2715",
+   "quote": "This focus on Jesus is a renunciation of self."
+  },
+  {
+   "id": "creator",
+   "verdict": "no",
+   "title": "There is one creator God",
+   "q": "creator",
+   "big": "13 of 33",
+   "bigl": "hunter-gatherer societies had a high god, and 5 had one who was active in human affairs",
+   "body": "Not universal. Buddhism and Jainism deny a creator, and in many small-scale societies the question does not come up.",
+   "limit": "That doesn’t make it false. It means agreement can’t be used as evidence for it.",
+   "src": "peoples",
+   "quote": "Only 39% of sample societies have the trait “high gods,” and even fewer (15%) have active high gods"
+  },
+  {
+   "id": "judge",
+   "verdict": "no",
+   "title": "The good are rewarded after death and the bad punished",
+   "q": "reckoning",
+   "big": "96",
+   "bigl": "Austronesian cultures compared: moral high gods came after complex societies, not before",
+   "body": "The Diné, the Ju/’hoansi and the Nahua describe an afterlife that ignores how you behaved. The wider idea, that wrongdoing has unseen consequences, is far more common.",
+   "limit": "The history is still argued over. A well-known 2019 paper in Nature on moralizing gods was retracted in 2021 over how it treated missing data.",
+   "src": "watts",
+   "quote": "We find evidence that broad supernatural punishment drives political complexity, whereas MHGs follow political complexity."
+  }
+ ],
+ "summits": [
+  {
+   "id": "truth",
+   "name": "Truth about reality",
+   "up": "Beliefs that get closer to how things really are.",
+   "measure": "Do independent paths arrive at the same specific claim, and does the claim predict anything we can check?",
+   "found": "The biggest claims contradict each other. There is a creator or there isn’t. You have a lasting self or you don’t. At least some paths must be wrong about these, or be talking about different things.",
+   "src": "seplural",
+   "quote": "the differences of belief between (and within) the traditions are legion"
+  },
+  {
+   "id": "change",
+   "name": "Inner transformation",
+   "up": "Less self-centredness, less fear, more freedom.",
+   "measure": "Follow people over time. Does more practice bring more of the change the path promises, compared with people who don’t practise?",
+   "found": "The path does not always lead where its map says. Tibetan monks who most strongly denied a lasting self feared death more than any other group studied. In two experiments, yoga and meditation raised self-enhancement instead of quieting the ego.",
+   "src": "nichols",
+   "quote": "Monastic Tibetan Buddhists showed significantly greater fear of death than any other group."
+  },
+  {
+   "id": "live",
+   "name": "How to live",
+   "up": "People, and those around them, live better and treat each other better.",
+   "measure": "Generosity to strangers, health, and harm. Count those who leave or get hurt, not only those who succeed.",
+   "found": "The best-measured summit. Across 15 societies, belief in a watching, punishing god went with sharing more with distant fellow believers. Results for outsiders varied from place to place. Attending services goes with longer life, though people who attend may differ in other ways.",
+   "src": "lang",
+   "quote": "higher ratings of gods as monitoring and punishing predicted decreased local favouritism (RAGs) and increased resource-sharing with distant co-religionists (DGs)"
+  },
+  {
+   "id": "contact",
+   "name": "Contact with something beyond",
+   "up": "Real communication with something that isn’t us.",
+   "measure": "Does a person come back with information they could not otherwise have had, written down before it is checked?",
+   "found": "Almost every tradition here claims it. This map can’t test it. That is the job of the companion project on how to study unexplained experiences, and its results have a place to plug in here.",
+   "src": "ud64",
+   "quote": "To some of the blind people he showed the elephant’s head"
+  }
+ ],
+ "view": [
+  {
+   "t": "Catholic: the climb never ends",
+   "b": "The Catechism borrows a line from Gregory of Nyssa, a bishop of the 300s. Arriving is another beginning, and the wanting doesn’t stop.",
+   "src": "ccc2015",
+   "quote": "He who climbs never stops going from beginning to beginning, through beginnings that have no end."
+  },
+  {
+   "t": "Zen: the last picture is a street",
+   "b": "A famous set of ten drawings follows a boy looking for his ox. It could end at the empty circle of awakening. In one of the two best-known versions, he walks back into town.",
+   "src": "oxherd",
+   "quote": "reenters the ordinary world to apply his enlightenment in the marketplace"
+  },
+  {
+   "t": "Pure Land: you come back for the others",
+   "b": "Shinran taught that those who reach the Pure Land return at once, to help everyone else get there.",
+   "src": "seppure",
+   "quote": "immediate return from the Pure Land to this world in order to work for the liberation of all beings"
+  },
+  {
+   "t": "Early Buddhism: no, the climb is over",
+   "b": "The clearest disagreement. In the Buddha’s first sermon, the summit is not wanting to go again. It stays on the map because it cuts against the working answer.",
+   "src": "sn5611",
+   "quote": "this is my last rebirth; now there’ll be no more future lives"
+  }
+ ],
+ "notes": [
+  {
+   "t": "Is there a slope at all?",
+   "b": "In maths, a gradient needs a height at every point. So first choose what counts as height, then measure how much each step of practice raises it. With four kinds of height there are four gradients, and they can point in different directions. A path can be steep for inner change and flat for truth."
+  },
+  {
+   "t": "Efficient paths need a cost",
+   "b": "“Steeper” should count the falls too. In a US survey of people who had meditated, 10.6% reported some loss of functioning from it, and those who had bad effects were as glad to have practised as those who hadn’t.",
+   "src": "goldberg",
+   "quote": "Some degree of functional impairment was reported by 10.6% of participants"
+  },
+  {
+   "t": "What strong evidence would look like",
+   "b": "Evidence for one shared summit would be a specific, surprising claim found in traditions that never met, that human brains and shared living don’t already explain. Nothing on this map meets that bar yet."
+  }
+ ],
+ "corrections": [
+  {
+   "t": "Belief in ghosts in the US is 39%, not 60%",
+   "b": "Another 19% are unsure.",
+   "src": "gallup",
+   "quote": "39%, express a belief in ghosts"
+  },
+  {
+   "t": "“Brains over-detect agents” is weaker than its fame",
+   "b": "It is often given as the reason people see ghosts. A 2025 review says nearly 30 years have produced no supporting evidence. Its authors think people reach for minds to explain what they can’t otherwise explain.",
+   "src": "willard",
+   "quote": "garnered several strong critiques and no supportive"
+  }
+ ],
+ "findings": [],
+ "quotesChecked": 208
+}

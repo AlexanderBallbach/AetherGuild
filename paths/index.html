@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Many paths, Aether Guild</title>
+<meta name="description" content="A sourced map of what the world's religions and cultures believe, where they agree and disagree, and what each calls the top of the mountain.">
+<meta name="theme-color" content="#0F0F0E">
+<link rel="icon" href="../mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="paths.css?v=1">
+<!-- In the head so the theme chosen in the Aether Guild is set before the first paint. -->
+<script src="../core.js?v=4"></script>
+<script src="paths.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#map">Skip to the map</a>
+<header class="band"><div class="in">
+  <a class="brand" href="../"><img src="../mark.svg?v=2" alt="">Aether Guild</a>
+  <h1>Many paths</h1>
+  <p id="lead">What the world’s traditions agree on, what they don’t, and what each one calls the top of the mountain.</p>
+</div></header>
+<nav aria-label="Sections"><a href="#map">Map</a><a href="#compare">Compare two</a><a href="#shared">Shared truths</a><a href="#top">The top</a><a href="#contact">Who met whom</a><a href="#method">How it’s made</a></nav>
+<main>
+<section class="band" id="map"><div class="in">
+  <h2>What they believe</h2>
+  <p>Each row is a tradition and each column a question. Pick a square to read the answer and the words it rests on. Rows are grouped by who had contact with whom, because agreement between groups that never met tells you more.</p>
+  <div class="key"><span><i class="s y"></i>Yes</span><span><i class="s p"></i>Partly, or in another form</span><span><i class="s n"></i>No</span><span><i class="s d"></i>Disputed</span><span><i class="s b"></i>Not researched yet</span></div>
+  <div class="lay"><div class="scroll" tabindex="0" role="region" aria-label="Map of beliefs"><table class="m" id="grid"></table></div><aside id="cell" aria-live="polite"><p>Loading the map.</p></aside></div>
+</div></section>
+<section class="band alt" id="compare"><div class="in"><h2>Compare two traditions</h2>
+  <div class="ctl"><label for="a">First<select id="a"></select></label><label for="b">Second<select id="b"></select></label></div><div id="pair"></div></div></section>
+<section class="band" id="shared"><div class="in"><h2>Candidates for universal truths</h2>
+  <p>The large numbers come from published studies with wide samples. The list beside each one shows where this map found it. Shared belief can come from shared history, from having the same kind of brain, or from something true, and a count can’t tell those apart.</p><div id="uni"></div></div></section>
+<section class="band alt" id="top"><div class="in"><h2>What is at the top of the mountain?</h2>
+  <div class="cols"><div>
+    <p class="say">The working answer here: at the top, you find you are curious again. You have walked a long way, met people and struggled. From there you can see the other mountains, and you want to climb those too.</p>
+    <p>On this view the summit is something that happens to the climber, so it doesn’t belong to any one trail. Prayer can lead there. So can science, engineering, healing, or a working life of loving people and learning things. It asks for a journey, not for a particular belief.</p>
+  </div><div>
+    <p><strong>What would count as evidence?</strong> Ask people late in very different lives whether they are still curious, whether they are open to people unlike them, and whether they would do it again, hard parts included. If the view is right, those answers should follow how a path was walked more than which path it was.</p>
+    <p id="awe"></p>
+  </div></div>
+  <h3 class="group">Do the traditions say this too?</h3><div class="cols" id="view"></div>
+  <h3 class="group">Four mountains in one picture</h3>
+  <p>Inner change, how to live and contact with something beyond can all be part of one climb. They still need separate measures, because doing well on one doesn’t show you did well on another.</p>
+  <svg id="hill" aria-hidden="true"></svg>
+  <div class="cols" id="four"></div><div class="cols three" id="notes"></div></div></section>
+<section class="band" id="contact"><div class="in"><h2>Who met whom</h2><p>Contact can spread a belief. It can also colour how outsiders wrote a belief down.</p><div id="con"></div></div></section>
+</main>
+<footer class="band alt" id="method"><div class="in"><h2>How it’s made, and where it’s weak</h2><ul id="meth"></ul>
+  <h3 class="group">Knowledge that isn’t ours to share</h3><p id="closed"></p>
+  <h3 class="group">Two common claims that didn’t hold up</h3><div id="corr"></div><details><summary id="sc">All sources</summary><ul class="srcs" id="srcs"></ul></details></div></footer>
+<noscript><p class="band">This page needs JavaScript. Turn it on in your browser, then load the page again.</p></noscript>
+</body>
+</html>
