@@ -1,0 +1,77 @@
+/* Many paths, in the Aether Guild's design: neutral chrome, color only for the answers, and each answer also has a sign. */
+@font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-serif-latin-400-normal.woff2) format("woff2")}
+:root {
+  color-scheme: light;
+  --bg: #ECE9E3; --alt: #E5E1DA; --surface: #FDFCFA; --line: #D3CEC5; --text: #1C1B19; --dim: #4D4944;
+  --y: #2C72AE; --on-y: #fff; --p: #A9C9E3; --on-p: #1C1B19; --n: #4D4944; --on-n: #fff; --d: #B5650B; --on-d: #fff;
+  --sans: "Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif: "Plex Serif", Georgia, serif; --small: .875rem;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0F0F0E; --alt: #171614; --surface: #221F1D; --line: #3A3734; --text: #E8E4DC; --dim: #B5AFA9;
+  --y: #62AEEA; --on-y: #141414; --p: #2A4C68; --on-p: #E8E4DC; --n: #B5AFA9; --on-n: #141414; --d: #F0A03C; --on-d: #141414;
+}
+:root[data-theme=night] {
+  color-scheme: dark;
+  --bg: #000; --alt: #000; --surface: #0D0202; --line: #4A1512; --text: #E5484D; --dim: #C8413F;
+  --y: #E5484D; --on-y: #000; --p: #5A1A18; --on-p: #E5484D; --n: #1C0606; --on-n: #E5484D; --d: #B03A35; --on-d: #000;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 60px }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.55 var(--sans); overflow-x: clip; -webkit-text-size-adjust: 100% }
+h1, h2, h3 { margin: 0; font-weight: 400; font-family: var(--serif); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance }
+h1 { font-size: clamp(2.25rem, 5vw, 3.25rem) } h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); margin-bottom: 12px } h3 { font-size: 1.25rem }
+p { margin: 0 0 12px; max-width: 68ch } a { color: inherit; text-underline-offset: 3px } strong { font-weight: 600 }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px }
+.skip { position: absolute; left: -9999px; z-index: 50 } .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 12px }
+.band { padding: clamp(32px, 4.5vw, 60px) max(5vw, 16px) } .in { max-width: 1160px; margin: auto } .alt { background: var(--alt) }
+header.band { padding-top: 16px; padding-bottom: 28px } header p { font-size: 1.125rem; max-width: 52ch; margin: 12px 0 0 }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 28px; font: 400 1.125rem/1 var(--serif); text-decoration: none } .brand img { width: 28px; height: 28px }
+nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; padding: 0 calc(max(5vw, 16px) - 12px); background: var(--bg); border-block: 1px solid var(--line) }
+nav a { flex: none; padding: 13px 12px; font-size: .9375rem; font-weight: 500; text-decoration: none } nav a:hover { text-decoration: underline }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0; font-size: var(--small) } .key span { display: flex; align-items: center; gap: 8px }
+.s, .m button { font: 600 .875rem/1 var(--sans) }
+i.s { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; flex: none; font-style: normal }
+.y { background: var(--y); color: var(--on-y) } .p { background: var(--p); color: var(--on-p) } .n { background: var(--n); color: var(--on-n) } .d { background: var(--d); color: var(--on-d) }
+.y::after { content: "+" } .p::after { content: "~" } .n::after { content: "\2212" } .d::after { content: "?" }
+.b { border: 1px dashed var(--line) }
+.lay { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; align-items: start }
+.scroll { overflow-x: auto; padding: 3px }
+table.m { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 640px; font-size: var(--small) }
+.m th { text-align: start; font-weight: 500 } .m thead th { vertical-align: bottom; font-size: .8125rem; line-height: 1.2; padding: 0 2px 6px; width: 8.2% }
+.m tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-right: 8px; width: 18%; line-height: 1.2 }
+.m .w th { padding: 12px 0 2px; color: var(--dim); font-weight: 400; font-size: .8125rem } .m .w span { position: sticky; left: 0 }
+.m td { padding: 0; height: 36px; border-radius: 5px } .m button { display: block; width: 100%; height: 36px; border: 0; border-radius: 5px; cursor: pointer }
+.m button[aria-pressed=true] { outline: 2px solid var(--text); outline-offset: 1px }
+aside { position: sticky; top: 66px; background: var(--surface); padding: 22px; border-radius: 16px; max-height: calc(100vh - 80px); overflow: auto }
+.st { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: var(--small); margin-bottom: 14px } aside h3 { margin: 0 0 10px }
+blockquote { margin: 14px 0; padding: 0; font: 400 1.0625rem/1.45 var(--serif); overflow-wrap: anywhere }
+.src { font-size: var(--small); color: var(--dim); margin: 0; overflow-wrap: anywhere } .src + .src { margin-top: 14px }
+#x { display: none; margin: -14px -8px -14px auto; min-height: 48px; padding: 0 8px; border: 0; background: none; color: inherit; font: 500 .9375rem var(--sans); cursor: pointer }
+.ctl { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 } label { font-size: var(--small); font-weight: 500; display: grid; gap: 4px; flex: 1 1 220px; max-width: 340px }
+select { font: inherit; font-size: 1rem; min-height: 48px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); width: 100% }
+.sum, .say { font: 400 1.375rem/1.4 var(--serif); max-width: 46ch }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; padding: 16px 0; border-top: 1px solid var(--line) }
+.row h3 { font-size: 1.0625rem } .row p { margin: 0 0 4px } .row .v { font-size: var(--small); color: var(--dim) } .row .wide { grid-column: 2/-1 }
+.who { display: flex; gap: 10px; align-items: flex-start } .who i { margin-top: 2px } .who > div { flex: 1 }
+.u { display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px; gap: 8px 32px; padding: 26px 0; border-top: 1px solid var(--line) }
+.u .big { display: block; font: 400 2.25rem/1.1 var(--serif) } .u .cap { font-size: var(--small); color: var(--dim); margin-top: 6px } .u h3 { margin-bottom: 8px }
+.group { margin: 40px 0 12px; font-size: 1.375rem }
+.ws { display: grid; gap: 5px; font-size: var(--small); align-content: start } .ws div { display: flex; gap: 8px; align-items: center }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px } .cols h3 { margin-bottom: 8px }
+.cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line) }
+dl { margin: 0 } dt { font-weight: 600; font-size: var(--small); margin-top: 10px } dd { margin: 0 } dl + .src { margin-top: 12px }
+#hill { display: block; width: 100%; height: 300px; margin: 16px 0 28px }
+#hill path { fill: none; stroke: var(--dim) } #hill .peak { fill: var(--text); stroke: none } #hill text { fill: var(--text); stroke: var(--alt); stroke-width: 5px; paint-order: stroke; font: 500 14px var(--sans) }
+.con { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-top: 1px solid var(--line) } .con b { font: 400 1.0625rem/1.4 var(--serif) }
+footer ul { padding-left: 20px; margin: 0; max-width: 75ch } footer li { margin-bottom: 8px }
+details { margin-top: 18px } summary { cursor: pointer; font-weight: 500; padding: 12px 0 } footer .srcs { columns: 2; column-gap: 40px; font-size: var(--small); max-width: none } .srcs li { break-inside: avoid }
+@media (max-width: 960px) { .lay { grid-template-columns: minmax(0, 1fr) } aside { position: static; max-height: none } .u { grid-template-columns: 190px minmax(0, 1fr) } .u .ws { grid-column: 2; grid-template-columns: 1fr 1fr } .cols.three { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 640px) {
+  .cols { grid-template-columns: minmax(0, 1fr) } footer .srcs { columns: 1 } .u, .con, .row { grid-template-columns: minmax(0, 1fr) } .u .ws, .row .wide { grid-column: 1 }
+  .m tbody th { width: 108px; font-size: .8125rem } .say, .sum { font-size: 1.25rem }
+  aside.open { position: fixed; inset: auto 0 0; z-index: 9; border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; max-height: 65vh; padding-bottom: max(22px, env(safe-area-inset-bottom)) } aside.open #x { display: block }
+}
