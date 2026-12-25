@@ -84,7 +84,7 @@
     async function draw() {
       const mine = ++seq, q = input.value.trim();
       const a = h('div', h('p.dim', 'Loading the archive.')), w = h('div', h('p.dim', 'Searching Wikipedia.'));
-      AG.fill(out, card('In the archive', a), q.length > 1 ? card('On Wikipedia', w) : null);
+      AG.fill(out, card('In the archive', a), q.length > 1 ? card('On Wikipedia', w) : card('Made by the Guild', h('div.rows', h('a.row', { href: 'paths/' }, icon('book'), h('span.row-text', h('b', 'Many paths'), h('span.dim', 'What the world’s religions share, and where they differ')), icon('right')))));
       archive(q).then((list) => mine === seq && AG.fill(a, list.length ? rows(list) : h('p.dim', q ? 'Nothing in the archive by that name.' : 'No articles yet. Search for a subject to bring one in from Wikipedia.')),
         () => mine === seq && AG.fill(a, h('p.dim', "Couldn't load the archive. Check your connection."), h('button.btn.plain', { onclick: draw }, 'Try again')));
       if (q.length > 1) wikipedia(q).then((list) => mine === seq && AG.fill(w, list.length ? rows(list) : h('p.dim', 'Nothing on Wikipedia by that name.')), () => mine === seq && AG.fill(w, h('p.dim', "Couldn't search Wikipedia. Check your connection.")));

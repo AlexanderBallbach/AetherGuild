@@ -4,7 +4,7 @@
   "description": "**Version:** 2.2 (MapLibre Migration) **Status:** In Development **Founder:** Alexander Ballbach **Organization:** The Aether Guild",
   "main": "L.Terminator.js",
   "scripts": {
-    "test": "node --test tests/map.test.js",
+    "test": "node --test tests/map.test.js tests/paths.test.js",
     "build": "echo 'No build step required'"
   },
   "keywords": [],

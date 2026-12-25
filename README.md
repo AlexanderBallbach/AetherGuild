@@ -34,6 +34,15 @@ The interface follows the same principles as LiftCharge: a tool people trust, wi
 
 The platform is a single-page application built on a unified `index.html` shell that dynamically renders two primary views: The Atlas and The Aetherpedia.
 
+### Many paths (`paths/`)
+
+A separate public page at `/paths/`: what religions and cultures believe, where they agree, which had contact, and what each puts at the top of the mountain. It uses the app's theme and fonts and needs no server.
+
+*   **Content** lives in `tools/paths/build.py`. Run `python3 tools/paths/build.py` to write `paths/data.json`. It checks every quote against its source page and writes nothing if one is missing.
+*   **A blank square** means not researched, never "no".
+*   **Closed practices:** give only the general belief a people has made public. No ceremony steps, songs, objects or sites. When unsure, leave it out.
+*   Visitors can't add to it yet. When they can, entries should go through the same private-first engine as reports.
+
 ### A. The Geospatial Atlas (Mapping Specification)
 
 The Atlas has been migrated to **MapLibre GL JS** to support vector tiles, 3D terrain, and high-performance rendering.
