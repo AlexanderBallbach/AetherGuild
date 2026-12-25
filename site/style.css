@@ -1,0 +1,128 @@
+/* aetherguild.org, the Guild's front door. Same neutrals, type and corners as the app at guild.aetherguild.org.
+   The only color is the star, and each of its six colors belongs to one question. Light and dark follow the system. */
+@font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:300;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format("woff2")}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ECE9E3; --surface: #FDFCFA; --raised: #E2DED6; --line: #D3CEC5; --text: #1C1B19; --dim: #4D4944; --on-ink: #F4F2EE;
+  --sun: #fec84d; --rose: #db4698; --violet: #773ebe; --indigo: #3a59d7; --sky: #38bdf7; --mint: #7ceec6;
+  --sans: "Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Plex Serif", Georgia, "Times New Roman", serif;
+  --small: .9375rem;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0F0F0E; --surface: #221F1D; --raised: #2E2B28; --line: #3A3734; --text: #E8E4DC; --dim: #B5AFA9; --on-ink: #141414;
+} }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--sans) }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px }
+svg, img { display: block }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px }
+main:focus { outline: 0 }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px }
+.dim { color: var(--dim) }
+.skip { position: absolute; left: -9999px }
+.skip:focus { left: 12px; top: 12px; z-index: 5; padding: 12px; background: var(--surface) }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-block: 14px }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-right: auto; font: 400 1.25rem/1 var(--serif); text-decoration: none }
+.nav { display: flex; flex-wrap: wrap; gap: 4px }
+.nav a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: var(--small); font-weight: 500; text-decoration: none }
+.nav a:hover { background: var(--raised) }
+.nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px }
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 1px solid var(--text); border-radius: 12px; background: var(--text); color: var(--on-ink); font: 500 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer }
+.btn.plain { background: none; color: var(--text); border-color: var(--dim) }
+.btn.plain:hover { background: var(--raised) }
+
+/* The star. A facet with no color set for it stays neutral, so the shape is always there. */
+.star { width: 100%; height: auto; overflow: visible }
+.star path { stroke: var(--bg); stroke-width: 3; stroke-linejoin: round; transition: fill .5s ease-out }
+.f-sun { fill: var(--c-sun, var(--raised)) } .f-rose { fill: var(--c-rose, var(--raised)) } .f-violet { fill: var(--c-violet, var(--raised)) }
+.f-indigo { fill: var(--c-indigo, var(--raised)) } .f-sky { fill: var(--c-sky, var(--raised)) } .f-mint { fill: var(--c-mint, var(--raised)) }
+.lit-sun { --c-sun: var(--sun) } .lit-rose { --c-rose: var(--rose) } .lit-violet { --c-violet: var(--violet) }
+.lit-indigo { --c-indigo: var(--indigo) } .lit-sky { --c-sky: var(--sky) } .lit-mint { --c-mint: var(--mint) }
+
+/* Opening and questions share one star. It stays in view while the questions go by. */
+.telling { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 72px }
+.telling > .words { min-width: 0 }
+.hold { position: sticky; top: calc(50vh - 200px); align-self: start; margin-top: 88px; margin-bottom: 96px }
+.open { min-height: min(76vh, 680px); display: grid; align-content: center; gap: 28px; padding-block: 40px 64px }
+h1 { font: 300 clamp(2.75rem, 6.6vw, 5.25rem)/1.04 var(--serif); letter-spacing: -.025em; text-wrap: balance }
+.lede { max-width: 34em; font-size: 1.1875rem; color: var(--dim) }
+h2 { font: 300 clamp(1.875rem, 3.6vw, 2.75rem)/1.15 var(--serif); letter-spacing: -.015em; text-wrap: balance }
+.asks { padding-bottom: 96px }
+.asks > .lede { margin-top: 14px }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 40px 0; border-bottom: 1px solid var(--line) }
+.ask:last-child { border: 0 }
+.ask h3 { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--serif); letter-spacing: -.01em }
+.ask p { max-width: 36em; color: var(--dim) }
+.ask .star { display: none }
+
+.band { background: var(--surface) }
+.band .wrap, .plain-band { padding-block: 88px }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: start }
+.split .lede, .plain-band .lede { margin-top: 18px }
+
+/* Who sees what: an example a reader can change. */
+.demo { display: grid; gap: 28px }
+.parts li { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line) }
+.parts label { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 52px; cursor: pointer }
+.parts input { width: 22px; height: 22px; margin: 0; accent-color: var(--text); flex: none }
+.parts .who { color: var(--dim); font-size: var(--small); white-space: nowrap }
+.seen { background: var(--bg); border-radius: 20px; padding: 24px 28px }
+.seen h3 { font-size: var(--small); font-weight: 500; color: var(--dim) }
+.seen p { margin-top: 14px; font: 400 1.125rem/1.6 var(--serif) }
+
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 48px }
+h3 { font-size: 1.0625rem; font-weight: 600 }
+.ways p { margin-top: 6px; color: var(--dim) }
+.rooms { margin-top: 36px; border-top: 1px solid var(--line) }
+.rooms a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4px 72px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none }
+.rooms b { font: 400 1.5rem/1.25 var(--serif) }
+.rooms a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px }
+.rooms span { color: var(--dim) }
+.plain-band.follows { padding-top: 0 }
+.defs { position: absolute }
+.recent { margin-top: 64px }
+.recent .rooms { margin-top: 14px }
+.recent span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere }
+.last { display: grid; justify-items: start; gap: 28px; padding-block: 104px }
+
+.foot { padding-block: 32px 56px; border-top: 1px solid var(--line); color: var(--dim); font-size: var(--small); display: grid; gap: 16px }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 24px } .foot nav a { min-height: 44px; display: flex; align-items: center }
+.foot p { max-width: 44em }
+
+.page { max-width: 760px; padding-block: 64px 96px }
+.page h1 { font-size: clamp(2.5rem, 5.4vw, 3.75rem) }
+.page h2 { margin-top: 64px; font-size: 1.75rem; font-weight: 400 }
+.page p, .page ul { margin-top: 14px; max-width: 38em }
+.page li { padding: 14px 0; border-bottom: 1px solid var(--line) }
+.page li b { display: block; font-weight: 600 }
+
+@media (max-width: 860px) {
+  .telling { display: block }
+  .hold { position: static; width: 148px; margin: 12px 24px 0 }
+  .telling { display: flex; flex-direction: column } .hold { order: -1 }
+  .open { min-height: 0; padding-block: 28px 72px }
+  .asks { padding-bottom: 40px }
+  .ask { grid-template-columns: minmax(0, 1fr) 72px; column-gap: 20px; padding: 28px 0 }
+  .ask .star { display: block; grid-column: 2; grid-row: 1 / span 2; align-self: start }
+  .ask > :is(h3, p) { grid-column: 1 }
+  .band .wrap, .plain-band { padding-block: 64px } .plain-band.follows { padding-top: 0 }
+  .split, .ways, .rooms a { grid-template-columns: minmax(0, 1fr) } .split { gap: 40px } .ways { gap: 28px }
+  .last { padding-block: 72px }
+}
+@media (max-width: 520px) { .wrap { padding-inline: 20px } .nav { width: calc(100% + 28px); margin-inline: -14px } .hold { margin-inline: 0 } .btns .btn { flex: 1 1 auto } .parts li { gap: 8px } }
+@media (prefers-reduced-motion: reduce) { .star path { transition: none } }
+@media (forced-colors: active) { .star path { forced-color-adjust: none } }
