@@ -13,7 +13,7 @@ on "umask 077; pct exec $CT -- docker exec supabase-db pg_dumpall -U supabase_ad
 # A dump counts only once it reads back whole and holds the tables that cannot be made again.
 on "pct exec $CT -- docker exec -i supabase-db pg_restore -f /dev/null < $dump.part" || fail "the dump does not read back"
 list=$(on "pct exec $CT -- docker exec -i supabase-db pg_restore -l < $dump.part") || fail "no list"
-for t in "auth users" "public users" "public guild_reports" "public guild_articles"; do
+for t in "auth users" "public users" "public guild_reports" "public guild_articles" "public guild_experiences" "public guild_circles" "merino ledger"; do
   grep -q "TABLE DATA $t " <<<"$list" || fail "$t is missing from the dump"
 done
 on "test -s $roles && mv $dump.part $dump" || fail "saving"

@@ -3,8 +3,8 @@
   'use strict';
   const { h, icon, s: S } = AG;
   const $ = (q) => document.querySelector(q);
-  const PAGES = [['atlas', 'Atlas', 'map'], ['reports', 'Reports', 'reports'], ['aetherpedia', 'Aetherpedia', 'book']];
-  const TITLES = { atlas: 'Atlas', reports: 'Reports', aetherpedia: 'Aetherpedia', send: 'Send a report' };
+  const PAGES = [['atlas', 'Atlas', 'map'], ['experiences', 'Experiences', 'candle'], ['reports', 'Reports', 'reports'], ['aetherpedia', 'Aetherpedia', 'book']];
+  const TITLES = { atlas: 'Atlas', reports: 'Reports', aetherpedia: 'Aetherpedia', send: 'Send a report', experiences: 'Experiences', write: 'Write', circles: 'Circles' };
   window.app = { map: null };
   let view = null, leave = null;
 
@@ -24,7 +24,7 @@
   }
 
   function frame() {
-    const at = view === 'send' ? 'reports' : view;
+    const at = { send: 'reports', write: 'experiences', circles: 'experiences' }[view] || view;
     const link = ([v, t, i], tab) => h('a', { href: '#' + v, 'aria-current': v === at ? 'page' : null }, tab ? h('span.tab-icon', icon(i)) : icon(i), t);
     AG.fill($('[data-nav]'), PAGES.map((p) => link(p)));
     AG.fill($('[data-tabs]'), PAGES.map((p) => link(p, true)));
@@ -136,8 +136,9 @@
     display: () => [
       row('Theme', 'Night is red on black, for eyes used to the dark', AG.seg('Theme', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark'], ['night', 'Night']], S.theme, (v) => AG.save({ theme: v }))),
       row('Map scale', null, AG.seg('Map scale', [['imperial', 'Miles'], ['metric', 'Kilometers']], S.scale, (v) => AG.save({ scale: v })))],
-    about: () => h('div.prose', h('p', 'The Aether Guild keeps a public map of unexplained events, and the background reading to weigh them.'),
-      h('h3', 'What is public'), h('p', 'A report you send is public: its title, notes, readings, spot and date. It also carries your account number. You can change or delete your own reports. The same account works on the other Guild sites. Settings and saved places stay in this browser.'),
+    about: () => h('div.prose', h('p', 'The Aether Guild keeps a public map of unexplained events, a place to write down and share what you lived through, and the background reading to weigh them.'),
+      h('h3', 'What is public'), h('p', 'A report you send is public: its title, notes, readings, spot and date. It also carries your account number. You can change or delete your own reports.'),
+      h('p', 'An experience is different: it stays on your account, and only the parts you choose are public, without your name or account number unless you sign it. Comments and circles show the name you chose. The same account works on the other Guild sites. Settings and saved places stay in this browser.'),
       h('h3', 'Where the data comes from'), h('p', 'Map: OpenFreeMap, OpenMapTiles and OpenStreetMap. Satellite: Esri. Town search: Open-Meteo and GeoNames. Landmarks, power lines and masts: OpenStreetMap. Articles: Wikipedia. Your browser asks these services directly, so they see those requests.')),
   };
 
@@ -155,7 +156,7 @@
     if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key === 'k')) { e.preventDefault(); find(); return; }
     if (e.metaKey || e.ctrlKey) return;
     if (e.key.toLowerCase() === 'b' && innerWidth > 800) bar();
-    else if (/^[123]$/.test(e.key)) location.hash = '#' + PAGES[e.key - 1][0];
+    else if (/^[1-4]$/.test(e.key)) location.hash = '#' + PAGES[e.key - 1][0];
   });
   window.addEventListener('hashchange', route);
   const redraw = () => { frame(); if (box) box.draw(); };

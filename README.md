@@ -25,7 +25,7 @@ The interface follows the same principles as LiftCharge: a tool people trust, wi
 *   **Explanations sit behind (i).** On the page: labels, values, instructions and errors.
 *   **Type:** IBM Plex Sans for words, Plex Serif for titles, Plex Mono for numbers.
 *   **Themes:** System, Light, Dark, and Night (red on black, for fieldwork in the dark). Tokens are at the top of `style.css`; map colors are in `atlas.js`.
-*   **Layout:** a side bar on wide screens, a bottom bar on phones. Three pages: Atlas, Reports, Aetherpedia.
+*   **Layout:** a side bar on wide screens, a bottom bar on phones. Four pages: Atlas, Experiences (with Circles), Reports, Aetherpedia.
 *   **Gamification:** The system for ranks and reputation is subtle and professional, signifying career progression rather than "playing a game." The goal is to reward quality contributions with greater responsibility.
 
 ---
@@ -104,12 +104,24 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
     *   **Unified Search:** Queries both Aetherpedia and Wikipedia APIs.
     *   **On-Demand Import:** Users can import Wikipedia articles, which are sanitized and stored in the Guild's database with proper attribution.
 
-### D. Investigator Ranking & Peer Review
+### D. Experiences and Circles
+
+A place to write down what happened and what it was like: how it felt, what was frightening, what it might mean, what they hope it means or doesn't. It is a different thing from a field report. There is no threat level, no review and no verdict.
+
+*   **Private first.** A new experience is readable by its owner only. Each part can stay private, be shared as written, or be shared in other words. The page shows exactly what others will read before it is saved.
+*   **Place.** The exact spot stays private. An area 25 or 5 km across can be shared.
+*   **No name unless signed.** A shared experience names nobody and carries no account number, also when its owner answers comments.
+*   **Comments and reactions.** By default the owner reads a comment before others can. Reactions show how many, never who.
+*   **When someone is unkind.** Owners remove comments, anyone can block a named person or report, three reports hide a comment, and moderators settle reports on the page itself. Reports alone never hide an experience.
+*   **Circles.** People around one kind of experience, or an investigation group. Talk, members, and the time and place of gatherings are for members only.
+*   **Closed practices** stay out of the shared part. The form asks for that.
+
+### E. Investigator Ranking & Peer Review
 
 *   **Meritocracy:** Ranks (Witness to Guild Master) based on contribution quality.
 *   **Three-Stage Review:** Community Triage -> Official Review -> Verification & Badging (`Guild Certified`, `Science-Backed`).
 
-### E. Trust, Ethics & Security
+### F. Trust, Ethics & Security
 
 *   **Private Pins:** Zero-knowledge encrypted user notes.
 *   **Closed Phenomena:** "Sensitivity" flags for restricted content.
@@ -120,7 +132,7 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 ## 4. Technical Stack & Architecture
 
 *   **Frontend:** Vanilla JavaScript, no build step. Classic scripts share one global, `AG`.
-    *   `core.js` settings, theme, DOM helpers. `auth.js` the server and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `app.js` navigation, search, settings.
+    *   `core.js` settings, theme, DOM helpers. `auth.js` the server and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `experiences.js` experiences, comments and moderation. `circles.js` circles and gatherings. `app.js` navigation, search, settings.
     *   **Mapping Engine:** **MapLibre GL JS** with OpenFreeMap vector tiles.
     *   **Libraries:** kept in `vendor/` (MapLibre 3.6.2), fonts in `fonts/` (OFL), icons in `icons.svg` (Material Symbols, Apache 2.0).
     *   **After changing a script or `style.css`,** raise its `?v=` in `index.html`, so browsers do not mix old and new files.
@@ -134,6 +146,8 @@ Layers are organized into nested dropdowns to manage visual complexity, similar 
 *   `guild_reports`: anyone reads, a signed-in account adds reports under its own name (30 an hour), and changes or deletes its own. A changed report carries the date in `edited_at` and goes back to `pending_review`.
 *   `guild_articles`: anyone reads, a signed-in account adds an article that is not there yet. 20 an hour per account.
 *   Nobody can change or delete an article, or somebody else's report, through the site. Moderate in Supabase Studio.
+*   `server/experiences.sql` holds experiences, comments, circles and gatherings. It follows "held records" in [Merino](https://github.com/AlexanderBallbach/merino) (SPEC 11) and needs Merino's `sql/merino.sql` installed first. The private record and its public part are separate rows, a trigger makes the second from the first, and pages read views that never give out an account id. Publishing, changing and taking back are recorded in Merino's ledger. Private changes are not.
+*   To make a moderator: `update guild_people set moderator = true where name = '...'` in psql, after that person has chosen a name on the site.
 *   The moon phase is worked out in the browser from the time a report was sent, so it is not stored.
 
 ### Accounts
@@ -144,9 +158,9 @@ Accounts are shared with the Guild's other sites. The server cannot send mail ye
 
 ## 5. Setup & Development
 
-1.  **Run it:** `npm test` serves the folder and checks the map in a real browser. First `npm install` and `npx playwright install chromium`.
+1.  **Run it:** `npm test` checks the map and the experience pages in a real browser, and the database rules in a throwaway Postgres (skipped where Postgres is not installed). First `npm install` and `npx playwright install chromium`.
 2.  **Deploy:** merge to `main`. The homelab looks for a new `main` every five minutes and installs it (`server/deploy-guild`). New files at the top level must be added to the list in that script.
-3.  **By hand:** changes to `server/guild.sql` and `server/guild.aetherguild.org.conf` are not installed by a merge.
+3.  **By hand:** changes to `server/guild.sql`, `server/experiences.sql`, `server/deploy-guild` and `server/guild.aetherguild.org.conf` are not installed by a merge.
 4.  **Backups:** the database is dumped every night and each dump is checked (`server/backup-supabase`).
 
 ### The front site

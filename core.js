@@ -79,7 +79,7 @@
     const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
     s.setAttribute('class', 'icon' + (cls ? ' ' + cls : ''));
     s.setAttribute('aria-hidden', 'true');
-    u.setAttribute('href', 'icons.svg?v=3#' + id);
+    u.setAttribute('href', 'icons.svg?v=4#' + id);
     s.append(u);
     return s;
   };
