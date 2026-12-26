@@ -1,0 +1,18 @@
+{
+  "shape": "ssd",
+  "mode": "opposite-faces",
+  "view": "vertex",
+  "palette": [
+    "#7DF0C8",
+    "#38BDF8",
+    "#FFC94D",
+    "#3B5BDB",
+    "#E0489B",
+    "#7A3FC2"
+  ],
+  "shading": 0.15,
+  "ambient": 0.85,
+  "highlight": 0,
+  "padding": 0.04,
+  "strokeWidth": 0
+}
