@@ -1,18 +1,18 @@
 // The front page works without this file. It lights the star as the questions go by, and runs the "who sees what" example.
 (function () {
   'use strict';
-  const star = document.querySelector('[data-star] .star'), asks = [...document.querySelectorAll('[data-ask]')];
-  const colors = asks.map((a) => a.dataset.ask);
+  const stars = [...document.querySelectorAll('[data-star] > [data-fill]')], asks = [...document.querySelectorAll('[data-ask]')];
+  const narrow = matchMedia('(max-width: 860px)');     // the star does not follow the questions there
 
   // Above the questions the star is whole. At the first question it has one color, and each question after it adds the next.
   function light() {
     const line = innerHeight * 0.6;
     const passed = asks.filter((a) => a.getBoundingClientRect().top < line).length;
-    colors.forEach((c, i) => star.classList.toggle('lit-' + c, passed === 0 || i < passed));
+    stars.forEach((s) => s.classList.toggle('off', !narrow.matches && passed > 0 && Number(s.dataset.fill) > passed));
   }
   let due = false;
   const soon = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; light(); }); } };
-  if (star) {
+  if (stars.length) {
     addEventListener('scroll', soon, { passive: true });
     addEventListener('resize', soon);
     light();

@@ -67,7 +67,7 @@ test('the example shows only the parts that are ticked', async () => {
 
 test('the star is whole at the top, then gains a color with each question', async () => {
   const { page } = await open('/', 1280);
-  const lit = () => page.$eval('[data-star] .star', (s) => [...s.classList].filter((c) => c.startsWith('lit-')).length);
+  const lit = () => page.$$eval('[data-star] > :not(.off)', (s) => Math.max(...s.map((x) => Number(x.dataset.fill))));
   assert.equal(await lit(), 6);
   const seen = [];
   for (const el of await page.$$('[data-ask]')) {
@@ -76,4 +76,15 @@ test('the star is whole at the top, then gains a color with each question', asyn
     seen.push(await lit());
   }
   assert.deepEqual(seen, [1, 2, 3, 4, 5, 6]);
+});
+
+test('every star is the logo tool\'s own output', () => {
+  const shape = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').match(/points="[^"]+"/g).join();
+  const logo = fs.readFileSync(path.join(__dirname, '..', 'mark.svg'), 'utf8').match(/<polygon[^>]+>/g).join();
+  for (const f of ['mark.svg', 'logo/star.svg']) assert.equal(fs.readFileSync(path.join(ROOT, f), 'utf8').match(/<polygon[^>]+>/g).join(), logo, f);
+  for (const f of fs.readdirSync(path.join(ROOT, 'logo'))) {
+    assert.match(fs.readFileSync(path.join(ROOT, 'logo', f), 'utf8'), /<metadata id="polylogo-spec">/, f);
+    assert.equal(shape('logo/' + f), shape('mark.svg'), f);
+  }
+  for (const f of ['index.html', 'about.html', '404.html']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /<(svg|path|polygon)/, f);
 });
