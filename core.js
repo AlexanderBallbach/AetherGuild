@@ -8,7 +8,7 @@
   // ---- settings and places: this browser only ----
   const DEFAULTS = {
     theme: 'system', scale: /^en-US/.test(navigator.language || '') ? 'imperial' : 'metric', bar: true, places: [], base: 'map',
-    layers: { reports: true, 'toggle-labels': true, power: false, rail: false, telecom: false, water: false, pois: false },
+    layers: { reports: true, cases: true, 'toggle-labels': true, power: false, rail: false, telecom: false, water: false, pois: false },
   };
   function stored() {
     let o = null;
@@ -79,7 +79,7 @@
     const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
     s.setAttribute('class', 'icon' + (cls ? ' ' + cls : ''));
     s.setAttribute('aria-hidden', 'true');
-    u.setAttribute('href', 'icons.svg?v=4#' + id);
+    u.setAttribute('href', 'icons.svg?v=5#' + id);
     s.append(u);
     return s;
   };
