@@ -70,15 +70,15 @@
   C.body = function (c, back) {
     const fact = (k, v) => h('div', h('dt', k), h('dd', v));
     const part = (title, text) => [h('h3', title), h('p', text)];
-    const links = (c.sources || []).filter((s) => /^https?:\/\//.test(s.url));
+    const links = c.sources || [];
+    const cite = (s) => (/^https?:\/\//.test(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title || s.url) : s.title);
     return h('div.case', back ? h('button.btn.plain', { onclick: back }, icon('back'), 'All cases') : null,
       h('div.level-line', plate(c), h('b', c.verdict), AG.info(c.verdict, c.found.means, 'This is what our reading of the sources came to. It can change when better records turn up.')),
       c.checked < 2 ? h('p.dim', 'Not double-checked yet, so a detail may be wrong.') : null,
       part('What people reported', c.reported), part('What records show', c.documented), part('What may explain it', c.explained),
-      c.open ? part('What would settle it', c.open) : null,
       h('dl.facts', fact('When', when(c)), fact('Where', c.place), fact('On the map', c.lat == null ? 'No pin: no single spot, or one we keep off the map' : c.km ? 'Only to within about ' + far(c.km) : 'At this public place'),
         fact('Witnesses', c.who), fact('Evidence', c.evidence + ' of 5: ' + EVIDENCE[c.evidence].toLowerCase()), fact('Sources', ['Seen only in search results', 'Read once', 'Read and checked again'][c.checked])),
-      h('h3', AG.count(links.length, 'source')), h('ul.case-links', links.map((s) => h('li', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title || s.url), s.type ? h('span.dim', ' ' + s.type) : null))));
+      h('h3', AG.count(links.length, 'source')), h('ul.case-links', links.map((s) => h('li', cite(s), s.type ? h('span.dim', ' ' + s.type) : null))));
   };
 
   /** Filters and the list. [on]: open(case), changed(), inView(case), away() says if the start is out of sight, go(). Returns { node, draw }. */
@@ -102,7 +102,7 @@
         loose.length ? [h('h3', 'Not on the map, ' + loose.length), some(loose)] : null);
     }
     draw();
-    return { draw, node: h('div.cases', h('p.dim', 'Published accounts, sorted by what their sources support. A pin means somebody reported something, not that it was real.'), words, kind,
+    return { draw, node: h('div.cases', h('p.dim', 'Published accounts, sorted by what their sources support. A pin means somebody reported something, not that it was real. AI gathered and checked these. No expert has reviewed them, so a detail may be wrong.'), words, kind,
       h('h3', 'What the checks came to', AG.info('What the checks came to', ...FOUND.map((f) => f.name + ': ' + f.means))), found, start, out) };
   };
 })();

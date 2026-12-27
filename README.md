@@ -47,10 +47,10 @@ A separate public page at `/paths/`: what religions and cultures believe, where 
 
 A layer on the Atlas for cases from published sources, with filters and a list. Each case keeps what people reported, what records show and what may explain it as three separate parts, and says what the checks came to.
 
-*   **The catalog is not in this repository.** The layer reads `cases/cases.json`. Without that file nothing about cases appears. The file is ignored by git, so a preview can't be committed by accident.
+*   **What is public:** `cases/cases.json`, the Minnesota cases, each checked twice. The full catalog, the rulings on places and the researchers' notes are not in this repository and stay private. Without `cases.json` nothing about cases appears.
 *   **Making the file:** `python3 tools/cases/build.py catalog.json places.json cases/cases.json`.
 *   **Places are ruled on by hand,** one by one, in `places.json`: an exact pin for a public place, a blurred area for homes, burial grounds and places known only roughly, or no pin. A case without a ruling is left out.
-*   **Publishing:** take `cases/cases.json` out of `.gitignore` and commit it.
+*   **Publishing** is committing `cases/cases.json`. Read what changed first: it goes live with the merge.
 
 ### A. The Geospatial Atlas (Mapping Specification)
 
