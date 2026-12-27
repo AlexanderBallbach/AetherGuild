@@ -4,7 +4,7 @@
   const { h, icon, s: S } = AG;
   const $ = (q) => document.querySelector(q);
   const PAGES = [['atlas', 'Atlas', 'map'], ['experiences', 'Experiences', 'candle'], ['reports', 'Reports', 'reports'], ['aetherpedia', 'Aetherpedia', 'book']];
-  const TITLES = { atlas: 'Atlas', reports: 'Reports', aetherpedia: 'Aetherpedia', send: 'Send a report', experiences: 'Experiences', write: 'Write', circles: 'Circles' };
+  const TITLES = { atlas: 'Atlas', reports: 'Reports', aetherpedia: 'Aetherpedia', send: 'Send a report', experiences: 'Experiences', write: 'Write', circles: 'Circles', witness: 'Witness accounts' };
   window.app = { map: null };
   let view = null, leave = null;
 
@@ -24,7 +24,7 @@
   }
 
   function frame() {
-    const at = { send: 'reports', write: 'experiences', circles: 'experiences' }[view] || view;
+    const at = { send: 'reports', write: 'experiences', circles: 'experiences', witness: 'experiences' }[view] || view;
     const link = ([v, t, i], tab) => h('a', { href: '#' + v, 'aria-current': v === at ? 'page' : null }, tab ? h('span.tab-icon', icon(i)) : icon(i), t);
     AG.fill($('[data-nav]'), PAGES.map((p) => link(p)));
     AG.fill($('[data-tabs]'), PAGES.map((p) => link(p, true)));

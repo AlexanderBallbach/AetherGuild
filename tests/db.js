@@ -30,7 +30,7 @@ exports.start = function () {
     run(`${PG}/pg_ctl`, ['-D', `${dir}/data`, '-o', `-k ${dir} -c listen_addresses='' -c fsync=off`, '-l', `${dir}/log`, '-w', 'start'], { stdio: 'ignore' });
     const psql = ['-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-h', dir, '-U', 'postgres', 'postgres'];
     const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
-    const files = [read('merino.sql'), read('../server/guild.sql'), read('../server/experiences.sql')];
+    const files = [read('merino.sql'), read('../server/guild.sql'), read('../server/experiences.sql'), read('../server/witness.sql')];
     run(`${PG}/psql`, psql, { input: [SUPABASE, ...files, ...files].join('\n') });       // twice: every file says it is safe to run again
 
     /** Runs one statement as a visitor (uid null) or an account, and gives back its rows. A refusal has the SQL state in .code. */
