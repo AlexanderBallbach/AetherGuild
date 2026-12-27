@@ -73,6 +73,7 @@
     const links = (c.sources || []).filter((s) => /^https?:\/\//.test(s.url));
     return h('div.case', back ? h('button.btn.plain', { onclick: back }, icon('back'), 'All cases') : null,
       h('div.level-line', plate(c), h('b', c.verdict), AG.info(c.verdict, c.found.means, 'This is what our reading of the sources came to. It can change when better records turn up.')),
+      c.checked < 2 ? h('p.dim', 'Not double-checked yet, so a detail may be wrong.') : null,
       part('What people reported', c.reported), part('What records show', c.documented), part('What may explain it', c.explained),
       c.open ? part('What would settle it', c.open) : null,
       h('dl.facts', fact('When', when(c)), fact('Where', c.place), fact('On the map', c.lat == null ? 'No pin: no single spot, or one we keep off the map' : c.km ? 'Only to within about ' + far(c.km) : 'At this public place'),
