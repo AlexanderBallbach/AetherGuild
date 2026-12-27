@@ -309,7 +309,7 @@ for (const size of Object.keys(SIZES)) {
         await page.selectOption('#case-kind', '');
         await page.fill('#case-words', 'barn hum');
         await drawer.getByText('The humming barn').click();
-        for (const words of ['What people reported', 'Said of a-1', 'What records show', 'Shown for a-1', 'What may explain it', 'Cause of a-1', 'Mar 1901', 'Only to within about 3 mi']) await drawer.getByText(words, { exact: true }).waitFor();
+        for (const words of ['What people reported', 'Said of a-1', 'What records show', 'Shown for a-1', 'What may explain it', 'Cause of a-1', 'Mar 1901', 'Not double-checked yet, so a detail may be wrong.', 'Only to within about 3 mi']) await drawer.getByText(words, { exact: true }).waitFor();
         assert.deepEqual(await drawer.locator('.case-links a').evaluateAll(els => els.map(e => e.href)), ['https://example.org/a'], 'only web links');
         await layersWhere(page, 'no ring around a rough place', l => l.includes('area'));
         await drawer.getByRole('button', { name: 'All cases' }).click();
