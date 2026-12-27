@@ -344,9 +344,9 @@ test('without a catalog there is no sign of it, and a failed read says so', asyn
 
 test('the catalog builder blurs, hides and leaves out as ruled', async () => {
     const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cases-')), at = f => path.join(dir, f);
-    const rec = id => ({ id, title: id, category: 'haunting', status: 'explained', evidence: 1, lat: 39.7391, lon: -104.9912, place: '12 Elm Street', date_start: '1901', date_end: null, witnesses: 'One', reported: 'r', documented: 'd', explained: 'e', sources: [], recheck: '' });
-    fs.writeFileSync(at('c.json'), JSON.stringify(['exact', 'near', 'nopin', 'gone', 'unruled'].map(rec)));
-    fs.writeFileSync(at('p.json'), JSON.stringify({ places: { exact: 0, near: { km: 5, place: 'Denver' }, nopin: null, gone: 'off' } }));
+    const rec = id => ({ id, title: id, category: 'haunting', status: 'explained', evidence: 1, lat: 39.7391, lon: -104.9912, place: '12 Elm Street', date_start: '1901', date_end: null, witnesses: 'One', reported: 'r', documented: 'd', explained: 'e', sources: [], recheck: '', open_question: 'private note', why_changed: 'private note', publish_why: 'private note', publish: id === 'no' ? 'no' : 'yes' });
+    fs.writeFileSync(at('c.json'), JSON.stringify(['exact', 'near', 'nopin', 'gone', 'unruled', 'no'].map(rec).map(r => r.id === 'near' ? { ...r, publish: 'blur', sources: [{ title: 'Scan', url: 'https://names.test/1', type: 'scan' }, { title: 'Paper', url: 'https://paper.test/', type: 'news' }] } : r)));
+    fs.writeFileSync(at('p.json'), JSON.stringify({ places: { exact: 0, near: { km: 5, place: 'Denver' }, nopin: null, gone: 'off', no: null }, unlinked: ['names.test'] }));
     require('node:child_process').execFileSync('python3', [path.join(ROOT, 'tools/cases/build.py'), at('c.json'), at('p.json'), at('o.json')]);
     const text = fs.readFileSync(at('o.json'), 'utf8'), [exact, near, nopin, ...rest] = JSON.parse(text).cases;
     fs.rmSync(dir, { recursive: true });
@@ -355,6 +355,8 @@ test('the catalog builder blurs, hides and leaves out as ruled', async () => {
     const off = Math.hypot(near.lat - 39.7391, (near.lng + 104.9912) * Math.cos(39.74 * Math.PI / 180)) * 111.32;
     assert.ok(off > 0.01 && off < 5, `the real spot is within the ring, ${off} km away`);
     assert.equal(near.place, 'Denver');
+    assert.deepEqual(near.sources.map(s => [s.title, s.url]), [['Scan', ''], ['Paper', 'https://paper.test/']]);
+    assert.ok(!text.includes('private note'));
 });
 
 test('the moon phase is right on known dates', async t => {

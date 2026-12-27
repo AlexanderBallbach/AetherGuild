@@ -55,6 +55,3 @@ node_modules/
 # Claude Code session handoff notes
 .claude/handoffs/
 tools/paths/cache/
-
-# The case catalog stays private until the Guild publishes it. tools/cases/build.py writes it here only to preview it.
-cases/cases.json

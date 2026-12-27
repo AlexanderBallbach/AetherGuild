@@ -11,8 +11,11 @@ places.json   { "start": {name, lat, lng, zoom}, "places": { case id: ruling } }
                 "off"    left out
                 { "km": 5, "place": "St. Paul", "lat": .., "lng": .. }   the same, with other words or another spot
 A case without a ruling is left out and named at the end, so nothing gets a pin by accident.
+              "unlinked": [part of an address, ...] keeps a source's title but not its link, for pages that print witnesses' names.
+A record's own "publish" field wins over the ruling: "no" leaves it out, and "blur" refuses an exact pin.
+The researchers' working notes (open_question, why_changed, publish_why) are never written.
 
-Neither input belongs in this repository, which is public.
+Neither input belongs in this repository, which is public. Only the finished cases.json does.
 """
 import datetime, json, math, sys
 
@@ -27,6 +30,12 @@ def blur(lat, lng, km):
     return round(lat, 4), round((math.floor(lng / wide) + .5) * wide, 4)
 
 
+def source(s, unlinked):
+    url = str(s.get('url') or '')
+    linked = url.startswith(('http://', 'https://')) and not any(part in url for part in unlinked)
+    return {'title': s.get('title') or 'Untitled source', 'url': url if linked else '', 'type': s.get('type', '')}
+
+
 def build(catalog, rules):
     out, unruled, bad = [], [], []
     for r in catalog:
@@ -34,10 +43,13 @@ def build(catalog, rules):
             unruled.append(r['id'])
             continue
         rule = rules['places'][r['id']]
-        if rule == 'off':
+        if rule == 'off' or r.get('publish') == 'no':
             continue
         more = rule if isinstance(rule, dict) else {'km': rule}
         km, lat, lng = more.get('km'), more.get('lat', r['lat']), more.get('lng', r['lon'])
+        if r.get('publish') == 'blur' and km == 0:
+            bad.append(r['id'] + ': may only be shown as an area')
+            continue
         if km is not None and (isinstance(km, bool) or not isinstance(km, (int, float)) or km < 0 or lat is None or lng is None):
             bad.append(r['id'] + ': needs a number of km and a spot')
             continue
@@ -52,8 +64,8 @@ def build(catalog, rules):
             'id': r['id'], 'title': r['title'], 'category': r['category'], 'status': r['status'], 'evidence': r['evidence'],
             'lat': lat, 'lng': lng, 'km': km or 0, 'place': more.get('place', r['place']), 'from': r['date_start'], 'to': r['date_end'],
             'who': r['witnesses'], 'reported': r['reported'], 'documented': r['documented'], 'explained': r['explained'],
-            'open': r.get('open_question') or '', 'checked': 2 if str(r.get('recheck', '')).startswith('rechecked') else int(r.get('checked') == 'read'),
-            'sources': [{k: s.get(k, '') for k in ('title', 'url', 'type')} for s in r['sources'] if str(s.get('url', '')).startswith(('http://', 'https://'))],
+            'checked': 2 if str(r.get('recheck', '')).startswith('rechecked') else int(r.get('checked') == 'read'),
+            'sources': [source(s, rules.get('unlinked', [])) for s in r['sources']],
         })
     return out, unruled, bad
 
