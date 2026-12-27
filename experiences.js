@@ -139,7 +139,7 @@
     h('span.dim', [KINDS[s.body.kind], s.name, s.circle, day(s.shared_on), s.comments ? AG.count(s.comments, 'comment') : null, s.reactions.same ? s.reactions.same.toLocaleString('en-US') + ' had something like it' : null].filter(Boolean).join(' · '))));
   const stories = (more) => own('guild_stories?order=shared_on.desc,id' + (more || ''));
 
-  const tabs = (now) => h('nav.seg', { 'aria-label': 'Experiences' }, [['#experiences', 'Shared'], ['#experiences?mine', 'Mine'], ['#circles', 'Circles']].map(([u, t]) => h('a', { href: u, 'aria-current': t === now ? 'page' : null }, t)));
+  const tabs = (now) => h('nav.seg', { 'aria-label': 'Experiences' }, [['#experiences', 'Shared'], ['#experiences?mine', 'Mine'], ['#circles', 'Circles'], ['#witness', 'Witnesses']].map(([u, t]) => h('a', { href: u, 'aria-current': t === now ? 'page' : null }, t)));
 
   AG.views.experiences = function (root, query) {
     let open = true;
@@ -316,7 +316,7 @@
       map = AG.pinMap(holder, d.at, d.fresh && !d.dirtySpot ? AG.mapCenter().zoom : 13, (p) => { d.at = p; d.dirtySpot = true; touch(); where.textContent = AG.coords(p.lat, p.lng); });
     }
     const kind = h('select.field', { id: 'x-kind', onchange: () => { d.kind = kind.value || null; touch(); sharing(); } }, h('option', { value: '' }, 'Choose, if one fits'), Object.entries(KINDS).map(([k, t]) => h('option', { value: k, selected: d.kind === k }, t)));
-    const details = h('section.card.form', h('div.card-head', h('h2', 'Details'), AG.info('Details', 'These make a memory easier to come back to, and easier to compare with others. Leave out whatever you like.', 'If other people were there, it helps to have each of them write down what they remember before you talk it over again.'), h('span.dim.end', 'Optional')),
+    const details = h('section.card.form', h('div.card-head', h('h2', 'Details'), AG.info('Details', 'These make a memory easier to come back to, and easier to compare with others. Leave out whatever you like.', 'If other people were there, use Witnesses on the Experiences page: each of you writes alone, and the accounts open together.'), h('span.dim.end', 'Optional')),
       pair('x-happened', 'When did it happen?', field(d.words, 'happened', { id: 'x-happened', maxlength: 200, autocomplete: 'off', placeholder: 'A date, or as near as you know' }, null, () => sharing())),
       pair('x-place', 'Where were you?', field(d.words, 'place', { id: 'x-place', maxlength: 200, autocomplete: 'off' }, null, () => sharing())), spotBox,
       pair('x-people', 'Who else was there?', field(d.words, 'people', { id: 'x-people', maxlength: 1000, autocomplete: 'off' }, null, () => sharing())),
