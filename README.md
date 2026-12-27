@@ -125,6 +125,15 @@ A place to write down what happened and what it was like: how it felt, what was 
 *   **Circles.** People around one kind of experience, or an investigation group. Talk, members, and the time and place of gatherings are for members only.
 *   **Closed practices** stay out of the shared part. The form asks for that.
 
+### Witness accounts
+
+For something several people were there for. One person names the event and lists who was there, and sends one link. Each person chooses their name, writes alone and seals it.
+
+*   **Nobody reads early.** The server gives out no words but your own until everyone on the list has sealed, also not to the one who started it. Then all accounts open at once, side by side.
+*   **Sealed means sealed.** An account can't be changed after that, only taken back. After opening, nobody can write or be added.
+*   **No leading.** The event has a name, a date and a place, and no description. The first question is open. Each account says if the person had already talked it over.
+*   Rules: `server/witness.sql`. Page: `witness.js`. Nothing in it is public or goes to Merino's ledger.
+
 ### E. Investigator Ranking & Peer Review
 
 *   **Meritocracy:** Ranks (Witness to Guild Master) based on contribution quality.
@@ -141,7 +150,7 @@ A place to write down what happened and what it was like: how it felt, what was 
 ## 4. Technical Stack & Architecture
 
 *   **Frontend:** Vanilla JavaScript, no build step. Classic scripts share one global, `AG`.
-    *   `core.js` settings, theme, DOM helpers. `auth.js` the server and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `experiences.js` experiences, comments and moderation. `circles.js` circles and gatherings. `app.js` navigation, search, settings.
+    *   `core.js` settings, theme, DOM helpers. `auth.js` the server and accounts. `reports.js` reading and sending reports. `atlas.js` the map. `aetherpedia.js` articles. `experiences.js` experiences, comments and moderation. `circles.js` circles and gatherings. `witness.js` witness accounts. `app.js` navigation, search, settings.
     *   **Mapping Engine:** **MapLibre GL JS** with OpenFreeMap vector tiles.
     *   **Libraries:** kept in `vendor/` (MapLibre 3.6.2), fonts in `fonts/` (OFL), icons in `icons.svg` (Material Symbols, Apache 2.0).
     *   **After changing a script or `style.css`,** raise its `?v=` in `index.html`, so browsers do not mix old and new files.
@@ -169,7 +178,7 @@ Accounts are shared with the Guild's other sites. The server cannot send mail ye
 
 1.  **Run it:** `npm test` checks the map and the experience pages in a real browser, and the database rules in a throwaway Postgres (skipped where Postgres is not installed). First `npm install` and `npx playwright install chromium`.
 2.  **Deploy:** merge to `main`. The homelab looks for a new `main` every five minutes and installs it (`server/deploy-guild`). New files at the top level must be added to the list in that script.
-3.  **By hand:** changes to `server/guild.sql`, `server/experiences.sql`, `server/deploy-guild` and `server/guild.aetherguild.org.conf` are not installed by a merge.
+3.  **By hand:** changes to `server/guild.sql`, `server/experiences.sql`, `server/witness.sql`, `server/deploy-guild` and `server/guild.aetherguild.org.conf` are not installed by a merge.
 4.  **Backups:** the database is dumped every night and each dump is checked (`server/backup-supabase`).
 
 ### The front site

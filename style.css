@@ -230,6 +230,10 @@ select.field { appearance: none; width: auto; max-width: 100%; justify-self: sta
 .who { display: flex; justify-content: space-between; gap: 12px }
 .options { display: grid; gap: 6px } .option { display: flex; align-items: center; gap: 10px; min-height: var(--tap); font-size: var(--control) } .option input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink) }
 
+.witness textarea { font-size: 1.0625rem; line-height: 1.6; resize: none } .story .link { justify-self: start }
+.beside > h2 { font-size: .9375rem; font-weight: 600; margin-bottom: 12px }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px 24px } .columns > div { display: grid; gap: 4px; align-content: start; min-width: 0 } .columns b { font-weight: 500 } .columns .facts { margin: 0 }
+
 /* Articles */
 .article { line-height: 1.65; overflow-wrap: anywhere; display: flow-root }
 .article p, .article ul, .article ol, .article dl, .article blockquote, .article figure, .article pre { margin: 0 0 .9em }
