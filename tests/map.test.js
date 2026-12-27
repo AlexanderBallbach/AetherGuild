@@ -81,7 +81,20 @@ const FAKE_OSM = {
 };
 const FAKE_TILES = { tilejson: '3.0.0', tiles: ['https://tiles.invalid/{z}/{x}/{y}.pbf'], minzoom: 0, maxzoom: 14 };
 
-async function open(t, { size = 'desktop', tileDelay = 0 } = {}) {
+// Made-up cases, in the shape tools/cases/build.py writes
+const FAKE_CASES = {
+    built: '2024-04-08', start: { name: 'Denver', lat: 39.74, lng: -104.99, zoom: 9 },
+    cases: [
+        ['a-1', 'The humming barn', 'sound_phenomenon', 'explained', 39.74, -104.99, 5],
+        ['a-2', 'A light on the hill', 'light_phenomenon', 'unresolved', 39.90, -104.60, 0],
+        ['a-3', 'A lamp in the window', 'haunting', 'insufficient_data', 39.90, -104.60, 0],
+        ['a-4', 'The lake beast', 'creature', 'folklore', null, null, 0],
+    ].map(([id, title, category, status, lat, lng, km]) => ({ id, title, category, status, lat, lng, km, evidence: 2, place: 'Somewhere', from: '1901-03', to: null, who: 'Two people',
+        reported: `Said of ${id}`, documented: `Shown for ${id}`, explained: `Cause of ${id}`, open: '', checked: 1,
+        sources: [{ title: 'A newspaper', url: 'https://example.org/a', type: 'journalism' }, { title: 'Bad', url: 'javascript:alert(1)', type: '' }] })),
+};
+
+async function open(t, { size = 'desktop', tileDelay = 0, cases = 404 } = {}) {
     const context = await browser.newContext({ viewport: SIZES[size], geolocation: DENVER, permissions: ['geolocation'] });
     t.after(() => context.close());
     const state = { errors: [], overpass: 0 };
@@ -99,6 +112,9 @@ async function open(t, { size = 'desktop', tileDelay = 0 } = {}) {
         if (/World_Imagery/.test(url)) return route.fulfill({ path: path.join(ROOT, 'tests/tile.png'), contentType: 'image/png', headers: CORS });
         return route.abort();
     });
+
+    // Never the real file, which may be lying here for a preview
+    await context.route('**/cases/cases.json', route => cases === 404 || cases === 500 ? route.fulfill({ status: cases, body: '' }) : route.fulfill({ json: cases }));
 
     context.setDefaultTimeout(10000);
     const page = await context.newPage();
@@ -274,6 +290,71 @@ test('an account can be made, a report sent with an old sign-in, edited and dele
     await page.evaluate(() => AG.signOut());
     assert.deepEqual(await page.evaluate(() => [AG.user, localStorage.getItem('aether.session')]), [null, null]);
     assert.deepEqual(state.errors, []);
+});
+
+for (const size of Object.keys(SIZES)) {
+    test(`${size}: known cases can be found, filtered and read`, async t => {
+        const { page, state } = await open(t, { size, cases: FAKE_CASES });
+        await mapReady(page);
+        await page.click('#cases-btn');
+        await page.getByRole('button', { name: 'Go to Denver' }).click();
+        const drawer = page.locator('.drawer');
+        await drawer.getByText('In this view, 3').waitFor();
+        await drawer.getByText('Not on the map, 1').waitFor();
+        await drawer.locator('input[name=found][value="5"]').click();
+        await drawer.getByText('In this view, 1').waitFor();
+        await drawer.locator('input[name=found][value="5"]').click();
+        await page.selectOption('#case-kind', 'creatures');
+        assert.deepEqual(await drawer.locator('.row b').allTextContents(), ['The lake beast']);
+        await page.selectOption('#case-kind', '');
+        await page.fill('#case-words', 'barn hum');
+        await drawer.getByText('The humming barn').click();
+        for (const words of ['What people reported', 'Said of a-1', 'What records show', 'Shown for a-1', 'What may explain it', 'Cause of a-1', 'Mar 1901', 'Only to within about 3 mi']) await drawer.getByText(words, { exact: true }).waitFor();
+        assert.deepEqual(await drawer.locator('.case-links a').evaluateAll(els => els.map(e => e.href)), ['https://example.org/a'], 'only web links');
+        await layersWhere(page, 'no ring around a rough place', l => l.includes('area'));
+        await drawer.getByRole('button', { name: 'All cases' }).click();
+        assert.equal(await page.inputValue('#case-words'), 'barn hum', 'the search is kept');
+        assert.deepEqual(state.errors, []);
+    });
+}
+
+test('cases that share one spot open as a list, and a link opens one case', async t => {
+    const { page, state } = await open(t, { cases: FAKE_CASES });
+    await page.goto(`${base}#atlas?case=a-2`);
+    await page.locator('.drawer').getByText('Said of a-2').waitFor();
+    await page.locator('.drawer').getByRole('button', { name: 'Close' }).click();
+    await page.evaluate(() => window.app.map.jumpTo({ center: [-104.60, 39.90], zoom: 14 }));
+    await page.waitForFunction(() => window.app.map.queryRenderedFeatures({ layers: ['case-clusters'] }).length === 1);
+    const at = await page.evaluate(() => { const p = window.app.map.project([-104.60, 39.90]), b = window.app.map.getCanvas().getBoundingClientRect(); return [p.x + b.x, p.y + b.y]; });
+    await page.mouse.click(...at);
+    await page.locator('.drawer').getByText('2 cases here').waitFor();
+    assert.deepEqual(state.errors, []);
+});
+
+test('without a catalog there is no sign of it, and a failed read says so', async t => {
+    const none = await open(t);
+    await mapReady(none.page);
+    assert.equal(await none.page.isVisible('#cases-btn'), false);
+    await none.page.click('#toggle-layers-btn');
+    assert.ok(!(await overlays(none.page)).some(o => o.id === 'cases'));
+    assert.equal(await none.page.locator('.notes').textContent(), '');
+    const broken = await open(t, { cases: 500 });
+    await broken.page.getByText("Couldn't load the known cases.").waitFor();
+});
+
+test('the catalog builder blurs, hides and leaves out as ruled', async () => {
+    const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cases-')), at = f => path.join(dir, f);
+    const rec = id => ({ id, title: id, category: 'haunting', status: 'explained', evidence: 1, lat: 39.7391, lon: -104.9912, place: '12 Elm Street', date_start: '1901', date_end: null, witnesses: 'One', reported: 'r', documented: 'd', explained: 'e', sources: [], recheck: '' });
+    fs.writeFileSync(at('c.json'), JSON.stringify(['exact', 'near', 'nopin', 'gone', 'unruled'].map(rec)));
+    fs.writeFileSync(at('p.json'), JSON.stringify({ places: { exact: 0, near: { km: 5, place: 'Denver' }, nopin: null, gone: 'off' } }));
+    require('node:child_process').execFileSync('python3', [path.join(ROOT, 'tools/cases/build.py'), at('c.json'), at('p.json'), at('o.json')]);
+    const text = fs.readFileSync(at('o.json'), 'utf8'), [exact, near, nopin, ...rest] = JSON.parse(text).cases;
+    fs.rmSync(dir, { recursive: true });
+    assert.deepEqual(rest, []);
+    assert.deepEqual([exact.lat, exact.lng, exact.km, nopin.lat], [39.7391, -104.9912, 0, null]);
+    const off = Math.hypot(near.lat - 39.7391, (near.lng + 104.9912) * Math.cos(39.74 * Math.PI / 180)) * 111.32;
+    assert.ok(off > 0.01 && off < 5, `the real spot is within the ring, ${off} km away`);
+    assert.equal(near.place, 'Denver');
 });
 
 test('the moon phase is right on known dates', async t => {

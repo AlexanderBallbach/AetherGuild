@@ -11,6 +11,7 @@
   --bg: #ECE9E3; --side: #E5E1DA; --surface: #FDFCFA; --raised: #EAE7E0; --line: #D3CEC5;
   --text: #1C1B19; --dim: #4D4944; --ink: #1C1B19; --on-ink: #F4F2EE;
   --lv1: #2C72AE; --lv2: #B5650B; --lv3: #C1271F; --on-lv: #FFFFFF;
+  --cs1: #6B4BB8; --cs2: #1A766B; --cs3: #67615B; --cs4: #85591F; --cs5: #446D31;
   --sans: "Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --serif: "Plex Serif", Georgia, serif;
   --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -24,12 +25,14 @@
   --bg: #0F0F0E; --side: #171614; --surface: #221F1D; --raised: #2E2B28; --line: #3A3734;
   --text: #E8E4DC; --dim: #B5AFA9; --ink: #E8E4DC; --on-ink: #141414;
   --lv1: #62AEEA; --lv2: #F0A03C; --lv3: #FF6A5E; --on-lv: #141414;
+  --cs1: #B39BF2; --cs2: #58C2B4; --cs3: #ABA49C; --cs4: #D6A664; --cs5: #93C47C;
 }
 :root[data-theme=night] {
   color-scheme: dark;
   --bg: #000; --side: #000; --surface: #000; --raised: #1C0606; --line: #4A1512;
   --text: #E5484D; --dim: #C8413F; --ink: #E5484D; --on-ink: #000;
   --lv1: #B03A35; --lv2: #C8413F; --lv3: #E5484D; --on-lv: #000;
+  --cs1: #E5484D; --cs2: #C8413F; --cs3: #B03A35; --cs4: #B03A35; --cs5: #B03A35;
 }
 
 * { box-sizing: border-box }
@@ -174,6 +177,15 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bord
 .choice i { width: 14px; height: 4px; border-radius: 2px; flex: none }
 .choice:has(:checked) { background: var(--ink); color: var(--on-ink) }
 .choice:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px }
+/* Known cases */
+.cs1 { color: var(--cs1) } .cs2 { color: var(--cs2) } .cs3 { color: var(--cs3) } .cs4 { color: var(--cs4) } .cs5 { color: var(--cs5) }
+.plate[class*=cs] { background: none } .plate[class*=cs] .icon { width: 30px; height: 30px }
+.cases .row-text > *, .case-rows .row-text > * { white-space: normal }
+.key-cases { flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; margin-top: 8px }
+.cases { display: grid; gap: 8px } .cases .field { width: 100% } .cases h3 { margin-bottom: 0 } .cases .actions:empty { display: none } .cases .actions { margin-top: 4px }
+.case-found .choice b { margin-left: auto; font-weight: 400 } .case-found .choice:has(:checked) .icon { color: inherit; --surface: var(--ink) }
+.case > .btn { margin-bottom: 12px } .case p { overflow-wrap: anywhere } .case .facts dd { max-width: 65% } .case .level-line .info { margin-left: auto }
+.case-links { list-style: none; margin: 0; padding: 0; font-size: var(--control) } .case-links li { padding: 6px 0; overflow-wrap: anywhere }
 .maplibregl-map { font: 400 var(--small)/1.4 var(--sans) }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-scale { font-size: var(--small) !important; color: var(--dim) !important; background: var(--surface) !important }
 .maplibregl-ctrl-scale { border-color: var(--dim) !important; line-height: 1.3 }
